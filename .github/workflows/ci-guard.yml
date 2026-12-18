@@ -101,7 +101,11 @@ jobs:
           import sys
 
           lines = pathlib.Path(sys.argv[1]).read_text().splitlines()
-          message = "\n".join(lines[:200]).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+          unique = {}
+          for line in lines:
+              token = line.split('`')[1] if '`' in line else line
+              unique.setdefault(token.lower(), line)
+          message = "\n".join(sorted(unique.values())[:100]).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
           print(f"::error::{message}")
           PYTHON
           fi
