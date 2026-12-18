@@ -3,6 +3,11 @@ name: dev-oracle
 on:
   workflow_dispatch:
     inputs:
+      workspace:
+        description: Product oracle harness or dispatch argument smoke test
+        type: choice
+        options: [product, smoke]
+        default: product
       method_id:
         description: Method ID or family filter (optional)
         type: string
@@ -25,20 +30,41 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Check oracle harness exists
+      - name: Select oracle workspace
+        id: workspace
+        env:
+          WORKSPACE: ${{ inputs.workspace }}
+        shell: bash
         run: |
-          if [ ! -f qa/oracle-harness/Cargo.toml ]; then
-            echo '::error::qa/oracle-harness/Cargo.toml is absent on the selected ref.'
+          case "$WORKSPACE" in
+            product) path=qa/oracle-harness ;;
+            smoke) path=qa/dispatch-smoke/oracle ;;
+            *) echo '::error::Unsupported workspace'; exit 1 ;;
+          esac
+          if [ ! -f "$path/Cargo.toml" ]; then
+            echo "::error::$path/Cargo.toml is absent on the selected ref."
             exit 1
           fi
+          echo "path=$path" >> "$GITHUB_OUTPUT"
       - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable branch, verified 2026-12-18
       - name: Run selected oracle comparisons
+        working-directory: ${{ steps.workspace.outputs.path }}
         env:
+          WORKSPACE: ${{ inputs.workspace }}
           ORACLE_METHOD_ID: ${{ inputs.method_id }}
           ORACLE_PROFILE: ${{ inputs.profile }}
         shell: bash
         run: |
-          args=(run --manifest-path qa/oracle-harness/Cargo.toml -- --profile "$ORACLE_PROFILE")
+          if [[ "$WORKSPACE" == smoke ]]; then
+            cargo test --manifest-path Cargo.toml
+            echo 'Dispatch argument smoke test only; no oracle comparisons were run.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          args=(run --manifest-path Cargo.toml -- --profile "$ORACLE_PROFILE")
           if [[ -n "$ORACLE_METHOD_ID" ]]; then args+=(--method "$ORACLE_METHOD_ID"); fi
           printf 'Oracle harness on %s, profile %s.\n' "$GITHUB_REF_NAME" "$ORACLE_PROFILE" >> "$GITHUB_STEP_SUMMARY"
-          cargo "${args[@]}"
+          set -o pipefail
+          cargo "${args[@]}" | tee "$RUNNER_TEMP/dev-oracle.log"
+          if [[ "$WORKSPACE" == smoke ]]; then
+            grep -Fxq "profile=$ORACLE_PROFILE" "$RUNNER_TEMP/dev-oracle.log"
+            grep -Fxq "method=${ORACLE_METHOD_ID:-(all)}" "$RUNNER_TEMP/dev-oracle.log"
+          fi
