@@ -201,3 +201,20 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
 - Enam tes ownership dan lima setup test lulus. Hash prompt serta desain
   non-Orion tetap sama; prefix JOURNAL byte-for-byte dan `android-app/` tidak
   berubah. A-010 s.d. A-040 tetap TODO.
+
+## 2026-12-18T16:41:59Z — A-009.1: closeout blocker eksternal
+
+- PR #40 ter-merge sebagai `9fd20efb781601929dcdcc358c6f1176c9bf7be0` pada
+  `2026-12-18T16:41:25Z`. `ci-guard` run `50340662594` lulus pada HEAD
+  `a6c6815cde09279425f88404ea1f01295b0678f8`; tidak ada run untuk merge result
+  `9fd20ef` pada boundary scan dan tidak ada keberhasilan pasca-merge diklaim.
+- A-009.1 ditandai BLOCKED_EXTERNAL, bukan DONE, setelah enam pendekatan
+  terdokumentasi. Hambatan murni berada pada kebijakan/config lint milik
+  PLATFORM untuk prompt verbatim, JOURNAL append-only, dan aturan gaya.
+- Issue #35 dan Issue #39 tetap OPEN. PR #28 tetap Draft dengan job Markdown
+  gagal pada HEAD `74fa73a56807f94c7285b09fd9c6d6cfdc6293e4`; tidak ada request
+  file, `rust-core/`, atau `android-app/engine-bridge/` baru.
+- Closeout ini hanya mengubah baris A-009.1 pada LEDGER dan menambah entri
+  JOURNAL. TRACEABILITY dipertahankan byte-identik dengan SHA-256
+  `d08e9fa73e594834d39f7e0e98863852e51dedc9807dba4e15206d7b14002e54`.
+  A-010 s.d. A-040 tetap TODO dan tidak diaktifkan oleh closeout ini.
