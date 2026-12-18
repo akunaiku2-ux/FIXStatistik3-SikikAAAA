@@ -58,16 +58,29 @@ async function main() {
     const config = { MD013: { line_length: 80, tables: false, code_blocks: false } };
     const results = lint({ files: lintFiles, config });
     let historical = 0;
+    const errors = [];
+    const counts = new Map();
     for (const [path, findings] of Object.entries(results)) {
         const reported = JOURNAL.test(path) && lines.has(path)
             ? newJournalFindings(findings, lines.get(path)) : findings;
         historical += findings.length - reported.length;
         for (const finding of reported) {
             const message = `${finding.ruleNames[0]} ${finding.ruleDescription}`;
-            console.error(`::error file=${path},line=${finding.lineNumber}::${message}`);
+            errors.push(`::error file=${path},line=${finding.lineNumber}::${message}`);
+            const group = `${path} ${finding.ruleNames[0]}`;
+            counts.set(group, (counts.get(group) || 0) + 1);
             failures++;
         }
     }
+    if (counts.size) {
+        const summary = [...counts.entries()].sort().map(([key, count]) => `${key}: ${count}`).join('\n');
+        for (let offset = 0; offset < summary.length; offset += 2800) {
+            const chunk = summary.slice(offset, offset + 2800)
+                .replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+            console.error(`::error::${chunk}`);
+        }
+    }
+    for (const error of errors) console.error(error);
     console.log(`Markdown: ${failures} failure(s); ${historical} historical journal findings retained.`);
     return failures ? 1 : 0;
 }
