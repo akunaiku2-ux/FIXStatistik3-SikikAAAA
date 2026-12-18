@@ -52,6 +52,9 @@ jobs:
           git fetch --no-tags origin "$HEAD_SHA"
           git cat-file -e "$HEAD_SHA^{commit}"
           python3 scripts/check_ownership.py
+      - name: Validate PR title from trusted base
+        if: github.event_name == 'pull_request_target'
+        run: python3 scripts/check_pr_title.py
   pr-title:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest

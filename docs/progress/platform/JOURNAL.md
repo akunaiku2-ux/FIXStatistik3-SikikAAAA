@@ -314,3 +314,6 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   membuktikan tes pola secret tambahan dan shadow trusted-ownership lulus;
   Markdown dan EditorConfig masih gagal pada jalur APP/CORE. Deskripsi PR #28
   diperbarui dengan bukti serta batasan, termasuk uji target yang belum nyata.
+- Pada event target setelah workflow tersedia di main, job terpercaya juga
+  memeriksa judul memakai skrip dari base; pemeriksaan judul pada PR biasa
+  tetap ada. Event target nyata tetap menunggu verifikasi setelah merge.

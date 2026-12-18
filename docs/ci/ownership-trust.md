@@ -13,7 +13,8 @@ bukan perintah, skrip, atau dependensi yang dieksekusi pada job terpercaya.
 
 Setelah workflow ini berada di `main`, `pull_request_target` memuat definisi
 workflow dari base. Hanya job `trusted-ownership` yang berjalan pada event itu;
-job yang memeriksa atau mengeksekusi kode PR hanya berjalan pada event biasa.
+job tersebut juga memvalidasi judul menggunakan skrip dari base. Job yang
+memeriksa atau mengeksekusi kode PR hanya berjalan pada event biasa.
 Izin workflow hanya `contents: read`. Branch yang tidak terdaftar sebagai agen
 bebas menurut B.5; ini bukan autentikasi identitas manusia atau agen.
 
