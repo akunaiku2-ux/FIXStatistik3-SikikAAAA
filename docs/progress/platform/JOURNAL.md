@@ -292,3 +292,10 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   Tambahkan tes Git terisolasi: perubahan CORE yang sah harus lolos; perubahan
   APP disertai manipulasi aturan head harus ditolak saat aturan base dipakai.
   Tes menggunakan repo temporer tanpa mengubah branch sesi atau kode rekan.
+- [Run 50359215419](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50359215419)
+  lulus tes ownership termasuk dua riwayat Git terisolasi; ini belum merupakan
+  uji event `pull_request_target` sesungguhnya. Tambahkan job trusted-base:
+  checkout base, ambil commit head hanya sebagai objek Git, lalu jalankan
+  guard dari base dengan izin baca. Job yang mengeksekusi kode head tidak
+  berjalan pada event target. Shadow job PR menguji jalur yang sama sebelum
+  merge; event target baru aktif setelah workflow tersebut ada di main.
