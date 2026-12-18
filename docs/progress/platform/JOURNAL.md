@@ -173,3 +173,6 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 
 - B.9 memerlukan hygiene, secret, ukuran berkas, typo, EditorConfig, Markdown/link dan aturan PR; `ci-guard` saat ini baru memeriksa kepemilikan/trailer, sementara `workflow-lint` menyediakan actionlint dan ShellCheck. Versi rilis tersedia saat diperiksa melalui GitHub API: typos v1.53.0, editorconfig-checker v4.1.0, markdownlint-cli v0.50.1; kompatibilitas dan temuan nyata masih perlu diuji.
 - Siapkan unit test untuk jalur backup/temp, ukuran, TODO komentar tanpa Issue, pola secret dan emoji Markdown sebelum implementasi. Pemeriksaan tidak boleh mengubah berkas milik rekan; temuan di wilayah lain ditangani melalui Issue.
+
+- [Run ci-guard 50302181780](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50302181780) membuktikan unit test hygiene dan pemeriksaan berkas terlacak lulus pada PR. Ini baru subset B.9, bukan penyelesaian P-006.
+- Tambahkan pemeriksaan EditorConfig v4.1.0 melalui arsip ber-SHA-256 terverifikasi; keluaran kegagalan juga dijadikan anotasi agar tetap terbaca jika pengunduhan log sandbox gagal. Temuan pihak lain tidak akan diedit oleh PLATFORM.
