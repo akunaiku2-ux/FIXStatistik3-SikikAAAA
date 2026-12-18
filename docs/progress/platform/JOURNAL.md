@@ -97,3 +97,5 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 
 - [PR #17](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/17) digabung pada `a84998a4ae9adc7be214607f26a56b193b6fee17`, setelah [run hijau](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50297056296). Negatif simulasi sebelumnya gagal seperti diharapkan.
 - Buat PR uji terpisah pada branch sesi tetap: simulasi identitas CORE untuk file PLATFORM yang memang menjadi wilayah PLATFORM; guard harus gagal, lalu PR ditutup tanpa merge dan identitas dipulihkan. Tidak ada file di wilayah agen lain yang ditulis.
+
+- [PR uji #18](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/18) menunjukkan [run 50297247575](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50297247575) lulus unit test tetapi gagal pada enforcement, sesuai simulasi. PR ditutup tanpa merge; identitas branch dipulihkan ke PLATFORM. Ini tes dengan identitas simulasi, bukan PR agen CORE yang benar-benar menyentuh wilayah lain.

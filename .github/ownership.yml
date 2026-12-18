@@ -7,7 +7,7 @@
   "branch_overrides": {
     "arena/f85b605f-fixstatistik3-sikikaaaa": "core",
     "arena/077cc263-fixstatistik3-sikikaaaa": "app",
-    "arena/25d267cd-fixstatistik3-sikikaaaa": "core"
+    "arena/25d267cd-fixstatistik3-sikikaaaa": "platform"
   },
   "agents": {
     "core": {
