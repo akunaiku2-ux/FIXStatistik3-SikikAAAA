@@ -79,6 +79,11 @@ class TrustedRulesTests(unittest.TestCase):
         self.guard_file.write_text("raise SystemExit(0)\n", encoding="utf-8")
         self.git("add", ".")
         self.git("commit", "-qm", "feat(core): attempt unauthorized change\n\nAgent: core")
+        untrusted = subprocess.run(
+            [sys.executable, str(self.guard_file)], cwd=self.repo,
+            capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(untrusted.returncode, 0)
         result = self.run_guard()
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("android-app/unsafe.txt", result.stdout)
