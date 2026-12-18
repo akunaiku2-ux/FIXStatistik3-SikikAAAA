@@ -58,16 +58,18 @@ class AndroidFontFeatureProbe(
         }
         val advances = positions.zipWithNext { first, second -> abs(second - first) }
         val typeface = resolveExactPlatformTypeface(style)
-        val missingGlyphs: List<Char> = if (typeface == null) {
-            emptyList()
-        } else {
-            val paint = TextPaint().apply {
-                this.typeface = typeface
-                textSize = style.fontSize.value * density.density * density.fontScale
-                fontFeatureSettings = style.fontFeatureSettings
-                textLocale = locale
+        val missingGlyphs = mutableListOf<Char>()
+        if (typeface != null) {
+            val paint = TextPaint()
+            paint.typeface = typeface
+            paint.textSize = style.fontSize.value *
+                this@AndroidFontFeatureProbe.density.density *
+                this@AndroidFontFeatureProbe.density.fontScale
+            paint.fontFeatureSettings = style.fontFeatureSettings
+            paint.textLocale = locale
+            sample.forEach { character ->
+                if (!paint.hasGlyph(character.toString())) missingGlyphs += character
             }
-            sample.filterNot { character -> paint.hasGlyph(character.toString()) }
         }
         return FontFeatureReport(
             family = style.fontFamily ?: FontFamily.Default,
