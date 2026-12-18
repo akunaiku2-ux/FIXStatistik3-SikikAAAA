@@ -57,21 +57,4 @@ jobs:
           fi
           echo "EDITORCONFIG_BIN=${candidates[0]}" >> "$GITHUB_ENV"
       - name: Check EditorConfig
-        shell: bash
-        run: |
-          set +e
-          "$EDITORCONFIG_BIN" 2>&1 | tee "$RUNNER_TEMP/editorconfig.log"
-          status=${PIPESTATUS[0]}
-          set -e
-          if (( status != 0 )); then
-            python3 - "$RUNNER_TEMP/editorconfig.log" <<'PYTHON'
-          import pathlib
-          import sys
-
-          lines = pathlib.Path(sys.argv[1]).read_text().splitlines()
-          for line in lines[:10]:
-              safe = line.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
-              print(f"::error::{safe}")
-          PYTHON
-          fi
-          exit "$status"
+        run: '"$EDITORCONFIG_BIN" -format github-actions'
