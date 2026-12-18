@@ -58,3 +58,8 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - [Issue #8](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/8#issuecomment-7840299846) dijawab: lisensi lama dipertahankan, tidak memberi izin untuk menyalin kode/aset. [Issue #5](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/5#issuecomment-7840300285) diperbarui dengan bukti Actions dan status workflow Android yang masih belum tersedia.
 - `gh repo edit --enable-auto-merge`, PATCH tunggal untuk auto-merge, dan PATCH metode merge masing-masing menghasilkan 403. Introspeksi GraphQL tidak menyediakan field setara pada `UpdateRepositoryInput`. Detail dicatat tanpa mengklaim lima pendekatan independen atau menandai selesai.
 - Tambahkan tes standar kontribusi dalam Actions: bandingkan lisensi historis, verifikasi templat, `.gitignore`, `.editorconfig`, dan dokumen P-003; perlu run sukses sebelum merge.
+
+## 2026-12-18 — P-003: artefak awal terintegrasi
+
+- [PR #13](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/13) digabung pada `6f8f58dfcb8f0d59fe91413bac19bb90929d826b`. Tes lima pemeriksaan standar kontribusi dan audit lulus pada [run PR](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50295024837) dan [run main](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50295091155).
+- PATCH pengaturan menunjukkan header `X-Accepted-Github-Permissions: administration=write` serta HTTP 403; GraphQL menyatakan akun `ADMIN`. P-003 tetap `IN_PROGRESS`: artefak berhasil digabung, tetapi pengaturan administratif belum terpenuhi atau diselesaikan melalui tangga eskalasi.
