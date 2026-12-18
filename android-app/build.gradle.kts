@@ -19,7 +19,7 @@ require(compileSdkParts.size in 1..2 && compileSdkParts.all { it.toIntOrNull() !
 val compileSdkVersion = compileSdkParts[0].toInt()
 val minorSdkVersion = compileSdkParts.getOrElse(1) { "0" }.toInt()
 
-private fun <T : DefaultConfig> CommonExtension<*, *, *, T, *, *, *, *>.configureStatforge(
+private fun CommonExtension.configureStatforge(
     moduleNamespace: String,
     minSdkVersion: Int,
     compileSdk: Int,
