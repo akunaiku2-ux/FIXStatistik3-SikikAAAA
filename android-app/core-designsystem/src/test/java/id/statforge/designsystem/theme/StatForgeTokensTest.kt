@@ -108,13 +108,19 @@ class StatForgeTokensTest {
     private val shapeSize = Size(width = 200f, height = 100f)
 
     private fun assertUniformShape(expected: CornerSize, actual: CornerBasedShape) {
-        listOf(actual.topStart, actual.topEnd, actual.bottomEnd, actual.bottomStart)
-            .forEach { corner -> assertCorner(expected, corner) }
+        assertCorner(expected, actual.topStart, "topStart")
+        assertCorner(expected, actual.topEnd, "topEnd")
+        assertCorner(expected, actual.bottomEnd, "bottomEnd")
+        assertCorner(expected, actual.bottomStart, "bottomStart")
     }
 
-    private fun assertCorner(expected: CornerSize, actual: CornerSize) {
+    private fun assertCorner(
+        expected: CornerSize,
+        actual: CornerSize,
+        cornerName: String = "corner",
+    ) {
         val expectedPx = expected.toPx(shapeSize, density)
         val actualPx = actual.toPx(shapeSize, density)
-        assertEquals("Corner geometry differs", expectedPx, actualPx, 0f)
+        assertEquals("$cornerName geometry differs", expectedPx, actualPx, 0f)
     }
 }
