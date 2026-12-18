@@ -3,6 +3,8 @@ name: ci-guard
 on:
   pull_request:
     branches: [main]
+  push:
+    branches: [main]
 
 permissions:
   contents: read
@@ -13,6 +15,7 @@ concurrency:
 
 jobs:
   ownership:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -24,3 +27,12 @@ jobs:
         run: python3 -m unittest discover -s qa/ownership -v
       - name: Enforce ownership and trailers
         run: python3 scripts/check_ownership.py
+  hygiene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test repository hygiene checker
+        run: python3 -m unittest discover -s qa/repo-hygiene -v
+      - name: Check tracked repository files
+        run: python3 scripts/check_repo_hygiene.py
