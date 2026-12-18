@@ -92,3 +92,8 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - [Run 50296858142](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50296858142) lulus setelah format trailer Arena ditangani. Untuk menguji kegagalan PR tanpa menyentuh file agen lain atau membuat branch terlarang, sementara identitas branch PLATFORM pada konfigurasi PR disimulasikan sebagai CORE. Path PLATFORM dan trailer seharusnya ditolak; identitas dikembalikan setelah run. Ini bukan pengganti bukti PR terpisah yang ditutup sesuai B.5.
 
 - [Run negatif 50296982482](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50296982482): unit test lulus, langkah enforcement gagal pada PR simulasi seperti diharapkan. Pemetaan branch dipulihkan ke PLATFORM segera sesudahnya; run baru harus hijau sebelum PR digabung.
+
+## 2026-12-18 — P-004: PR uji terpisah
+
+- [PR #17](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/17) digabung pada `a84998a4ae9adc7be214607f26a56b193b6fee17`, setelah [run hijau](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50297056296). Negatif simulasi sebelumnya gagal seperti diharapkan.
+- Buat PR uji terpisah pada branch sesi tetap: simulasi identitas CORE untuk file PLATFORM yang memang menjadi wilayah PLATFORM; guard harus gagal, lalu PR ditutup tanpa merge dan identitas dipulihkan. Tidak ada file di wilayah agen lain yang ditulis.
