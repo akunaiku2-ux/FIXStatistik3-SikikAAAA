@@ -63,3 +63,32 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 
 - [PR #13](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/13) digabung pada `6f8f58dfcb8f0d59fe91413bac19bb90929d826b`. Tes lima pemeriksaan standar kontribusi dan audit lulus pada [run PR](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50295024837) dan [run main](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50295091155).
 - PATCH pengaturan menunjukkan header `X-Accepted-Github-Permissions: administration=write` serta HTTP 403; GraphQL menyatakan akun `ADMIN`. P-003 tetap `IN_PROGRESS`: artefak berhasil digabung, tetapi pengaturan administratif belum terpenuhi atau diselesaikan melalui tangga eskalasi.
+
+## 2026-12-18 — P-003: hambatan administratif dipisahkan
+
+- [PR #15](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/15) mencatat bukti artefak; run PR [50295201231](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50295201231) sukses.
+- Enam jalur atau mitigasi diperiksa dan dibedakan dengan jujur di `docs/blockers/platform.md`: REST, CLI (backend sama), GraphQL, alternatif kredensial (identik), ruleset nonaktif (403), dan squash manual (bukan penegakan global). Sisa pengaturan P-003 ditandai `BLOCKED_EXTERNAL`, bukan selesai; verifikasi ulang pada batas tugas.
+- Mulai P-004: baca aturan kepemilikan A.4/B.5, buat tes sebelum implementasi dan validasi di GitHub Actions. Prefix branch tetap Arena memerlukan penanganan eksplisit tanpa menganggap branch manusia lain sebagai agen.
+
+## 2026-12-18 — P-004 tes dahulu
+
+- Siapkan tes pemisahan CORE/APP/PLATFORM, pengecualian `engine-bridge`, trailer akhir, jalur tidak aman, serta pemetaan branch Arena yang benar-benar teramati dari PR #1–#3. Branch yang tidak cocok tetap bebas sesuai B.5; branch Arena yang tidak diketahui belum bisa diidentifikasi otomatis secara aman.
+- B.5 meminta PR pelanggaran sengaja, tetapi lingkungan ini melarang membuat branch lain maupun menulis jalur agen lain. Jangan membuat pelanggaran nyata; uji kondisi pelanggaran lewat pengujian terisolasi dan catat bahwa acceptance PR pelanggaran belum terbukti.
+
+## 2026-12-18 — P-004 implementasi awal
+
+- Konfigurasi kepemilikan disimpan sebagai JSON yang juga YAML valid; guard membaca identitas branch, path diff termasuk penghapusan/rename sebagai path terpisah, dan trailer pada setiap commit non-merge. Branch manusia tak dikenal dibiarkan sesuai B.5. Workflow berjalan pada setiap PR ke main dan menjalankan unit test sebelum pemeriksaan PR aktual.
+- Pemetaan Arena hanya untuk tiga branch yang diamati; branch sesi Arena lain tidak otomatis dikenali. Nama jalur baru yang tidak tercantum ditolak untuk agen sebagai pilihan fail-closed, dan dapat ditambahkan setelah kepemilikan jelas.
+
+## 2026-12-18 — P-004 perbaikan CI
+
+- [Run ci-guard 50296574722](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50296574722) gagal pada pemeriksaan PR aktual, sementara unit test lulus. Unduhan log gagal (`EOF`); pemeriksaan pesan commit aktual menemukan Arena otomatis menambahkan `Co-authored-by:` setelah trailer `Agent:`. Ini membuat persyaratan trailer harus baris terakhir tidak dapat dipenuhi secara mekanis meskipun `Agent:` benar hadir.
+- Perbaikan terbatas: terima hanya trailer `Co-authored-by:` yang ditambahkan setelah `Agent:`; tetap tolak agen salah dan teks sewenang-wenang. Tambahkan pengujian regresi. Pembacaan log tetap dicoba lagi jika run berikutnya gagal.
+
+- [Run 50296706691](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50296706691) masih gagal pada pemeriksaan PR; log tetap tidak dapat diunduh (`EOF`). Inspeksi `git show --format=%B` menunjukkan baris kosong tambahan antara trailer `Agent:` dan `Co-authored-by:`. Parser diperbaiki untuk melewati baris kosong tersebut dan tes regresi disesuaikan dengan format nyata.
+
+## 2026-12-18 — P-004 uji negatif PR terkontrol
+
+- [Run 50296858142](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50296858142) lulus setelah format trailer Arena ditangani. Untuk menguji kegagalan PR tanpa menyentuh file agen lain atau membuat branch terlarang, sementara identitas branch PLATFORM pada konfigurasi PR disimulasikan sebagai CORE. Path PLATFORM dan trailer seharusnya ditolak; identitas dikembalikan setelah run. Ini bukan pengganti bukti PR terpisah yang ditutup sesuai B.5.
+
+- [Run negatif 50296982482](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50296982482): unit test lulus, langkah enforcement gagal pada PR simulasi seperti diharapkan. Pemetaan branch dipulihkan ke PLATFORM segera sesudahnya; run baru harus hijau sebelum PR digabung.

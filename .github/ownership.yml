@@ -1,0 +1,26 @@
+{
+  "branch_prefixes": {
+    "agent-core/": "core",
+    "agent-app/": "app",
+    "agent-platform/": "platform"
+  },
+  "branch_overrides": {
+    "arena/f85b605f-fixstatistik3-sikikaaaa": "core",
+    "arena/077cc263-fixstatistik3-sikikaaaa": "app",
+    "arena/25d267cd-fixstatistik3-sikikaaaa": "platform"
+  },
+  "agents": {
+    "core": {
+      "allow": ["rust-core/**", "docs/literature/**", "docs/adr/CORE-*", "docs/agents/core/**", "docs/progress/core/**", "docs/blockers/core.md", "docs/requests/from-core/**"],
+      "deny": []
+    },
+    "app": {
+      "allow": ["android-app/**", "docs/design/**", "docs/adr/APP-*", "docs/agents/app/**", "docs/progress/app/**", "docs/blockers/app.md", "docs/requests/from-app/**"],
+      "deny": ["android-app/engine-bridge/**"]
+    },
+    "platform": {
+      "allow": [".github/**", "scripts/**", "deny.toml", ".editorconfig", ".gitignore", "README.md", "LICENSE", "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md", "android-app/engine-bridge/**", "tools/oracle_r/**", "qa/**", "contracts/v1/**", "docs/CHARTER.md", "docs/STATUS.md", "docs/ci/**", "docs/release/**", "docs/adr/PLATFORM-*", "docs/agents/platform/**", "docs/progress/platform/**", "docs/blockers/platform.md", "docs/requests/from-platform/**"],
+      "deny": []
+    }
+  }
+}
