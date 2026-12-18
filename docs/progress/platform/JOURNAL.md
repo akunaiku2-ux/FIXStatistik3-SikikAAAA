@@ -90,3 +90,5 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 ## 2026-12-18 — P-004 uji negatif PR terkontrol
 
 - [Run 50296858142](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50296858142) lulus setelah format trailer Arena ditangani. Untuk menguji kegagalan PR tanpa menyentuh file agen lain atau membuat branch terlarang, sementara identitas branch PLATFORM pada konfigurasi PR disimulasikan sebagai CORE. Path PLATFORM dan trailer seharusnya ditolak; identitas dikembalikan setelah run. Ini bukan pengganti bukti PR terpisah yang ditutup sesuai B.5.
+
+- [Run negatif 50296982482](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50296982482): unit test lulus, langkah enforcement gagal pada PR simulasi seperti diharapkan. Pemetaan branch dipulihkan ke PLATFORM segera sesudahnya; run baru harus hijau sebelum PR digabung.
