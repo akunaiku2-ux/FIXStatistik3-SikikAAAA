@@ -47,12 +47,20 @@ jobs:
           curl -fsSL --retry 3 -o "$RUNNER_TEMP/ec.tar.gz" \
             https://github.com/editorconfig-checker/editorconfig-checker/releases/download/v4.1.0/editorconfig-checker-linux-amd64.tar.gz
           echo '2f83e123eaa339172d06548ed726a969d774965b4ddc76cad314959080c2337e  '"$RUNNER_TEMP/ec.tar.gz" | sha256sum -c -
-          tar -xzf "$RUNNER_TEMP/ec.tar.gz" -C "$RUNNER_TEMP"
+          mkdir -p "$RUNNER_TEMP/editorconfig-unpacked"
+          tar -xzf "$RUNNER_TEMP/ec.tar.gz" -C "$RUNNER_TEMP/editorconfig-unpacked"
+          find "$RUNNER_TEMP/editorconfig-unpacked" -type f -printf '%p\n'
+          mapfile -t candidates < <(find "$RUNNER_TEMP/editorconfig-unpacked" -type f -name 'editorconfig-checker*' -perm /111)
+          if (( ${#candidates[@]} != 1 )); then
+            echo '::error::Expected exactly one editorconfig-checker executable in verified release archive'
+            exit 1
+          fi
+          echo "EDITORCONFIG_BIN=${candidates[0]}" >> "$GITHUB_ENV"
       - name: Check EditorConfig
         shell: bash
         run: |
           set +e
-          "$RUNNER_TEMP/bin/editorconfig-checker-linux-amd64" 2>&1 | tee "$RUNNER_TEMP/editorconfig.log"
+          "$EDITORCONFIG_BIN" 2>&1 | tee "$RUNNER_TEMP/editorconfig.log"
           status=${PIPESTATUS[0]}
           set -e
           if (( status != 0 )); then
