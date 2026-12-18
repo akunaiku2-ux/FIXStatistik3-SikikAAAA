@@ -1,0 +1,52 @@
+# LEDGER AGEN APP
+
+Sumber tugas: `docs/agents/app/MASTER_PROMPT.md`, CHARTER v2.0.0 dan Bagian B.9.
+Eksekusi bersifat serial: hanya satu tugas boleh berstatus `IN_PROGRESS`.
+Kriteria umum setiap tugas: hasil sesuai cakupan, pemeriksaan relevan lulus di GitHub Actions bila workflow yang relevan tersedia, dokumentasi diperbarui, diff ditinjau sendiri, dan perubahan digabung melalui PR. Bila CI belum tersedia, pengecualian bootstrap A.3.3 butir 11 berlaku dan keterbatasan bukti dicatat apa adanya.
+
+| ID | Tugas | Kriteria selesai khusus | Status | Bukti |
+|---|---|---|---|---|
+| A-001 | Audit lingkungan & ADR-0001 | JDK/SDK/Gradle dan kapabilitas `gh`/CI diaudit; versi AGP, Kotlin, Compose, Material 3, serta compileSdk diverifikasi dari sumber resmi; keputusan dicatat di `docs/adr/APP-0001-*`. | TODO | Belum ada. |
+| A-002 | Studi desain: Orion-Store | README dan struktur UI dipelajari; temuan konkret, lisensi, dan atribusi dicatat di `docs/design/references/orion-store.md`. | TODO | Belum ada. |
+| A-003 | Studi desain: compose-samples | Praktik Compose adaptif/arsitektur dipelajari; temuan, lisensi, dan atribusi dicatat di `docs/design/references/compose-samples.md`. | TODO | Belum ada. |
+| A-004 | Studi desain: Material-3-Design-Kit | Token dan komponen M3 dipelajari; temuan, lisensi, dan atribusi dicatat di `docs/design/references/material-3-design-kit.md`. | TODO | Belum ada. |
+| A-005 | Studi desain: Rhythm | Interaksi, motion, dan layar padat informasi dipelajari; temuan, lisensi, dan atribusi dicatat di `docs/design/references/rhythm.md`. | TODO | Belum ada. |
+| A-006 | Studi desain: getartcraft.com | Karakter visual editorial/kreatif dipelajari dari sumber yang dapat diakses; temuan dan atribusi dicatat jujur di `docs/design/references/getartcraft.md`. | TODO | Belum ada. |
+| A-007 | Studi desain: storytold | Karakter visual/produk dan pola UI dipelajari; temuan, lisensi, dan atribusi dicatat di `docs/design/references/storytold.md`. | TODO | Belum ada. |
+| A-008 | Sintesis bahasa desain | `docs/design/design-language.md` memuat token terpadu, tipografi, warna, bentuk, motion, komponen, aksesibilitas, dan alasan keputusan berdasarkan A-002 s.d. A-007. | TODO | Belum ada. |
+| A-009 | Kerangka Gradle | Settings auto-include dan kondisi `engine-bridge`, root build, wrapper, properties, katalog versi, serta modul yang kompilasi tersedia; `assembleDebug` hijau pada jalur verifikasi yang berlaku. | TODO | Belum ada. |
+| A-010 | `engine-api` | Antarmuka A.7.2, model/parser JSON toleran field tak dikenal, pemeta galat, dan `EngineGatewayLoader` tersedia dengan tes fixture. | TODO | Belum ada. |
+| A-011 | `core-designsystem` | Tema Material 3 Expressive, tipografi `tnum`, warna dinamis/akademik, AMOLED, dan komponen dasar tersedia dengan tes relevan. | TODO | Belum ada. |
+| A-012 | `core-common` | Formatter angka APA, dispatcher, dan helper i18n `values-in`/`values` tersedia dengan tes relevan. | TODO | Belum ada. |
+| A-013 | Shell aplikasi | Activity edge-to-edge, navigasi adaptif, Predictive Back, dan layar jujur ketika mesin absent tersedia dengan tes relevan. | TODO | Belum ada. |
+| A-014 | Walking skeleton E2E | Alur sample → metode → Run → hasil diuji dengan fake hanya di source set tes; empat workspace dapat dinavigasi dengan konten nyata. | TODO | Belum ada. |
+| A-015 | Data Studio: grid | Grid tervirtualisasi memakai paging berjendela dengan header/kolom tersemat dan uji dataset besar. | TODO | Belum ada. |
+| A-016 | Data Studio: inspector | `ModalBottomSheet` menampilkan profil, sparkline, missing, dan pengubahan Measure melalui gateway. | TODO | Belum ada. |
+| A-017 | Data Studio: operasi | Compute/Recode/Filter/Split/Weight/labels/user-missing serta Undo/Redo terhubung ke `datasetApply`/`datasetUndo`/`datasetRedo` dan diuji. | TODO | Belum ada. |
+| A-018 | Data Studio: I/O | Impor SAF, ekspor format kontrak, dan sample satu ketuk berfungsi serta diuji. | TODO | Belum ada. |
+| A-019 | Analyze: katalog | Katalog generik mendukung pencarian, grup, status `planned` nonaktif, dan badge `priority`, dengan tes. | TODO | Belum ada. |
+| A-020 | Analyze: pemetaan & opsi | Sheet variabel dan form opsi dirender generik dari katalog; Guided/Expert mengikuti metadata serta diuji. | TODO | Belum ada. |
+| A-021 | Analyze: Guard, profil, Run | Validasi sebelum Run, chip perbaikan, profil, progres nyata, dan cancel terhubung ke gateway serta diuji. | TODO | Belum ada. |
+| A-022 | Analyze: Script Console | Console `.do`/`.sps`/`.prg`, snippet bar, dan `runScript` berfungsi serta diuji. | TODO | Belum ada. |
+| A-023 | Output: kartu & tabel | Kartu editorial dapat dilipat/dibandingkan dan tabel APA memakai angka `tnum`, dengan tes rendering/logika. | TODO | Belum ada. |
+| A-024 | Output: referensi metode | Referensi menampilkan `why_id`/`why_en` dan DOI yang dapat diketuk, dengan tes. | TODO | Belum ada. |
+| A-025 | Output: kerangka grafik | Renderer `line`/`band`/`points`/`bars`/`step`, crosshair tooltip, dan fallback `generic` tersedia dengan tes. | TODO | Belum ada. |
+| A-026 | Output: grafik khusus | Seluruh `chart_kind` pada B.5 butir 4 dirender melalui renderer yang sesuai dan diuji. | TODO | Belum ada. |
+| A-027 | Output: ekspor | Ekspor tabel melalui gateway serta penulis SVG dan PNG HD milik APP berfungsi dan diuji. | TODO | Belum ada. |
+| A-028 | Canvas: dasar | Pan/zoom, dot-grid, konstruk, dan panah berfungsi dengan tes logika/UI relevan. | TODO | Belum ada. |
+| A-029 | Canvas: konstruk lanjut | Mode konstruk, Higher-Order, Bezier, moderasi, dan Auto-Layout menghasilkan model A.7.3 serta diuji. | TODO | Belum ada. |
+| A-030 | Canvas: hasil & persistensi | Badge hasil, penanda perhatian, impor model, simpan/buka proyek, auto-save, dan Undo/Redo lokal berfungsi serta diuji. | TODO | Belum ada. |
+| A-031 | Verifikasi 6 hukum UX | Setiap hukum B.4 memiliki tes, termasuk alur tiga ketukan ke hasil pertama. | TODO | Belum ada. |
+| A-032 | Haptik, a11y, lokalisasi | Haptik, TalkBack, skala font, sumber dwibahasa, target sentuh, dan AMOLED diverifikasi dengan tes/pemeriksaan relevan. | TODO | Belum ada. |
+| A-033 | Tablet/DeX | Split-pane, navigation rail, dan perubahan ukuran layar diuji. | TODO | Belum ada. |
+| A-034 | Performa & ukuran | Grid 100.000 × 30, grafik 5.000 titik, ukuran APK, dan profil memori diukur dengan hasil jujur. | TODO | Belum ada. |
+| A-035 | Tes UI end-to-end | Tes Compose UI/Robolectric mencakup navigasi dan alur utama; tidak ada tes dilewati atau teks terpotong yang diketahui. | TODO | Belum ada. |
+| A-036 | Audit lisensi & kebersihan | Dependensi permisif, tidak ada kode mati/pola terlarang, dan audit A.12 terdokumentasi. | TODO | Belum ada. |
+| A-037 | Integrasi mesin nyata | Bila `engine-bridge` tersedia di `main`, alur nyata dijalankan dan hasil dicatat; bila tidak tersedia setelah siklus mutu yang disyaratkan, status dan bukti eksternal dicatat jujur. | TODO | Belum ada. |
+| A-038 | Completion Audit putaran 1 | Seluruh prompt diaudit terhadap bukti; temuan ditambahkan sebagai tugas serial dan diperbaiki sesuai urutan. | TODO | Belum ada. |
+| A-039 | Completion Audit putaran 2 | Audit penuh kedua dilakukan setelah temuan putaran pertama ditangani; hasil dan bukti dicatat. | TODO | Belum ada. |
+| A-040 | `FINAL_REPORT.md` | Laporan akhir memuat ringkasan, tabel DoD → bukti, hambatan eksternal, Issue lintas-agen, dan keterbatasan manusia sesuai A.3.5. | TODO | Belum ada. |
+
+## Catatan A-037
+
+A-037 tetap berada setelah A-036 karena eksekusi serial. Keberadaan bridge diperiksa pada setiap batas tugas tanpa memulai A-037 lebih awal. Bila bridge belum tersedia saat gilirannya tiba, siklus perbaikan mutu A-036.x dijalankan sesuai master prompt sebelum status akhir ditentukan.
