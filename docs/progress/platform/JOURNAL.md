@@ -195,3 +195,13 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - [Run 50339261212](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50339261212) lulus tautan lokal dan pemeriksaan online serta semua job selain lint Markdown. Perbaiki heading pada templat, bungkus paragraf pada ADR dan blocker PLATFORM, dan rapikan pemisah tabel PLATFORM. Riwayat JOURNAL dan prompt verbatim tidak diubah; temuan tersisa tetap perlu ditangani.
 - [Run 50339564863](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50339564863) lulus tautan lokal dan online, typos, EditorConfig, hygiene, ownership, serta judul; lint Markdown masih gagal pada prompt verbatim, riwayat append-only, tabel panjang dan dokumen agen lain. Tambahkan parser YAML/JSON dengan dependensi terkunci dan tes negatif; hasilnya harus dibuktikan di Actions.
 - [Run 50339879046](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50339879046) membuktikan tes parser YAML/JSON dan parsing berkas terlacak lulus, juga tautan lokal dan online; EditorConfig menemukan indentasi dua spasi pada dua file `.cjs` baru. Perbaiki menjadi empat spasi sesuai aturan dan ulangi. Lint Markdown tetap gagal.
+
+## P-006 — Kebijakan Markdown dan tes journal
+
+- Issue [#39](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/39)
+  dijawab: master prompt verbatim tidak diformat; riwayat JOURNAL tetap
+  append-only dan entri baru harus dilint. MD013 tetap 80 karakter untuk prosa,
+  dengan pengecualian tabel dan kode; MD034, MD060, dan MD024 tetap aktif.
+- Susun unit test untuk pengenalan prompt yang persis, pelindung perubahan
+  sejarah JOURNAL, dan pemilihan temuan pada entri baru. Implementasi,
+  pemilihan dasar pembanding yang aman, dan verifikasi Actions masih menyusul.
