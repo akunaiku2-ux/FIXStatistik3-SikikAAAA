@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check tracked repository files for a small set of objective hygiene risks."""
 
+import json
 import os
 from pathlib import Path, PurePosixPath
 import re
@@ -10,7 +11,7 @@ import sys
 MAX_FILE_SIZE = 1_048_576
 PRIVATE_KEY = re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----")
 GITHUB_TOKEN = re.compile(r"\bgh[pousr]_[A-Za-z0-9_]{30,}\b")
-TODO_COMMENT = re.compile(r"(?:#|//|/\*|<!--)\s*TODO\b", re.IGNORECASE)
+TODO_COMMENT = re.compile(r"(?:#|//|/\*|<!--)\s*(?:TODO|FIXME)\b", re.IGNORECASE)
 ISSUE_REF = re.compile(r"(?:#\d+|https://github\.com/[^/\s]+/[^/\s]+/issues/\d+)")
 EMOJI = re.compile("[\U0001f300-\U0001faff\u2600-\u27bf]")
 
@@ -18,7 +19,7 @@ EMOJI = re.compile("[\U0001f300-\U0001faff\u2600-\u27bf]")
 def path_issues(path, size):
     parts = PurePosixPath(path).parts
     issues = []
-    if path.endswith((".orig", ".bak")) or any(part in ("temp", "misc") for part in parts):
+    if path.endswith((".orig", ".bak")) or any(part in ("temp", "misc", "old") for part in parts):
         issues.append("backup or scratch path is tracked")
     if size > MAX_FILE_SIZE:
         issues.append(f"tracked file exceeds {MAX_FILE_SIZE} bytes")
@@ -31,10 +32,35 @@ def text_issues(path, text):
         if PRIVATE_KEY.search(line) or GITHUB_TOKEN.search(line):
             issues.append((number, "possible secret; investigate without posting its value"))
         if TODO_COMMENT.search(line) and not ISSUE_REF.search(line):
-            issues.append((number, "TODO comment lacks an issue reference"))
-        if path.lower().endswith(".md") and EMOJI.search(line):
-            issues.append((number, "emoji in Markdown"))
+            issues.append((number, "TODO or FIXME comment lacks an issue reference"))
+        if EMOJI.search(line):
+            issues.append((number, "emoji in tracked text"))
     return issues
+
+
+def commit_issues(message):
+    return ["emoji in commit message"] if EMOJI.search(message) else []
+
+
+def event_commit_issues():
+    event_path = os.environ.get("GITHUB_EVENT_PATH")
+    if not event_path:
+        raise RuntimeError("GITHUB_EVENT_PATH is required to check commits")
+    event = json.loads(Path(event_path).read_text(encoding="utf-8"))
+    if "pull_request" in event:
+        base, head = event["pull_request"]["base"]["sha"], event["pull_request"]["head"]["sha"]
+    else:
+        base, head = event["before"], event["after"]
+    if not re.fullmatch(r"[0-9a-f]{40}", base) or not re.fullmatch(r"[0-9a-f]{40}", head):
+        raise ValueError("event has invalid commit identifiers")
+    revision = head if set(base) == {"0"} else f"{base}..{head}"
+    commits = subprocess.check_output(["git", "rev-list", "--no-merges", revision], text=True).splitlines()
+    problems = []
+    for commit in commits:
+        message = subprocess.check_output(["git", "show", "-s", "--format=%B", commit], text=True)
+        if commit_issues(message):
+            problems.append(commit)
+    return problems
 
 
 def tracked_files():
@@ -61,6 +87,9 @@ def main():
         for line, problem in text_issues(name, text):
             print(f"::error file={name},line={line}::{problem}")
             count += 1
+    for commit in event_commit_issues():
+        print(f"::error::Commit {commit} has an emoji in its message")
+        count += 1
     if count:
         print(f"Repository hygiene: {count} issue(s); open an issue for other agents' paths.")
         return 1

@@ -224,3 +224,6 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - P-006 juga harus mencakup `FIXME`, direktori `old`, dan emoji pada kode serta
   commit, bukan hanya TODO/Markdown. Tambahkan tes negatif lebih dahulu;
   implementasi dan validasi commit aktual akan menyusul dalam PR yang sama.
+- Pemindai kini mencakup TODO/FIXME komentar tanpa Issue, direktori `old`,
+  emoji pada teks terlacak dan pesan commit PR/push. Ia mengambil riwayat yang
+  diperlukan secara eksplisit; hasil Actions masih harus diperiksa.
