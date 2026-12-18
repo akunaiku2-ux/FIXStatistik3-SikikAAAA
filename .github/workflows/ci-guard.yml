@@ -100,9 +100,9 @@ jobs:
           import pathlib
           import sys
 
-          for line in pathlib.Path(sys.argv[1]).read_text().splitlines()[:50]:
-              message = line.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
-              print(f"::error::{message}")
+          lines = pathlib.Path(sys.argv[1]).read_text().splitlines()
+          message = "\n".join(lines[:200]).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+          print(f"::error::{message}")
           PYTHON
           fi
           exit "$status"
