@@ -32,7 +32,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
+          fetch-depth: 1
+      - name: Fetch only the audited commit
+        run: git fetch --depth=1 origin f28c36921b7e8d1482f964306ce596e7a404baa2
       - name: Verify bootstrap and historical audit evidence
         run: |
           python3 - <<'PY'

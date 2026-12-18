@@ -30,3 +30,14 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 
 - PR #4 belum mempunyai check karena `main` belum berisi workflow; pengecualian merge tanpa check A.0 sudah digunakan, sehingga tidak boleh menganggap check kosong sebagai hijau.
 - Pendekatan: tambahkan workflow audit yang memverifikasi penanda dan panjang prompt serta klaim struktur historis ADR terhadap commit yang diaudit. Ini adalah verifikasi P-001, bukan klaim bahwa CI produk atau P-002 sudah selesai. Checkout dipin ke SHA tag `actions/checkout` v7.0.1 yang diperiksa melalui GitHub API.
+
+## 2026-12-18 — P-001 selesai; P-002 dimulai
+
+- [PR #4](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/4) squash merge ke `main` pada `d67ac49fe0c230f7fc2cd75a5727a9bb4b362d15`.
+- Workflow audit lulus pada [PR](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50293731728) dan [main](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50293795910), membuktikan Actions dapat berjalan. Pengaturan Actions tetap tidak dapat dibaca melalui endpoint izin (403).
+- P-002: audit ulang workflow yang ada, hindari cache yang tak relevan, optimalkan checkout riwayat, dan verifikasi YAML serta run PR sebelum merge.
+
+## 2026-12-18 — P-002 audit ulang dan optimasi
+
+- `git ls-tree -r --name-only origin/main`: satu workflow `platform-audit.yml`, belum ada manifest Cargo, Gradle, renv atau npm. Tidak memasang cache untuk stack yang belum ada.
+- Workflow sudah membatasi push dan PR ke main, memakai path filter, concurrency, izin read-only, satu job dan timeout; debug/release, artefak dan matrix belum berlaku. Optimasi: checkout dangkal dan fetch hanya commit historis yang diperlukan, bukan seluruh riwayat. YAML diparse dengan PyYAML 6.0.3 sebagai pemeriksaan sintaks ringan; hasil CI tetap menentukan.
