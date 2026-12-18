@@ -1,0 +1,119 @@
+package id.statforge.designsystem.components
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import id.statforge.designsystem.theme.ColorRequest
+import id.statforge.designsystem.theme.DynamicColorInput
+import id.statforge.designsystem.theme.StatForgeTheme
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class OverflowUiTest {
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    @Test
+    fun horizontalNavigationKeepsDestinationReachableAtLargeFontAndNarrowWidth() {
+        val navigations = mutableListOf<String>()
+        composeRule.setContent {
+            OverflowTestTheme {
+                CompositionLocalProvider(LocalDensity provides Density(density = 1f, fontScale = 2f)) {
+                    Box(Modifier.width(280.dp)) {
+                        StatForgeHorizontalNavigation(
+                            selectedId = "data-studio",
+                            onNavigate = { navigations += it },
+                            overflowLabel = MoreDestinations,
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithTag(DestinationMenuTag).assertDoesNotExist()
+        composeRule.onNodeWithText(MoreDestinations).assertIsDisplayed().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag(DestinationMenuTag).assertIsDisplayed().performClick()
+        assertEquals(listOf("output-studio"), navigations)
+        composeRule.onNodeWithTag(DestinationMenuTag).assertDoesNotExist()
+    }
+
+    @Test
+    fun verticalNavigationKeepsDestinationReachableAtConstrainedHeight() {
+        val navigations = mutableListOf<String>()
+        composeRule.setContent {
+            OverflowTestTheme {
+                Box(Modifier.width(280.dp).height(180.dp)) {
+                    StatForgeVerticalNavigation(
+                        selectedId = "data-studio",
+                        onNavigate = { navigations += it },
+                        overflowLabel = MoreDestinations,
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithTag(DestinationMenuTag).assertDoesNotExist()
+        composeRule.onNodeWithText(MoreDestinations).assertIsDisplayed().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag(DestinationMenuTag).assertIsDisplayed().performClick()
+        assertEquals(listOf("output-studio"), navigations)
+        composeRule.onNodeWithTag(DestinationMenuTag).assertDoesNotExist()
+    }
+
+    @Test
+    fun profileGroupUsesIntrinsicOverflowAndReturnsStableOptionId() {
+        val selections = mutableListOf<String>()
+        composeRule.setContent {
+            OverflowTestTheme {
+                Box(Modifier.width(240.dp)) {
+                    StatForgeProfileGroup(
+                        selectedId = "spss",
+                        onSelected = { selections += it },
+                        overflowLabel = MoreProfiles,
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithTag(ProfileMenuTag).assertDoesNotExist()
+        composeRule.onNodeWithText(MoreProfiles).assertIsDisplayed().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag(ProfileMenuTag).assertIsDisplayed().performClick()
+        assertEquals(listOf("neutral"), selections)
+        composeRule.onNodeWithTag(ProfileMenuTag).assertDoesNotExist()
+    }
+
+    private companion object {
+        const val MoreDestinations = "More destinations"
+        const val MoreProfiles = "More profiles"
+        const val DestinationMenuTag = "destination-menu-output-studio"
+        const val ProfileMenuTag = "profile-menu-neutral"
+    }
+}
+
+@Composable
+private fun OverflowTestTheme(content: @Composable () -> Unit) {
+    StatForgeTheme(
+        request = ColorRequest(),
+        dynamicInput = DynamicColorInput(),
+        content = content,
+    )
+}

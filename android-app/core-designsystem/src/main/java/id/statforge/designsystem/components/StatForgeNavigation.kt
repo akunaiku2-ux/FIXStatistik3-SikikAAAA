@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import id.statforge.designsystem.theme.LocalStatForgeColors
 import id.statforge.designsystem.theme.LocalStatForgeShapes
@@ -134,6 +135,7 @@ private fun AppBarScope.addDestinationItems(
             },
             menuContent = { menuState ->
                 DropdownMenuItem(
+                    modifier = Modifier.testTag("destination-menu-${destination.id}"),
                     text = {
                         Text(
                             text = navigationLabel(destination, selected),

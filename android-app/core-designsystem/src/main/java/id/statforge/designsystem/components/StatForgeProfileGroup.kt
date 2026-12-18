@@ -14,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import id.statforge.designsystem.theme.LocalStatForgeColors
 import id.statforge.designsystem.theme.LocalStatForgeShapes
@@ -85,6 +86,7 @@ fun StatForgeProfileGroup(
                 },
                 menuContent = { menuState ->
                     DropdownMenuItem(
+                        modifier = Modifier.testTag("profile-menu-${option.id}"),
                         text = {
                             Text(
                                 if (selected) "Selected · ${option.label}" else option.label,
