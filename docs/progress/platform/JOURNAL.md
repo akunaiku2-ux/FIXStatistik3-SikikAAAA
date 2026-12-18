@@ -329,3 +329,7 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   meminta pencegahan ke depan tanpa mengubah riwayat atau menyangkal hasil tes.
 - Pengaturan repo masih menunjukkan auto-merge nonaktif serta merge/rebase
   diizinkan. Issue #49 tetap mencatat audit kecukupan eskalasi P-003.
+- Perjelas koordinasi Issue #35 dan #36: kebijakan draft dapat dipakai untuk
+  memperbaiki jalur agen tanpa menunggu PR PLATFORM yang membutuhkan perbaikan
+  tersebut. Perluas tes guard agar PR simulasi juga mengubah skrip guard, bukan
+  hanya aturan; eksekusi harus tetap memakai skrip dan aturan base.

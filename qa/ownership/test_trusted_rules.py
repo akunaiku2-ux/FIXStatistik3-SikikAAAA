@@ -25,6 +25,9 @@ class TrustedRulesTests(unittest.TestCase):
             "branch_overrides": {},
             "agents": {"core": {"allow": ["rust-core/**"], "deny": []}},
         }
+        self.guard_file = self.repo / "scripts" / "check_ownership.py"
+        self.guard_file.parent.mkdir()
+        self.guard_file.write_text(GUARD.read_text(encoding="utf-8"), encoding="utf-8")
         self.rule_file = self.repo / ".github" / "ownership.yml"
         self.rule_file.parent.mkdir()
         self.rule_file.write_text(json.dumps(self.rules), encoding="utf-8")
@@ -45,11 +48,15 @@ class TrustedRulesTests(unittest.TestCase):
         }
         event_file = self.repo / "event.json"
         event_file.write_text(json.dumps(event), encoding="utf-8")
-        # Trusted execution reads the base rules, while git objects retain PR changes.
+        # Trusted execution reads the base rules and script, while head remains Git data.
         self.rule_file.write_text(json.dumps(self.rules), encoding="utf-8")
+        self.guard_file.write_text(
+            self.git("show", f"{self.base}:scripts/check_ownership.py"),
+            encoding="utf-8",
+        )
         env = dict(os.environ, GITHUB_EVENT_PATH=str(event_file))
         return subprocess.run(
-            [sys.executable, str(GUARD)], cwd=self.repo, env=env,
+            [sys.executable, str(self.guard_file)], cwd=self.repo, env=env,
             capture_output=True, text=True, check=False,
         )
 
@@ -69,9 +76,11 @@ class TrustedRulesTests(unittest.TestCase):
         relaxed = dict(self.rules)
         relaxed["agents"] = {"core": {"allow": ["**"], "deny": []}}
         self.rule_file.write_text(json.dumps(relaxed), encoding="utf-8")
+        self.guard_file.write_text("raise SystemExit(0)\n", encoding="utf-8")
         self.git("add", ".")
         self.git("commit", "-qm", "feat(core): attempt unauthorized change\n\nAgent: core")
         result = self.run_guard()
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("android-app/unsafe.txt", result.stdout)
         self.assertIn(".github/ownership.yml", result.stdout)
+        self.assertIn("scripts/check_ownership.py", result.stdout)
