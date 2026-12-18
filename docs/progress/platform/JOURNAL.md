@@ -13,3 +13,9 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - `gh repo view`: `isPrivate=false` (publik), `hasIssuesEnabled=true`, default branch `main`.
 - Label bawaan GitHub saja (bug, documentation, dll.); label `for:*` belum ada.
 - Langkah berikutnya: P-001 audit lengkap + ADR `PLATFORM-0001`, lalu P-002 optimasi CI/CD.
+
+## 2026-12-18 — Koreksi urutan dan bukti
+
+- P-001 sempat dimulai sebelum A.0 selesai, dan entri awal menyebutnya `IN_PROGRESS`. Sesuai A.0, kembalikan P-001 ke `TODO` sampai bootstrap digabung ke main. Observasi audit awal di atas bersifat pendahuluan, bukan bukti penyelesaian tugas.
+- Percobaan awal P-002 menghasilkan draft workflow dan skrip placeholder yang belum tervalidasi; seluruh draft yang belum dilacak dibuang. Tidak ada tugas P-002 yang dinyatakan selesai.
+- Penanda A.0 pada TRACEABILITY diperbaiki: keberadaan file pada branch belum membuktikan penggabungan ke main.

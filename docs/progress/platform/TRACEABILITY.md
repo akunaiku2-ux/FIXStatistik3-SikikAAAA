@@ -4,9 +4,9 @@ Diperbarui di setiap batas tugas. Setiap baris: persyaratan prompt → file/modu
 
 | Persyaratan | File / modul | Tes / bukti | Status |
 |---|---|---|---|
-| A.0 simpan prompt utuh | `docs/agents/platform/MASTER_PROMPT.md` | `tail`, `grep -c` judul (2/14/13), 65999 byte | DONE |
-| A.0 LEDGER/JOURNAL/TRACEABILITY | `docs/progress/platform/` | file ada di branch sesi | DONE |
-| P-001 audit + ADR 0001 | `docs/adr/PLATFORM-0001-*.md` | perintah audit di JOURNAL | IN_PROGRESS |
+| A.0 simpan prompt utuh | `docs/agents/platform/MASTER_PROMPT.md` | Salinan dibandingkan dengan lampiran; PR dan merge belum selesai | IN_PROGRESS |
+| A.0 LEDGER/JOURNAL/TRACEABILITY | `docs/progress/platform/` | file ada di branch sesi; PR dan merge belum selesai | IN_PROGRESS |
+| P-001 audit + ADR 0001 | `docs/adr/PLATFORM-0001-*.md` | belum diverifikasi lengkap | TODO |
 | P-002 optimasi CI/CD (B.3) | `.github/workflows/` | YAML valid, PR merged, run hijau | TODO |
 | P-003 label/templat/berkas akar | `.github/`, `LICENSE`, `.editorconfig`, `.gitignore`, `CONTRIBUTING.md`, `SECURITY.md` | `gh label list`, file ada | TODO |
 | P-004 penjaga kepemilikan (B.5) | `.github/ownership.yml`, `ci-guard.yml` | PR uji pelanggaran gagal guard lalu ditutup | TODO |
