@@ -67,3 +67,9 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
 - Katalog antar-sample berbeda dan tidak menggantikan ADR-0001. Opt-in Expressive pada Jetcaster tidak dianggap mengalahkan referensi API resmi Material 3 1.5.0; resolusi aktual harus dibuktikan pada A-009/A-011.
 - Lisensi akar referensi memuat Apache-2.0 dengan atribusi AOSP; `ASSETS_LICENSE` tiap sample membedakan font SIL OFL 1.1. Provenance gambar eksternal tetap perlu pemeriksaan tersendiri. Tidak ada kode/aset yang disalin; Issue #8 tetap menjadi gerbang klarifikasi reuse StatForge.
 - Studi bersifat statis: tidak ada build, emulator, atau tes yang dijalankan/diklaim lulus. A-003 tetap `IN_PROGRESS` sampai PR #10 terbukti ter-merge.
+
+## 2026-12-18T12:18:10Z — A-003 selesai; batas dan awal A-004
+
+- PR #10 terbukti `MERGED` dengan squash commit `f59d817e36d89b9cfc87af92a1972c046aa7010a`; SHA-256 studi setelah sinkronisasi tetap `458ab963bb4bf779746371c2ec8faad8ebcaa4248e668d9e4b59cfc0619ef428`. A-003 baru ditandai `DONE` setelah bukti merge tersebut.
+- `origin/main` tetap pada `f59d817`, CHARTER v2.0.0, working tree bersih. Issue `for:app` terbuka #5 dan #8 tanpa komentar baru; tidak ada PR sesi terbuka, request antar-agen, workflow, `.github/`, `rust-core/`, atau `android-app/engine-bridge/`.
+- A-004 ditandai `IN_PROGRESS`. Sumber berikutnya adalah Material-3-Design-Kit; fokus pada token dan komponen M3 dengan revisi, lisensi, serta atribusi yang diverifikasi dari sumber aktual.
