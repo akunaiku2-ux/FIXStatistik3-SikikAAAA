@@ -1,0 +1,88 @@
+{
+  "contract": "1.0",
+  "method_id": "general.descriptives.summary",
+  "profile": "neutral",
+  "seed": 42,
+  "engine_version": "0.1.0-test",
+  "options_effective": {"decimals": 2},
+  "warnings": [
+    {
+      "code": "W_SYNTHETIC",
+      "message_id": "Fixture sintetis",
+      "message_en": "Synthetic fixture",
+      "future_warning_key": "ignored"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "table",
+      "id": "summary",
+      "title": "Summary",
+      "columns": [
+        {
+          "key": "mean",
+          "label": "Mean",
+          "align": "right",
+          "format": "num",
+          "decimals": 2,
+          "future_column_key": true
+        }
+      ],
+      "rows": [[1.25, null], ["text", 2]],
+      "notes": ["Synthetic"],
+      "future_table_key": true
+    },
+    {
+      "type": "chart",
+      "id": "future-chart",
+      "chart_kind": "future_chart",
+      "title": "Future chart",
+      "x_axis": {"label": "X", "min": 0, "max": 10, "future_axis_key": true},
+      "y_axis": {"label": "Y"},
+      "series": [
+        {
+          "name": "Series",
+          "kind": "line",
+          "x": [1, 2],
+          "y": [3, 4],
+          "lo": [2, 3],
+          "hi": [4, 5],
+          "future_series_key": true
+        }
+      ],
+      "annotations": [{"note": "future"}],
+      "future_chart_key": true
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "markdown": "**Synthetic**",
+      "future_text_key": true
+    },
+    {
+      "type": "model_result",
+      "id": "model",
+      "node_stats": {"construct": {"r2": 0.5, "future_stat": 1}},
+      "edge_stats": {"a->b": {"beta": 0.2}},
+      "flags": {"converged": true},
+      "future_model_block_key": true
+    },
+    {
+      "type": "hologram",
+      "id": "future-block",
+      "payload": {"x": 1}
+    }
+  ],
+  "references": [
+    {
+      "id": "ref-1",
+      "citation_text": "Synthetic fixture",
+      "doi": null,
+      "url": null,
+      "why_id": "Fixture parser",
+      "why_en": "Parser fixture",
+      "verified": false
+    }
+  ],
+  "future_result_key": "ignored"
+}

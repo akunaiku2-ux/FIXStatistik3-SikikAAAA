@@ -1,0 +1,21 @@
+{
+  "ok": false,
+  "issues": [
+    {
+      "severity": "error",
+      "slot": "variables",
+      "column": "age",
+      "code": "E_TYPE_MISMATCH",
+      "message_id": "Tipe kolom tidak sesuai",
+      "message_en": "Column type does not match",
+      "fix": {
+        "action_id": "make_dummies",
+        "label_id": "Buat dummy",
+        "label_en": "Create dummy variables",
+        "payload": {"column": "age", "future_payload": true}
+      },
+      "future_issue_key": "ignored"
+    }
+  ],
+  "future_validation_key": "ignored"
+}

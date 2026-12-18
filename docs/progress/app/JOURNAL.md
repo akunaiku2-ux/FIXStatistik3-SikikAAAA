@@ -231,3 +231,23 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   kontrak A.7.2, parser bertipe, pemeta galat, loader refleksi, dan tes fixture.
 - Aktivasi ini tidak menulis implementasi engine-api. A-011 s.d. A-040 tetap
   TODO; hanya `image-search/` yang tetap untracked dan tidak di-stage.
+
+## 2026-12-18T16:47:24Z — A-010: fixture dan kontrak awal engine-api
+
+- Aktivasi PR #42 ter-merge sebagai `7fa8d4b81ec14725c9d6705926dcf6b4591a5efd`.
+  Implementasi dimulai hanya setelah merge tersebut; A-009.1 tetap
+  BLOCKED_EXTERNAL dan A-011 s.d. A-040 tetap TODO.
+- Sumber resmi Kotlin memverifikasi plugin serialization 2.5.0 dengan runtime
+  1.13.0; metadata Maven memverifikasi JUnit 4.13.2 dan lisensi Apache-2.0
+  runtime. Keputusan serta batas model dicatat pada ADR APP-0003.
+- Delapan fixture sintetis dan tes ditulis sebelum implementasi untuk signature
+  A.7.2, field tak dikenal, null sel, seed u64 maksimum, fallback blok/chart,
+  mapper galat, dan loader refleksi. Fake loader hanya berada pada src/test.
+- Implementasi awal menambahkan interface, model/parser, serializer blok,
+  EngineErrorMapper, dan EngineGatewayLoader. Parser mengabaikan field baru
+  tetapi tidak memaksa tipe yang salah; mapper tidak memuat details/technical.
+- Build dan tes Actions belum dijalankan pada titik entri ini sehingga belum
+  ada klaim kompilasi, jumlah test case, integrasi bridge, emulator, atau
+  oracle. Verifikasi wajib memakai dev-android workspace product variant debug
+  pada ref
+  implementasi Arena.

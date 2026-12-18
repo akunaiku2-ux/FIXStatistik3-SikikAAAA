@@ -1,0 +1,8 @@
+{
+  "engine_version": "0.1.0-test",
+  "contract_version": "1.0",
+  "git_sha": "abc123",
+  "methods_implemented": ["general.descriptives.summary"],
+  "methods_planned": ["general.reg.ols"],
+  "future_top_level": {"ignored": true}
+}

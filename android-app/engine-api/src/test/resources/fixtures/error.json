@@ -1,0 +1,16 @@
+{
+  "code": "E_SINGULAR_MATRIX",
+  "message_id": "Matriks tunggal tidak dapat dianalisis",
+  "message_en": "The singular matrix cannot be analyzed",
+  "suggested_actions": [
+    {
+      "action_id": "enable_ridge",
+      "label_id": "Aktifkan ridge",
+      "label_en": "Enable ridge",
+      "payload": {"alpha": 0.1}
+    }
+  ],
+  "details": {"matrix": "xTx"},
+  "technical": "SingularMatrixError SECRET-TECHNICAL-MARKER at hidden line",
+  "future_error_key": "ignored"
+}
