@@ -147,3 +147,41 @@ jobs:
           PYTHON
           fi
           exit "$status"
+  links-local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install verified lychee
+        shell: bash
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/lychee.tar.gz" \
+            https://github.com/lycheeverse/lychee/releases/download/lychee-v0.24.2/lychee-x86_64-unknown-linux-musl.tar.gz
+          echo '73657a111819a30c47c08352896796f23d64e4eb2b3ed39b6d32149241566fc5  '"$RUNNER_TEMP/lychee.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/lychee-unpacked"
+          tar -xzf "$RUNNER_TEMP/lychee.tar.gz" -C "$RUNNER_TEMP/lychee-unpacked"
+          mapfile -t candidates < <(find "$RUNNER_TEMP/lychee-unpacked" -type f -name lychee -perm /111)
+          if (( ${#candidates[@]} != 1 )); then
+            echo '::error::Expected exactly one lychee executable in verified release archive'
+            exit 1
+          fi
+          echo "LYCHEE_BIN=${candidates[0]}" >> "$GITHUB_ENV"
+      - name: Check local Markdown links and fragments
+        shell: bash
+        run: |
+          git ls-files -- '*.md' > "$RUNNER_TEMP/markdown-files.txt"
+          set +e
+          "$LYCHEE_BIN" --offline --include-fragments --no-progress --files-from "$RUNNER_TEMP/markdown-files.txt" 2>&1 | tee "$RUNNER_TEMP/links.log"
+          status=${PIPESTATUS[0]}
+          set -e
+          if (( status != 0 )); then
+            python3 - "$RUNNER_TEMP/links.log" <<'PYTHON'
+          import pathlib
+          import sys
+
+          text = pathlib.Path(sys.argv[1]).read_text()[-3000:]
+          message = text.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+          print(f"::error::{message}")
+          PYTHON
+          fi
+          exit "$status"
