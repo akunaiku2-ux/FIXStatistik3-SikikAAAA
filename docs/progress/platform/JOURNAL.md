@@ -299,3 +299,7 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   guard dari base dengan izin baca. Job yang mengeksekusi kode head tidak
   berjalan pada event target. Shadow job PR menguji jalur yang sama sebelum
   merge; event target baru aktif setelah workflow tersebut ada di main.
+- [Run 50359495535](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50359495535)
+  membuktikan shadow job memakai base dan lulus pada PR sendiri. Tes serangan
+  menggunakan repo Git terisolasi, bukan event target sebenarnya. Dokumentasikan
+  batas tersebut dan fakta bahwa proteksi server belum dapat diverifikasi.
