@@ -14,7 +14,8 @@ Matriks ini diinisialisasi pada A.0 dan diperbarui bersama bukti setiap tugas. S
 | B.2 Struktur Gradle dan arsitektur MVI | `android-app/` sesuai modul yang ditetapkan | `assembleDebug`, `testDebugUnitTest`, `lintDebug` pada CI bila tersedia | PLANNED |
 | B.3/A-002 Referensi Orion-Store | `docs/design/references/orion-store.md` | Revisi `2f6ad989af397c4a2e35b23c5997043a2259fe51`; PR #9/commit `75ac6bc`; lisensi/atribusi; Issue #8 | DONE |
 | B.3/A-003 Referensi compose-samples | `docs/design/references/compose-samples.md` | Revisi `924e1b5587f54f1a8b48c39aee0f30c2f503f97d`; PR #10/commit `f59d817`; 83 tautan tervalidasi; Apache-2.0/OFL; studi statis | DONE |
-| B.3/A-004 Referensi Material-3-Design-Kit | `docs/design/references/material-3-design-kit.md` | Revisi `4d26a5a84cb594b6f3150e2220e3d0a60c904251`; 25 sumber Kotlin + dua tes template; token/komponen/kontras; 36 tautan tervalidasi; Apache-2.0/provenance dan Issue #8; studi statis | IN_PROGRESS |
+| B.3/A-004 Referensi Material-3-Design-Kit | `docs/design/references/material-3-design-kit.md` | Revisi `4d26a5a84cb594b6f3150e2220e3d0a60c904251`; PR #11/commit `d350aed`; 25 sumber + dua tes; 36 tautan/kontras tervalidasi; provenance dan studi statis | DONE |
+| B.3/A-005 Referensi Rhythm | `docs/design/references/rhythm.md` | Interaksi/motion/layar padat, revisi sumber, lisensi dan atribusi | IN_PROGRESS |
 | B.3 Bahasa desain | Enam catatan referensi dan `docs/design/design-language.md` | Sumber dan lisensi terdokumentasi; token tercermin pada design system | IN_PROGRESS |
 | B.4 Enam hukum kemudahan pengguna | Alur sample, katalog generik, guard, undo/redo, auto-save, galat manusiawi | Tes untuk setiap hukum termasuk tiga ketukan | PLANNED |
 | B.5 Empat workspace | Data Studio, Analyze & Console, Model Canvas, Output Studio | Tes navigasi, fungsi, rendering, dan integrasi gateway | PLANNED |
