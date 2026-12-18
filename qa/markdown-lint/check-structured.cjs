@@ -1,12 +1,12 @@
 'use strict';
 
-// Parse tracked YAML and JSON using pinned dependencies, including duplicate keys.
+// Parse tracked YAML and JSON using pinned dependencies, rejecting duplicate YAML keys.
 const fs = require('node:fs');
 const { execFileSync } = require('node:child_process');
 const yaml = require('js-yaml');
 
 function validate(path, content) {
-  if (path.endsWith('.json')) {
+  if (path.toLowerCase().endsWith('.json')) {
     JSON.parse(content);
   } else {
     yaml.loadAll(content);

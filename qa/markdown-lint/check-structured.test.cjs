@@ -11,6 +11,7 @@ test('accepts valid JSON and YAML', () => {
 
 test('rejects malformed JSON, YAML and duplicate YAML keys', () => {
   assert.throws(() => validate('sample.json', '{]'));
+  assert.throws(() => validate('sample.JSON', '{key: value}'));
   assert.throws(() => validate('sample.yml', 'key: [\n'));
   assert.throws(() => validate('sample.yaml', 'key: one\nkey: two\n'));
 });
