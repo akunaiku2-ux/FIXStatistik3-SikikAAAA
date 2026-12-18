@@ -162,3 +162,9 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 
 - Tiga workflow `workflow_dispatch` telah terdaftar di `main` dan masing-masing diuji dengan run nyata pada proyek smoke; kegagalan saat produk belum ada juga tercatat. Tambahkan `docs/ci/developer-workflows.md` agar rekan mengetahui input, batasan dan CLI harness P-012 yang perlu diintegrasikan.
 - Tinjauan kriteria P-005 membedakan ketersediaan dan pengujian dispatch dari implementasi CORE/APP dan oracle pada tugas berikutnya. Keberhasilan smoke tidak diklaim sebagai build produk atau verifikasi numerik; kesesuaian CLI harness wajib diuji pada P-012.
+
+## 2026-12-18 — P-005 selesai dalam cakupan dispatch; P-006 dimulai
+
+- [PR #25](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/25) digabung pada `682ba2a8d33bfa68a85b79691f886f45ad511053`. P-005 mensyaratkan tiga workflow dispatch teruji; ketiganya teruji nyata pada proyek smoke terpisah, termasuk uji negatif dan batasan yang dituliskan. P-005 selesai hanya dalam cakupan penyediaan dispatch, **bukan** klaim bahwa aplikasi, mesin, atau perbandingan oracle telah lulus.
+- CLI harness `--profile`/`--method` pada `dev-oracle` masih kontrak yang direncanakan dan wajib diimplementasikan serta diverifikasi pada P-012; produk CORE/APP pada `main` belum ada. Tidak ada data numerik atau fixture palsu yang dibuat.
+- Batas tugas: cek ulang pengaturan repo masih menunjukkan auto-merge nonaktif serta merge commit/rebase aktif; P-003 tetap `BLOCKED_EXTERNAL`. Mulai P-006, audit `ci-guard` terhadap B.9, tulis tes dan tambahkan pemeriksa secara bertahap di Actions.
