@@ -3,6 +3,13 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+android {
+    testOptions {
+        // Robolectric must see the merged debug manifest that declares ComponentActivity.
+        unitTests.isIncludeAndroidResources = true
+    }
+}
+
 dependencies {
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.runtime)
