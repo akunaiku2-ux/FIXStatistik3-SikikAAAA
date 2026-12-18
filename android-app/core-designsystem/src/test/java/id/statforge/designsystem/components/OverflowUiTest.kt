@@ -14,6 +14,7 @@ import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
@@ -56,8 +57,21 @@ class OverflowUiTest {
         val displayed = overflow.isDisplayed()
         val bounds = overflow.getBoundsInRoot()
         val unclippedBounds = overflow.getUnclippedBoundsInRoot()
+        val destinationStates = listOf(
+            "Selected · Data Studio",
+            "Analyze Console",
+            "Model Canvas",
+            "Output Studio",
+        ).joinToString { label ->
+            runCatching {
+                val node = composeRule.onNodeWithText(label)
+                "$label(displayed=${node.isDisplayed()}, bounds=${node.getBoundsInRoot()})"
+            }.getOrElse { "$label(error=${it.message})" }
+        }
+        val rootBounds = composeRule.onRoot().getBoundsInRoot()
         assertTrue(
-            "Overflow displayed=$displayed bounds=$bounds unclipped=$unclippedBounds",
+            "Overflow displayed=$displayed bounds=$bounds unclipped=$unclippedBounds " +
+                "root=$rootBounds destinations=$destinationStates",
             displayed,
         )
         overflow.performClick()
