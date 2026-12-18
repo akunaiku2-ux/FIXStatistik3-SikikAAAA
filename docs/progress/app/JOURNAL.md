@@ -51,3 +51,19 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
 - Lisensi referensi adalah GPL-3.0 dengan atribusi RookieEnough/RookieZ. Pemeriksaan menemukan `LICENSE` akar StatForge juga memuat teks GPL versi 3 tetapi berbeda byte dengan referensi, sementara charter mencatat rencana Apache-2.0 bila belum ada lisensi. Tidak ada kode/aset referensi yang disalin.
 - Issue #8 meminta PLATFORM mengklarifikasi lisensi otoritatif sebelum reuse implementasi/aset: https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/8
 - Studi bersifat statis; reference app tidak di-build/dijalankan dan screenshot tidak diklaim sebagai bukti visual independen. A-002 belum ditandai `DONE` sebelum PR hasilnya ter-merge.
+
+## 2026-12-18T12:11:49Z — A-002 selesai; batas dan awal A-003
+
+- PR #9 terbukti `MERGED` dengan squash commit `75ac6bc0e695d138d759a05906b1983c4a532629`; A-002 baru ditandai `DONE` setelah bukti merge tersebut.
+- `origin/main` tetap pada `75ac6bc`, CHARTER v2.0.0, working tree bersih. Issue `for:app` terbuka #5 dan #8 tanpa komentar baru; tidak ada PR sesi terbuka, request antar-agen, workflow, `.github/`, `rust-core/`, atau `android-app/engine-bridge/`.
+- A-003 ditandai `IN_PROGRESS`. Sumber berikutnya adalah android/compose-samples; fokus pada praktik Compose adaptif dan arsitektur, dengan lisensi serta atribusi yang diverifikasi dari revisi aktual.
+
+## 2026-12-18T12:15:42Z — Studi compose-samples A-003
+
+- Draft PR #10 dibuka sejak commit awal A-003 (`8055210`). Clone read-only depth-one android/compose-samples berada pada revisi `924e1b5587f54f1a8b48c39aee0f30c2f503f97d` bertanggal `2026-12-04T08:33:01+00:00`.
+- Membaca README/lisensi/katalog enam proyek independen serta sumber terpilih Reply, JetNews, Jetchat, Jetcaster, JetLagged, dan Jetsnack. `docs/design/references/compose-samples.md` mencatat 83 tautan immutable yang seluruhnya cocok dengan berkas pada clone.
+- Temuan utama: back stack Navigation 3 sebagai sumber kebenaran, state saved per tujuan, list-detail/supporting-pane berdasarkan jendela dan posture, grid adaptif 362 dp, pane 360 dp/spacer 24 dp, list JetNews 334 dp, state immutable/event, galat terlokalisasi dengan Retry, serta pemisahan perhitungan grafik dari drawing.
+- Catatan kritis: Reply memiliki referensi `navSuiteType` tanpa deklarasi call-site yang ditemukan dan akses `emails.first()` tanpa guard; JetLagged mendeklarasikan 48 bucket tetapi `0..numberEntries` menghasilkan 49 iterasi serta membaca data global dalam pengelompokan; Jetchat memiliki dua tes `@Ignore` dan `Thread.sleep(200)`; Jetsnack sengaja gagal setiap operasi tambah/kurang keranjang kelima. Semua dicatat sebagai pola yang tidak boleh disalin.
+- Katalog antar-sample berbeda dan tidak menggantikan ADR-0001. Opt-in Expressive pada Jetcaster tidak dianggap mengalahkan referensi API resmi Material 3 1.5.0; resolusi aktual harus dibuktikan pada A-009/A-011.
+- Lisensi akar referensi memuat Apache-2.0 dengan atribusi AOSP; `ASSETS_LICENSE` tiap sample membedakan font SIL OFL 1.1. Provenance gambar eksternal tetap perlu pemeriksaan tersendiri. Tidak ada kode/aset yang disalin; Issue #8 tetap menjadi gerbang klarifikasi reuse StatForge.
+- Studi bersifat statis: tidak ada build, emulator, atau tes yang dijalankan/diklaim lulus. A-003 tetap `IN_PROGRESS` sampai PR #10 terbukti ter-merge.
