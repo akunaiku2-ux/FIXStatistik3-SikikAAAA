@@ -16,6 +16,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.printToString
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import id.statforge.designsystem.theme.ColorRequest
@@ -65,13 +66,15 @@ class OverflowUiTest {
         ).joinToString { label ->
             runCatching {
                 val node = composeRule.onNodeWithText(label)
-                "$label(displayed=${node.isDisplayed()}, bounds=${node.getBoundsInRoot()})"
+                "$label(displayed=${node.isDisplayed()}, bounds=${node.getBoundsInRoot()}, " +
+                    "unclipped=${node.getUnclippedBoundsInRoot()})"
             }.getOrElse { "$label(error=${it.message})" }
         }
         val rootBounds = composeRule.onRoot().getBoundsInRoot()
+        val semanticsTree = composeRule.onRoot(useUnmergedTree = true).printToString(maxDepth = 30)
         assertTrue(
             "Overflow displayed=$displayed bounds=$bounds unclipped=$unclippedBounds " +
-                "root=$rootBounds destinations=$destinationStates",
+                "root=$rootBounds destinations=$destinationStates tree=$semanticsTree",
             displayed,
         )
         overflow.performClick()
