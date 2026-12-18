@@ -205,3 +205,6 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - Susun unit test untuk pengenalan prompt yang persis, pelindung perubahan
   sejarah JOURNAL, dan pemilihan temuan pada entri baru. Implementasi,
   pemilihan dasar pembanding yang aman, dan verifikasi Actions masih menyusul.
+- Implementasikan fungsi kebijakan sebagai unit kecil tanpa mengubah check
+  Markdown yang sudah ada; tes dijalankan dalam Actions sebelum integrasi
+  pemilihan baseline dan linter. Belum ada klaim lint keseluruhan lulus.
