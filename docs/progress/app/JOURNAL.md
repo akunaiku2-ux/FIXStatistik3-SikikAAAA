@@ -177,3 +177,27 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
 - Baseline read-only dijalankan dengan `markdownlint-cli 0.50.1` serta lockfile dari PR #28 yang diinstal terpisah di `/tmp/a0091-markdown-lint`. Perintah terhadap seluruh Markdown terlacak menghasilkan exit `xargs` 123 dan 2.433 temuan pada 26 file, selaras dengan job Markdown PR #28 yang masih gagal. Sebanyak 1.586 temuan berada pada jalur APP; rincian per path/rule disimpan di `/tmp/a0091-current-counts.json`. Ini reproduksi lint, bukan persetujuan bahwa seluruh aturan default harus diterapkan.
 - Workflow PR #28 saat ini menjalankan aturan default pada seluruh Markdown terlacak tanpa pengecualian prompt atau jurnal, sedangkan Issue #35 melarang reformat prompt verbatim dan JOURNAL APP bersifat append-only. Hash prompt, JOURNAL, design-language, dan seluruh studi desain dibekukan di `/tmp/a0091-protected-before.sha256`. Tidak ada reformat massal atau perubahan konfigurasi PLATFORM yang dilakukan.
 - A-009.1 ditandai IN_PROGRESS melalui aktivasi terpisah ini untuk mengevaluasi pendekatan dan memisahkan temuan substantif dari konflik kebijakan. A-009 tetap DONE; A-010 s.d. A-040 tetap TODO. Hanya `image-search/` yang tetap untracked dan tidak di-stage.
+
+## 2026-12-18T16:38:15Z — A-009.1: triase lint dan dependensi kebijakan
+
+- Baseline read-only pada `67a6046` memakai linter terkunci PR #28 dan
+  menghasilkan 2.433 temuan/26 file, termasuk 1.586 pada jalur APP. Aktivasi
+  PR #38 sudah ter-merge sebagai `ccfbfb1`; baseline tidak diklaim sebagai
+  hasil setelah aktivasi.
+- Enam heading pada studi Orion diberi konteks section untuk menghilangkan
+  empat temuan MD024. Tidak ada anchor internal yang mereferensikan heading
+  lama. Token desain, bukti studi, lisensi, dan atribusi tidak diubah.
+- ADR APP-0002 mencatat enam pendekatan investigasi/perbaikan. Probe `--fix`
+  pada salinan menyisakan MD013; scoped lint mengisolasi MD024; ignore file
+  dapat melindungi prompt/JOURNAL tetapi miliknya berada pada wilayah
+  PLATFORM. Tidak ada pendekatan yang dijadikan klaim lint repo hijau.
+- Issue #39 dibuka untuk PLATFORM dengan keputusan yang dibutuhkan. Issue #35
+  tetap terbuka. MD013/MD034/MD060 tidak direformat massal sementara kebijakan
+  belum pasti; A-009.1 tidak diklaim DONE.
+- Scoped lint lulus untuk 12 dokumen mutable APP; ADR dan probe fragmen baru
+  lulus default lint. Perbandingan penuh terhadap archive `ccfbfb1` berubah dari
+  2.437 menjadi 2.433 temuan, dengan satu-satunya delta empat MD024 Orion
+  hilang. Default lint seluruh repo tetap gagal dan tidak diklaim hijau.
+- Enam tes ownership dan lima setup test lulus. Hash prompt serta desain
+  non-Orion tetap sama; prefix JOURNAL byte-for-byte dan `android-app/` tidak
+  berubah. A-010 s.d. A-040 tetap TODO.
