@@ -48,12 +48,14 @@ class StatForgeShapes(
     }
 
     companion object {
-        val Default = StatForgeShapes()
         val SquareCorner: CornerSize = CornerSize(0.dp)
         val SmallCorner: CornerSize = CornerSize(8.dp)
         val MediumCorner: CornerSize = CornerSize(12.dp)
         val LargeCorner: CornerSize = CornerSize(16.dp)
         val SheetCorner: CornerSize = CornerSize(28.dp)
         val PillCorner: CornerSize = CornerSize(50)
+
+        // Default arguments read these corners, so every corner must initialize first.
+        val Default = StatForgeShapes()
     }
 }
