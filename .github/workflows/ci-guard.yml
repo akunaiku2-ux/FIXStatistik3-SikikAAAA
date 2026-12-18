@@ -92,7 +92,7 @@ jobs:
         shell: bash
         run: |
           set +e
-          "$TYPOS_BIN" --format brief | tee "$RUNNER_TEMP/typos.log"
+          "$TYPOS_BIN" --config .github/typos.toml --format brief | tee "$RUNNER_TEMP/typos.log"
           status=${PIPESTATUS[0]}
           set -e
           if (( status != 0 )); then
