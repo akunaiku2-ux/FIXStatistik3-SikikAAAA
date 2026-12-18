@@ -1,0 +1,48 @@
+name: dev-rust
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Cargo package name (empty for workspace)
+        type: string
+      test_filter:
+        description: Cargo test name filter (optional)
+        type: string
+      features:
+        description: Cargo features separated by commas (optional)
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check workspace exists
+        run: |
+          if [ ! -f rust-core/Cargo.toml ]; then
+            echo '::error::rust-core/Cargo.toml is absent on the selected ref.'
+            exit 1
+          fi
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable branch, verified 2026-12-18
+      - name: Test selected Rust package
+        env:
+          PACKAGE: ${{ inputs.package }}
+          FILTER: ${{ inputs.test_filter }}
+          FEATURES: ${{ inputs.features }}
+        shell: bash
+        run: |
+          args=(test --manifest-path rust-core/Cargo.toml)
+          if [[ -n "$PACKAGE" ]]; then args+=(--package "$PACKAGE"); else args+=(--workspace); fi
+          if [[ -n "$FEATURES" ]]; then args+=(--features "$FEATURES"); fi
+          if [[ -n "$FILTER" ]]; then args+=(-- "$FILTER"); fi
+          printf 'Rust developer tests on `%s`.\n' "$GITHUB_REF_NAME" >> "$GITHUB_STEP_SUMMARY"
+          cargo "${args[@]}"

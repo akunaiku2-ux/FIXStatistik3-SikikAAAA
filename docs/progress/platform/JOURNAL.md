@@ -92,3 +92,24 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - [Run 50296858142](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50296858142) lulus setelah format trailer Arena ditangani. Untuk menguji kegagalan PR tanpa menyentuh file agen lain atau membuat branch terlarang, sementara identitas branch PLATFORM pada konfigurasi PR disimulasikan sebagai CORE. Path PLATFORM dan trailer seharusnya ditolak; identitas dikembalikan setelah run. Ini bukan pengganti bukti PR terpisah yang ditutup sesuai B.5.
 
 - [Run negatif 50296982482](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50296982482): unit test lulus, langkah enforcement gagal pada PR simulasi seperti diharapkan. Pemetaan branch dipulihkan ke PLATFORM segera sesudahnya; run baru harus hijau sebelum PR digabung.
+
+## 2026-12-18 — P-004: PR uji terpisah
+
+- [PR #17](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/17) digabung pada `a84998a4ae9adc7be214607f26a56b193b6fee17`, setelah [run hijau](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50297056296). Negatif simulasi sebelumnya gagal seperti diharapkan.
+- Buat PR uji terpisah pada branch sesi tetap: simulasi identitas CORE untuk file PLATFORM yang memang menjadi wilayah PLATFORM; guard harus gagal, lalu PR ditutup tanpa merge dan identitas dipulihkan. Tidak ada file di wilayah agen lain yang ditulis.
+
+- [PR uji #18](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/18) menunjukkan [run 50297247575](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50297247575) lulus unit test tetapi gagal pada enforcement, sesuai simulasi. PR ditutup tanpa merge; identitas branch dipulihkan ke PLATFORM. Ini tes dengan identitas simulasi, bukan PR agen CORE yang benar-benar menyentuh wilayah lain.
+
+## 2026-12-18 — P-004 selesai; P-005 dimulai
+
+- [PR #17](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/17) digabung dengan CI hijau. [PR uji #18](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/18) ditutup tanpa merge setelah guard menolak identitas CORE yang disimulasikan pada path PLATFORM. Simulasi digunakan untuk menjaga larangan menulis path agen lain dan batas branch Arena.
+- `git log origin/main --name-only` hingga akar diperiksa: commit APP setelah bootstrap menyentuh jalur APP dan PLATFORM menyentuh jalur PLATFORM. Commit akar memuat `LICENSE` dan dokumen CORE tanpa parent, sehingga tidak menyimpulkan file lisensi ditambahkan oleh agen dari daftar tersebut.
+- Periksa ulang P-003: API masih melaporkan auto-merge nonaktif dan metode merge commit/rebase aktif; hambatan administratif tetap terbuka. Issue lintas agen #5 dan #8 tetap terbuka.
+- P-005 dimulai: rancang workflow dispatch dengan input yang tervalidasi dan kegagalan jelas saat komponen belum tersedia; tidak mengklaim build produk berhasil sebelum ada komponen dan run nyata.
+
+## 2026-12-18 — P-005 implementasi awal
+
+- `main` belum memiliki `rust-core/`, `android-app/` atau harness oracle; workflow dispatch memeriksa komponen pada ref yang dipilih dan gagal jelas jika belum ada, bukan melaporkan tes palsu. Belum memasang cache teknologi yang tidak hadir. Checkout, setup Java dan toolchain Rust dipin ke SHA yang diperiksa melalui GitHub API.
+- Workflow menerima input sebagai variabel lingkungan dan argumen shell berarray, bukan interpolasi mentah ke perintah. Antarmuka harness oracle masih asumsi awal dan harus diselaraskan saat P-012; belum ada klaim verifikasi numerik.
+
+- Tinjauan sendiri P-005: filter Gradle harus diterapkan pada task test terpisah dari task assemble. Untuk oracle, jangan memakai filter `cargo test` yang bisa berhasil dengan nol tes; antarmuka CLI yang direncanakan menggunakan `--profile`/`--method` dan harus terbukti saat harness tersedia.
