@@ -326,3 +326,31 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   runtime UI, accessibility, inspeksi APK, with-bridge, dan lint seluruh repo
   tetap tidak diklaim. Prefix JOURNAL sebelum entri ini ber-SHA-256
   `b5db27282e94576b3ca9559fcb72886a5dbb1ce739959edfa7ea43e4ab273646`.
+
+## 2026-12-18T17:01:52Z — Batas A-010/A-011; core-designsystem diaktifkan
+
+- Closeout A-010 PR #44 ter-merge sebagai
+  `fe58737122172d785a9c9c76b28ccc34d25287a0` pada
+  `2026-12-18T17:01:20Z`. Tree merge identik dengan HEAD closeout yang diuji;
+  HEAD lokal, branch Arena, dan `origin/main` sinkron pada commit tersebut.
+- Boundary scan menemukan tidak ada commit eksternal setelah closeout, request
+  file, `engine-bridge`, atau `rust-core` baru. Issue #5/#8/#35/#39 tetap OPEN;
+  Issue #35/#39 belum mendapat kebijakan PLATFORM baru. PR #28 tetap Draft
+  dengan Markdown gagal. A-009.1 direvisi dan tetap BLOCKED_EXTERNAL, bukan
+  DONE; antrean dapat lanjut sesuai aturan hambatan eksternal.
+- Baseline A-011 diverifikasi hanya memiliki build script dan manifest pada
+  `core-designsystem`, tanpa source Kotlin, tes, plugin Compose compiler, atau
+  dependensi Compose modul. Katalog versi sudah memuat BOM `2026.12.00`,
+  Material 3 `1.5.0`, runtime/UI `1.13.1`, dan Kotlin `2.5.0`.
+- ADR APP-0001 dan spesifikasi design-language dibaca sebagai baseline.
+  Aktivasi ini belum menulis theme, resolver warna, tipografi, motion, atau
+  komponen. Implementasi harus memverifikasi call shape dari artefak/dokumen
+  resmi Material 3 1.5.0 sebelum memakai API expressive/experimental.
+- Cakupan A-011: tema Material 3 Expressive, warna akademik/dinamik/AMOLED,
+  tipografi `tnum`, shapes/motion, komponen dasar, dan tes relevan. Verifikasi
+  akhir memakai `dev-android` product/debug pada ref Arena. Runtime dynamic
+  color, rendering, accessibility, emulator, dan inspeksi APK belum diklaim.
+- Aktivasi mengubah tepat LEDGER dan JOURNAL append-only. A-011 menjadi satu-
+  satunya IN_PROGRESS; A-012 s.d. A-040 tetap TODO. Prefix JOURNAL sebelum
+  entri ini ber-SHA-256:
+  `62c08e9ed26506d8dd049ba9478811af2641f1f31518fd0e5044d25ada506204`.
