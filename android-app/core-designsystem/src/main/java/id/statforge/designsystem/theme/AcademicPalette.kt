@@ -241,7 +241,7 @@ object AcademicPalette {
     )
 
     fun forMode(darkTheme: Boolean, amoled: Boolean): ResolvedColors = when {
-        darkTheme && amoled -> amoled
+        darkTheme && amoled -> this.amoled
         darkTheme -> dark
         else -> light
     }
