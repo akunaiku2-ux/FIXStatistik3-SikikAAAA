@@ -59,7 +59,7 @@ fun StatForgeAsyncStatePanel(
         contentColor = content,
         border = BorderStroke(1.dp, colors.colorScheme.outlineVariant),
     ) {
-        Column(Modifier.padding(StatForgeSpacing.lg)) {
+        Column(Modifier.padding(LocalStatForgeSpacing.current.lg)) {
             Text(
                 text = "${status.symbol} $title",
                 style = typography.section,
@@ -69,7 +69,7 @@ fun StatForgeAsyncStatePanel(
                 text = message,
                 style = typography.body,
                 softWrap = true,
-                modifier = Modifier.padding(top = StatForgeSpacing.sm),
+                modifier = Modifier.padding(top = LocalStatForgeSpacing.current.sm),
             )
             if (status == StatForgeAsyncStatus.INITIAL_LOADING ||
                 status == StatForgeAsyncStatus.REFRESHING
@@ -84,7 +84,7 @@ fun StatForgeAsyncStatePanel(
                 StatForgeButton(
                     label = actionLabel,
                     onClick = onAction,
-                    modifier = Modifier.padding(top = StatForgeSpacing.md),
+                    modifier = Modifier.padding(top = LocalStatForgeSpacing.current.md),
                 )
             }
         }
@@ -113,7 +113,7 @@ fun StatForgeStaleContent(
             message = message,
             actionLabel = actionLabel,
             onAction = onAction,
-            modifier = Modifier.padding(top = StatForgeSpacing.sm),
+            modifier = Modifier.padding(top = LocalStatForgeSpacing.current.sm),
         )
     }
 }

@@ -37,7 +37,7 @@ fun StatForgeLoadingIndicator(
     } else {
         "Progress ${(progress.value * 100).toInt()}%"
     }
-    Column(modifier.padding(top = StatForgeSpacing.xs)) {
+    Column(modifier.padding(top = LocalStatForgeSpacing.current.xs)) {
         Text(visibleLabel, style = typography.bodyCompact, softWrap = true)
         if (reduced) {
             if (progress != null) {

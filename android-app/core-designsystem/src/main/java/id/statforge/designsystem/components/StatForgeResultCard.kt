@@ -46,47 +46,47 @@ fun StatForgeResultCard(
         shadowElevation = StatForgeElevationLevel.Level1.elevation,
         border = BorderStroke(1.dp, colors.colorScheme.outlineVariant),
     ) {
-        Column(Modifier.padding(StatForgeSpacing.lg)) {
+        Column(Modifier.padding(LocalStatForgeSpacing.current.lg)) {
             Text(kicker, style = typography.kicker, softWrap = true)
             Text(
                 result,
                 style = typography.result,
                 softWrap = true,
-                modifier = Modifier.padding(top = StatForgeSpacing.xs),
+                modifier = Modifier.padding(top = LocalStatForgeSpacing.current.xs),
             )
             Text(
                 interpretation,
                 style = typography.body,
                 softWrap = true,
-                modifier = Modifier.padding(top = StatForgeSpacing.sm),
+                modifier = Modifier.padding(top = LocalStatForgeSpacing.current.sm),
             )
             Text(
                 metadata,
                 style = typography.metadata,
                 softWrap = true,
-                modifier = Modifier.padding(top = StatForgeSpacing.sm),
+                modifier = Modifier.padding(top = LocalStatForgeSpacing.current.sm),
             )
             StatForgeButton(
                 label = if (expanded) collapseLabel else expandLabel,
                 onClick = { onExpandedChange(!expanded) },
                 tone = StatForgeButtonTone.TEXT,
                 modifier = Modifier
-                    .padding(top = StatForgeSpacing.sm)
+                    .padding(top = LocalStatForgeSpacing.current.sm)
                     .align(Alignment.End),
             )
             if (expanded) {
                 if (evidence != null) {
-                    Column(Modifier.padding(top = StatForgeSpacing.md)) { evidence() }
+                    Column(Modifier.padding(top = LocalStatForgeSpacing.current.md)) { evidence() }
                 }
                 if (reference != null) {
-                    Column(Modifier.padding(top = StatForgeSpacing.md)) { reference() }
+                    Column(Modifier.padding(top = LocalStatForgeSpacing.current.md)) { reference() }
                 }
                 if (compareLabel != null && onCompare != null) {
                     StatForgeButton(
                         label = compareLabel,
                         onClick = onCompare,
                         tone = StatForgeButtonTone.SECONDARY,
-                        modifier = Modifier.padding(top = StatForgeSpacing.sm),
+                        modifier = Modifier.padding(top = LocalStatForgeSpacing.current.sm),
                     )
                 }
             }

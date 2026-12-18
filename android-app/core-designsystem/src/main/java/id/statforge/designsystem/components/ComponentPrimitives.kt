@@ -22,7 +22,6 @@ import id.statforge.designsystem.theme.LocalStatForgeColors
 import id.statforge.designsystem.theme.LocalStatForgeShapes
 import id.statforge.designsystem.theme.LocalStatForgeSpacing
 import id.statforge.designsystem.theme.LocalStatForgeTypography
-import id.statforge.designsystem.theme.StatForgeSpacing
 
 /** A real gateway fraction, normalized and validated before it reaches a progress composable. */
 @JvmInline
@@ -108,8 +107,8 @@ fun StatForgeButton(
             shape = shapes.medium,
             colors = buttonColors,
             contentPadding = PaddingValues(
-                horizontal = StatForgeSpacing.lg,
-                vertical = StatForgeSpacing.sm,
+                horizontal = LocalStatForgeSpacing.current.lg,
+                vertical = LocalStatForgeSpacing.current.sm,
             ),
             content = { content() },
         )
@@ -121,8 +120,8 @@ fun StatForgeButton(
                 shape = shapes.medium,
                 colors = buttonColors,
                 contentPadding = PaddingValues(
-                    horizontal = StatForgeSpacing.lg,
-                    vertical = StatForgeSpacing.sm,
+                    horizontal = LocalStatForgeSpacing.current.lg,
+                    vertical = LocalStatForgeSpacing.current.sm,
                 ),
                 content = { content() },
             )
@@ -143,7 +142,7 @@ fun StatForgeSubmitButton(
     val policy = StatForgeActionPolicy(busy = busy, cancelSupported = onCancel != null)
     Row(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(StatForgeSpacing.sm),
+        horizontalArrangement = Arrangement.spacedBy(LocalStatForgeSpacing.current.sm),
     ) {
         StatForgeButton(
             label = if (busy) busyLabel else label,
@@ -188,8 +187,8 @@ fun StatForgeSplitButton(
                     contentColor = colors.onPrimary,
                 ),
                 contentPadding = PaddingValues(
-                    horizontal = StatForgeSpacing.md,
-                    vertical = StatForgeSpacing.sm,
+                    horizontal = LocalStatForgeSpacing.current.md,
+                    vertical = LocalStatForgeSpacing.current.sm,
                 ),
             ) {
                 Text(leadingLabel, style = typography.label, softWrap = true)
@@ -207,15 +206,15 @@ fun StatForgeSplitButton(
                 elevation = null,
                 border = ButtonDefaults.outlinedButtonBorder(enabled),
                 contentPadding = PaddingValues(
-                    horizontal = StatForgeSpacing.md,
-                    vertical = StatForgeSpacing.sm,
+                    horizontal = LocalStatForgeSpacing.current.md,
+                    vertical = LocalStatForgeSpacing.current.sm,
                 ),
             ) {
                 Text(trailingLabel, style = typography.label, softWrap = true)
             }
         },
         modifier = modifier.minimumInteractiveComponentSize(),
-        spacing = StatForgeSpacing.xs,
+        spacing = LocalStatForgeSpacing.current.xs,
     )
 }
 

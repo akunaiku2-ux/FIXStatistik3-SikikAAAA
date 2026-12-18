@@ -65,7 +65,7 @@ fun StatForgeProfileGroup(
             )
         },
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(StatForgeSpacing.xs),
+        horizontalArrangement = Arrangement.spacedBy(LocalStatForgeSpacing.current.xs),
     ) {
         options.forEachIndexed { index, option ->
             val selected = option.id == selectedId
@@ -125,8 +125,8 @@ private fun ProfileChoice(
                 role = Role.RadioButton,
             )
             .padding(
-                horizontal = StatForgeSpacing.sm,
-                vertical = StatForgeSpacing.xs,
+                horizontal = LocalStatForgeSpacing.current.sm,
+                vertical = LocalStatForgeSpacing.current.xs,
             ),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,

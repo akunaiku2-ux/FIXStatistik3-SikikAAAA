@@ -58,7 +58,7 @@ fun StatForgeHorizontalNavigation(
         expanded = true,
         modifier = modifier,
         colors = navigationToolbarColors(),
-        contentPadding = PaddingValues(StatForgeSpacing.sm),
+        contentPadding = PaddingValues(LocalStatForgeSpacing.current.sm),
         shape = LocalStatForgeShapes.current.pill,
     ) {
         destinations.forEach { destination ->
@@ -90,7 +90,7 @@ fun StatForgeVerticalNavigation(
         expanded = true,
         modifier = modifier,
         colors = navigationToolbarColors(),
-        contentPadding = PaddingValues(StatForgeSpacing.sm),
+        contentPadding = PaddingValues(LocalStatForgeSpacing.current.sm),
         shape = LocalStatForgeShapes.current.pill,
     ) {
         destinations.forEach { destination ->
@@ -134,8 +134,8 @@ private fun NavigationItem(
             .background(if (selected) colors.primaryContainer else colors.surfaceContainer)
             .selectable(selected = selected, onClick = onClick, role = Role.Tab)
             .padding(
-                horizontal = StatForgeSpacing.sm,
-                vertical = StatForgeSpacing.xs,
+                horizontal = LocalStatForgeSpacing.current.sm,
+                vertical = LocalStatForgeSpacing.current.xs,
             ),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
