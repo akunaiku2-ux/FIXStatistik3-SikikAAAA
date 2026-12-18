@@ -284,3 +284,11 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   [Issue #49](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/49);
   403 administratif memang teramati, tetapi kecukupan klasifikasi blocker belum
   dibuktikan dan tidak boleh dianggap selesai hanya berdasarkan variasi itu.
+
+## P-006 — batas kepercayaan guard ownership
+
+- Issue [#48](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/48)
+  mencatat bahwa skrip/aturan head PR tidak boleh menjadi akar kepercayaan.
+  Tambahkan tes Git terisolasi: perubahan CORE yang sah harus lolos; perubahan
+  APP disertai manipulasi aturan head harus ditolak saat aturan base dipakai.
+  Tes menggunakan repo temporer tanpa mengubah branch sesi atau kode rekan.
