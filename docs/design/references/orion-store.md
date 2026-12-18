@@ -33,7 +33,7 @@ At the studied StatForge `main` revision, the root `LICENSE` also contains GPL v
 
 ## 3. Theme, color, typography, and shape
 
-### Observed system
+### Theme: observed system
 
 - `OrionTheme` wraps content in `MaterialExpressiveTheme` and normally supplies `MotionScheme.expressive()`.
 - Color supports light, dark, dusk, and OLED variants. Dynamic Material You color is gated to API 31+, with fixed generated tonal palettes as the alternative. OLED moves the principal surfaces to black rather than merely darkening text.
@@ -42,7 +42,7 @@ At the studied StatForge `main` revision, the root `LICENSE` also contains GPL v
 - The implementation bundles Google Sans Flex and also supports downloaded/custom fonts. Font scale is clamped to `0.80..1.35`; those fonts and download behavior are **not** adopted because their separate licenses and runtime cost were not established.
 - The architecture guide names an M3 corner scale of 4, 8, 12, 16, 20, 28, and full rounding. Abstract `MaterialShapes` polygons are reserved for icons, avatars, and hero art rather than every data container.
 
-### StatForge interpretation
+### Theme: StatForge interpretation
 
 Use dynamic color with an independently designed academic fallback, test every foreground/background pair for WCAG AA, and provide a true black AMOLED option. Keep numerical body text in a highly legible face and apply tabular figures (`tnum`) to every statistical table; Orion does not establish StatForge's numeric typography requirement. Reserve expressive shapes and emphasized type for orientation and primary actions, not dense cells, axis labels, or every card.
 
@@ -62,7 +62,7 @@ Orion's very large `MainViewModel` and pervasive composition locals are not an a
 
 ## 5. Motion and haptics
 
-### Observed system
+### Motion: observed system
 
 - Spatial movement and shape changes use spatial spring specs; color and alpha use effects specs. This separation is more coherent than applying one spring everywhere.
 - `springClick` scales a pressed card to `0.94`, and a focused TV/keyboard card to `1.04`, using the fast spatial spec. A visible focus ring supports D-pad/keyboard navigation.
@@ -72,13 +72,13 @@ Orion's very large `MainViewModel` and pervasive composition locals are not an a
 - “Disable Animations” supplies a `MotionScheme` whose spatial/effects specs are `snap()`. Calm/reduced-motion paths also disable decorative loops.
 - Haptics distinguish light/medium/heavy, selection, success, warning, and error. Selection/light vibrations are throttled to 40 ms, respect a setting, and run off the UI thread. Success/warning/error feedback is tied to outcomes rather than constant decoration.
 
-### StatForge interpretation
+### Motion: StatForge interpretation
 
 Adopt the **principle** of spatial-versus-effects motion, short press feedback, restrained entrances, shared element continuity where it aids orientation, and a real reduced-motion path. Do not copy Orion's implementation. StatForge motion must never delay a numerical result or imply work that has not occurred. Use haptics for profile changes, canvas snapping, successful completion, and validated warnings; never vibrate continuously during computation.
 
 ## 6. Navigation and adaptive layout
 
-### Observed system
+### Navigation: observed system
 
 - Width is measured from the actual Compose window container, so split screen and free-form windows affect layout. Classes are compact below 600 dp, medium from 600 to below 840 dp, and expanded from 840 dp.
 - Phones default to bottom navigation; wider windows default to a `NavigationRail`, with user overrides for top/bottom docks. Navigation can hide on scroll using an 8 dp nested-scroll threshold.
@@ -87,7 +87,7 @@ Adopt the **principle** of spatial-versus-effects motion, short press feedback, 
 - Hero cards use a 176 dp height and roughly 420 dp minimum card width on wide screens. Detail becomes two panes only at expanded width: a 340–460 dp information pane (36% with bounds) beside media, within a 1280 dp cap. Smaller windows use one readable column.
 - Edge-to-edge content accounts for status/navigation insets. The activity avoids portrait locking for tablets, TVs, and multi-window modes, but still locks some phone-shaped cases.
 
-### StatForge interpretation
+### Navigation: StatForge interpretation
 
 Use actual window size classes, not device model checks. The four workspaces need bottom pill/horizontal toolbar navigation on compact windows and a rail plus optional list-detail pane on expanded windows. Data grids may use available width because columns carry information; forms and prose retain readable maxima. Do not adopt phone portrait locking, hidden status bars, auto-hiding primary navigation, or Orion's two-dock gesture system: Android 17 adaptivity and predictable access to all four workspaces are more important.
 
