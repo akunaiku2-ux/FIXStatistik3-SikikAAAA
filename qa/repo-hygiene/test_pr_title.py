@@ -35,8 +35,12 @@ class PullRequestTitleTests(unittest.TestCase):
         self.assertFalse(valid_agent_title("fix(core): handle input.", "core"))
 
     def test_event_enforces_registered_agent_scope(self):
-        event = {"pull_request": {"head": {"ref": "agent-core/ols"},
-                                  "title": "fix(app): handle input"}}
+        event = {
+            "pull_request": {
+                "head": {"ref": "agent-core/ols"},
+                "title": "fix(app): handle input",
+            },
+        }
         with tempfile.TemporaryDirectory() as directory:
             event_path = Path(directory) / "event.json"
             event_path.write_text(json.dumps(event), encoding="utf-8")
