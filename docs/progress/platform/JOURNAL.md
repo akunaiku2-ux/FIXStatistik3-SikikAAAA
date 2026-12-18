@@ -128,3 +128,8 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - [Run actionlint 50298527789](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50298527789) gagal pada validasi, sementara instalasi checksum sukses. Unduhan log kembali gagal (`EOF`); ubah keluaran actionlint menjadi anotasi GitHub agar diagnosis tersedia melalui API tanpa menonaktifkan pemeriksaan.
 
 - Anotasi [run 50298661401](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50298661401) memperlihatkan tiga peringatan ShellCheck SC2016 pada backtick dalam format `printf` workflow developer. Hilangkan backtick yang tidak diperlukan tanpa mengabaikan aturan atau menonaktifkan check.
+
+## 2026-12-18 — P-005: smoke test nyata untuk dispatch Rust
+
+- [PR #20](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/20) digabung pada `d506e265879db3f99216e42f39de430f4e26c807`, dengan [actionlint dan ShellCheck hijau](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50298755680). Audit branch CORE dan APP melalui GitHub API: belum ada path `rust-core/` atau `android-app/`.
+- Tambahkan workspace Rust kecil khusus pengujian dispatch di wilayah `qa/`, bukan mesin produk dan bukan fixture oracle. Pilihan `workspace=smoke` memungkinkan uji nyata package, fitur dan filter tanpa mengklaim produk tersedia; default tetap workspace produk. Jalankan di Actions sebelum menyimpulkan hasil.
