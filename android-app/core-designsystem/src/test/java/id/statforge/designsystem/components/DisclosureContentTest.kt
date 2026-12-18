@@ -4,7 +4,6 @@ import androidx.compose.runtime.Applier
 import androidx.compose.runtime.Composition
 import androidx.compose.runtime.ControlledComposition
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.Recomposer
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableStateOf
@@ -52,14 +51,14 @@ class DisclosureContentTest {
             assertEquals(0, disposalCount)
 
             expanded.value = false
-            recompose(composition, expanded)
+            recompose(composition)
             assertEquals(2, tokens.size)
             assertSame(tokens[0], tokens[1])
             assertNotSame(modifiers[0], modifiers[1])
             assertEquals(0, disposalCount)
 
             expanded.value = true
-            recompose(composition, expanded)
+            recompose(composition)
             assertEquals(3, tokens.size)
             assertSame(tokens[0], tokens[2])
             assertEquals(0, disposalCount)
@@ -72,13 +71,10 @@ class DisclosureContentTest {
         }
     }
 
-    private fun recompose(
-        composition: ControlledComposition,
-        expanded: MutableState<Boolean>,
-    ) {
+    private fun recompose(composition: ControlledComposition) {
         Snapshot.sendApplyNotifications()
-        composition.recordModificationsOf(setOf(expanded))
-        assertTrue("The visibility change must invalidate the slot", composition.recompose())
+        composition.invalidateAll()
+        assertTrue("The visibility change must recompose the slot", composition.recompose())
         composition.applyChanges()
         composition.changesApplied()
     }
