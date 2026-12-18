@@ -29,3 +29,9 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
 - API referensi mengonfirmasi `MaterialExpressiveTheme`, `MotionScheme.expressive()`, `SplitButtonLayout`, `ButtonGroup`, `HorizontalFloatingToolbar`, `VerticalFloatingToolbar`, dan `LoadingIndicator`. Nama generik `FloatingToolbar` tidak dipakai; `LoadingIndicator` memerlukan `ExperimentalMaterial3ExpressiveApi`.
 - AGP 9 memakai built-in Kotlin. Keputusan mempertahankan deklarasi root sesuai charter dengan `apply false`, tidak menerapkan Kotlin Android di modul, dan menjadikan konfigurasi/build A-009 sebagai gerbang kompatibilitas.
 - `docs/blockers/app.md` mencatat bukti dan batas. Tidak ada build, tes, lint, emulator, atau APK yang diklaim lulus pada A-001.
+
+## 2026-12-18T12:08:23Z — A-001 selesai
+
+- PR #6 terbukti berstatus `MERGED`; squash commit `bb428039c0a5c07bec34ab09bde7a04c526f3e00`.
+- A-001 ditandai `DONE` hanya setelah merge tersebut terlihat. Bukti tugas adalah ADR-0001, blocker APP, sumber resmi, dan Issue #5; tidak ada klaim build atau tes.
+- Pemeriksaan batas tugas berikutnya akan memindai Issue dan request baru serta keberadaan CI/bridge sebelum A-002 dimulai.
