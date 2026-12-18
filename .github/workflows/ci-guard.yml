@@ -120,6 +120,10 @@ jobs:
           node-version: '22'
       - name: Install locked Markdown linter
         run: npm ci --ignore-scripts --no-audit --no-fund --prefix qa/markdown-lint
+      - name: Test structured data parser
+        run: node --test qa/markdown-lint/check-structured.test.cjs
+      - name: Parse tracked YAML and JSON
+        run: node qa/markdown-lint/check-structured.cjs
       - name: Lint tracked Markdown
         shell: bash
         run: |

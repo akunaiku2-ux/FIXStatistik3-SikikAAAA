@@ -4,6 +4,7 @@
   "private": true,
   "description": "Pinned Markdown lint tooling for repository checks",
   "devDependencies": {
-    "markdownlint-cli": "0.50.1"
+    "markdownlint-cli": "0.50.1",
+    "js-yaml": "5.5.1"
   }
 }
