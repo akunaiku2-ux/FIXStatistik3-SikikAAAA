@@ -99,3 +99,10 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - Buat PR uji terpisah pada branch sesi tetap: simulasi identitas CORE untuk file PLATFORM yang memang menjadi wilayah PLATFORM; guard harus gagal, lalu PR ditutup tanpa merge dan identitas dipulihkan. Tidak ada file di wilayah agen lain yang ditulis.
 
 - [PR uji #18](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/18) menunjukkan [run 50297247575](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50297247575) lulus unit test tetapi gagal pada enforcement, sesuai simulasi. PR ditutup tanpa merge; identitas branch dipulihkan ke PLATFORM. Ini tes dengan identitas simulasi, bukan PR agen CORE yang benar-benar menyentuh wilayah lain.
+
+## 2026-12-18 — P-004 selesai; P-005 dimulai
+
+- [PR #17](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/17) digabung dengan CI hijau. [PR uji #18](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/18) ditutup tanpa merge setelah guard menolak identitas CORE yang disimulasikan pada path PLATFORM. Simulasi digunakan untuk menjaga larangan menulis path agen lain dan batas branch Arena.
+- `git log origin/main --name-only` hingga akar diperiksa: commit APP setelah bootstrap menyentuh jalur APP dan PLATFORM menyentuh jalur PLATFORM. Commit akar memuat `LICENSE` dan dokumen CORE tanpa parent, sehingga tidak menyimpulkan file lisensi ditambahkan oleh agen dari daftar tersebut.
+- Periksa ulang P-003: API masih melaporkan auto-merge nonaktif dan metode merge commit/rebase aktif; hambatan administratif tetap terbuka. Issue lintas agen #5 dan #8 tetap terbuka.
+- P-005 dimulai: rancang workflow dispatch dengan input yang tervalidasi dan kegagalan jelas saat komponen belum tersedia; tidak mengklaim build produk berhasil sebelum ada komponen dan run nyata.
