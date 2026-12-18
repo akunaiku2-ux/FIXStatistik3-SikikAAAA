@@ -1,0 +1,18 @@
+# TRACEABILITY AGEN APP
+
+Matriks ini diinisialisasi pada A.0 dan diperbarui bersama bukti setiap tugas. Status `PLANNED` berarti bukti belum diklaim.
+
+| Persyaratan | Implementasi/dokumen yang diharapkan | Verifikasi/bukti yang diharapkan | Status |
+|---|---|---|---|
+| A.0 Prompt utuh dan memori kerja | `docs/agents/app/MASTER_PROMPT.md`; `docs/progress/app/{LEDGER,JOURNAL,TRACEABILITY}.md` | Perbandingan byte, penanda akhir, jumlah judul, PR bootstrap | IN_PROGRESS |
+| A.3 Eksekusi serial dan bukti jujur | LEDGER dan JOURNAL | Satu `IN_PROGRESS` maksimum; tautan pemeriksaan pada setiap tugas selesai | PLANNED |
+| A.4 Kepemilikan jalur | Perubahan hanya pada wilayah APP | Review diff dan `git status` sebelum commit | IN_PROGRESS |
+| A.5 Git dan PR profesional | Commit Conventional Commit dengan trailer `Agent: app` | Review staged diff dan riwayat PR | IN_PROGRESS |
+| A.7.2 Antarmuka engine | `android-app/engine-api/` | Tes kontrak dan fixture JSON | PLANNED |
+| A.7.3–A.7.6 Data, katalog, guard, dan galat | Parser/model generik dan pemeta pesan | Fixture bentuk kontrak; tes field tak dikenal dan galat manusiawi | PLANNED |
+| B.2 Struktur Gradle dan arsitektur MVI | `android-app/` sesuai modul yang ditetapkan | `assembleDebug`, `testDebugUnitTest`, `lintDebug` pada CI bila tersedia | PLANNED |
+| B.3 Bahasa desain | Enam catatan referensi dan `docs/design/design-language.md` | Sumber dan lisensi terdokumentasi; token tercermin pada design system | PLANNED |
+| B.4 Enam hukum kemudahan pengguna | Alur sample, katalog generik, guard, undo/redo, auto-save, galat manusiawi | Tes untuk setiap hukum termasuk tiga ketukan | PLANNED |
+| B.5 Empat workspace | Data Studio, Analyze & Console, Model Canvas, Output Studio | Tes navigasi, fungsi, rendering, dan integrasi gateway | PLANNED |
+| B.6 Gerbang tes | Unit, lint, UI, performa, dan assemble | Hasil GitHub Actions atau pengecualian sementara yang didokumentasikan | PLANNED |
+| B.10 Definition of Done | Seluruh A-001 s.d. A-040 | Dua audit, TRACEABILITY lengkap, dan FINAL_REPORT | PLANNED |
