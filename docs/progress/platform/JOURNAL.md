@@ -69,3 +69,8 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - [PR #15](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/15) mencatat bukti artefak; run PR [50295201231](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50295201231) sukses.
 - Enam jalur atau mitigasi diperiksa dan dibedakan dengan jujur di `docs/blockers/platform.md`: REST, CLI (backend sama), GraphQL, alternatif kredensial (identik), ruleset nonaktif (403), dan squash manual (bukan penegakan global). Sisa pengaturan P-003 ditandai `BLOCKED_EXTERNAL`, bukan selesai; verifikasi ulang pada batas tugas.
 - Mulai P-004: baca aturan kepemilikan A.4/B.5, buat tes sebelum implementasi dan validasi di GitHub Actions. Prefix branch tetap Arena memerlukan penanganan eksplisit tanpa menganggap branch manusia lain sebagai agen.
+
+## 2026-12-18 — P-004 tes dahulu
+
+- Siapkan tes pemisahan CORE/APP/PLATFORM, pengecualian `engine-bridge`, trailer akhir, jalur tidak aman, serta pemetaan branch Arena yang benar-benar teramati dari PR #1–#3. Branch yang tidak cocok tetap bebas sesuai B.5; branch Arena yang tidak diketahui belum bisa diidentifikasi otomatis secara aman.
+- B.5 meminta PR pelanggaran sengaja, tetapi lingkungan ini melarang membuat branch lain maupun menulis jalur agen lain. Jangan membuat pelanggaran nyata; uji kondisi pelanggaran lewat pengujian terisolasi dan catat bahwa acceptance PR pelanggaran belum terbukti.
