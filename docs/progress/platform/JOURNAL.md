@@ -274,3 +274,5 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   Pelanggaran simulasi sebelumnya tidak membuktikan ketahanan terhadap PR yang
   mengubah guard-nya sendiri. [Issue #48](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/48)
   mencatat risiko dan kriteria uji trusted-base tanpa mengklaim eksploit terbukti.
+- Tambahkan tes event untuk membuktikan pemetaan branch agen benar-benar
+  diterapkan oleh entry point judul PR, bukan hanya oleh fungsi regex terpisah.

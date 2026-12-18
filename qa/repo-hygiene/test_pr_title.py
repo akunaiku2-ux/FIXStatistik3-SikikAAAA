@@ -1,11 +1,17 @@
 """Tests for Conventional Commit pull request titles."""
 
+import contextlib
+import io
+import json
+import os
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-from check_pr_title import valid_agent_title, valid_title
+from check_pr_title import main, valid_agent_title, valid_title
 
 
 class PullRequestTitleTests(unittest.TestCase):
@@ -27,3 +33,16 @@ class PullRequestTitleTests(unittest.TestCase):
         self.assertFalse(valid_agent_title("fix: handle input", "core"))
         self.assertFalse(valid_agent_title("fix(core): Handle input", "core"))
         self.assertFalse(valid_agent_title("fix(core): handle input.", "core"))
+
+    def test_event_enforces_registered_agent_scope(self):
+        event = {"pull_request": {"head": {"ref": "agent-core/ols"},
+                                  "title": "fix(app): handle input"}}
+        with tempfile.TemporaryDirectory() as directory:
+            event_path = Path(directory) / "event.json"
+            event_path.write_text(json.dumps(event), encoding="utf-8")
+            with patch.dict(os.environ, {"GITHUB_EVENT_PATH": str(event_path)}):
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(main(), 1)
+                    event["pull_request"]["title"] = "fix(core/ols): handle input"
+                    event_path.write_text(json.dumps(event), encoding="utf-8")
+                    self.assertEqual(main(), 0)
