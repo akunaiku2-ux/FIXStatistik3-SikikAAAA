@@ -247,3 +247,11 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   typos, ownership, judul, parser, dan unit test policy. Markdown dan
   EditorConfig tetap gagal pada temuan APP/CORE yang dilacak di Issue #35,
   #36, dan #47; P-006 tetap IN_PROGRESS dan PR #28 tetap draft.
+
+## P-006 — checkpoint pada squash merge
+
+- Tinjau ulang alur: commit checkpoint PR tidak menjadi leluhur `main` setelah
+  squash merge dan mungkin tidak tersedia pada checkout bersih. Ini dapat
+  menyebabkan lint push `main` salah membaca riwayat sebagai entri baru.
+  Tambahkan tes terlebih dahulu untuk membuktikan checkpoint berbasis ukuran
+  byte dan SHA-256 bekerja pada PR maupun push tanpa bergantung pada objek Git.

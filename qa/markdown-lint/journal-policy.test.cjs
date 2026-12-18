@@ -2,7 +2,10 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { isVerbatimPrompt, journalChange, newJournalFindings } = require('./journal-policy.cjs');
+const { createHash } = require('node:crypto');
+const {
+    isVerbatimPrompt, journalChange, newJournalFindings, selectCheckpoint,
+} = require('./journal-policy.cjs');
 
 test('recognizes only the three verbatim agent prompts', () => {
     assert.equal(isVerbatimPrompt('docs/agents/core/MASTER_PROMPT.md'), true);
@@ -23,4 +26,16 @@ test('reports findings on new lines but not immutable history', () => {
     const findings = [{ lineNumber: 2 }, { lineNumber: 4 }, { lineNumber: 5 }];
     assert.deepEqual(newJournalFindings(findings, 3), findings.slice(1));
     assert.deepEqual(newJournalFindings(findings, 0), findings);
+});
+
+
+test('checks the pre-policy checkpoint on PR and squash-merge push', () => {
+    const historical = '# Jurnal\n\nTeks lama é\n';
+    const digest = createHash('sha256').update(historical).digest('hex');
+    const checkpoint = { bytes: Buffer.byteLength(historical), sha256: digest };
+    assert.equal(selectCheckpoint('# Jurnal\n', historical + 'Baru\n', checkpoint), historical);
+    assert.equal(selectCheckpoint(historical + 'Baru\n', historical + 'Baru\nLanjut\n', checkpoint),
+        historical + 'Baru\n');
+    assert.throws(() => selectCheckpoint('# Jurnal\n', '# Jurnal\nDipalsukan\n', checkpoint));
+    assert.throws(() => selectCheckpoint('# Lain\n', historical + 'Baru\n', checkpoint));
 });
