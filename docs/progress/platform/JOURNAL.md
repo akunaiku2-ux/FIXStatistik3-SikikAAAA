@@ -144,3 +144,5 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 
 - `main` dan branch CORE/APP yang dapat dilihat masih belum memiliki proyek produk. Untuk menguji task Gradle dan filter nyata tanpa mengklaim build produk, siapkan aplikasi Android smoke di `qa/dispatch-smoke/android/`, opsi `workspace=smoke` (default tetap `product`). Ini proyek uji aktual, bukan fixture oracle atau aplikasi StatForge.
 - Wrapper Gradle v8.14.3 diambil dari repositori resmi (Git blob script `0f14772e0e50ffe504fa3be1a869e6281b09ccd1`, JAR `1b33c55baabb587c669f562ae36f953de2481846`); checksum distribusi diverifikasi dari metadata rilis GitHub. AGP 8.10.1 diambil dari resep resmi Google. Verifikasi build hanya melalui Actions.
+
+- [Run Android smoke 50300078255](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50300078255) sukses untuk `workspace=smoke`, `debug`, filter `id.statforge.dispatch.DispatchSmokeTest`. Tambahkan pemeriksaan laporan JUnit dan keberadaan APK agar sukses berikutnya membuktikan tes tidak kosong dan APK smoke benar-benar dibuat. Ini tidak membuktikan build aplikasi produk.

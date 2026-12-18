@@ -53,6 +53,7 @@ jobs:
       - name: Run selected tests and assemble
         working-directory: ${{ steps.workspace.outputs.path }}
         env:
+          WORKSPACE: ${{ inputs.workspace }}
           VARIANT: ${{ inputs.variant }}
           FILTER: ${{ inputs.test_filter }}
         shell: bash
@@ -67,3 +68,20 @@ jobs:
           printf 'Android developer build on %s, variant %s.\n' "$GITHUB_REF_NAME" "$VARIANT" >> "$GITHUB_STEP_SUMMARY"
           bash ./gradlew "${args[@]}"
           bash ./gradlew "$assemble_task" --no-daemon
+          if [[ "$WORKSPACE" == smoke ]]; then
+            python3 - "$test_task" "$VARIANT" <<'PYTHON'
+          import pathlib
+          import sys
+          import xml.etree.ElementTree as ET
+
+          task, variant = sys.argv[1:]
+          reports = list(pathlib.Path("app/build/test-results", task).glob("TEST-*.xml"))
+          cases = [case for report in reports for case in ET.parse(report).iter("testcase")]
+          matching = [case for case in cases if case.get("name") == "unitTestRuns"]
+          if len(matching) != 1 or any(matching[0].find(tag) is not None for tag in ("failure", "error", "skipped")):
+              raise SystemExit("Expected Android smoke unit test did not pass exactly once")
+          if not list(pathlib.Path("app/build/outputs/apk", variant).glob("*.apk")):
+              raise SystemExit("Android smoke APK was not produced")
+          print("Android smoke unit test and APK verified")
+          PYTHON
+          fi
