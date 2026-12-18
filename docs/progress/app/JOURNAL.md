@@ -35,3 +35,19 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
 - PR #6 terbukti berstatus `MERGED`; squash commit `bb428039c0a5c07bec34ab09bde7a04c526f3e00`.
 - A-001 ditandai `DONE` hanya setelah merge tersebut terlihat. Bukti tugas adalah ADR-0001, blocker APP, sumber resmi, dan Issue #5; tidak ada klaim build atau tes.
 - Pemeriksaan batas tugas berikutnya akan memindai Issue dan request baru serta keberadaan CI/bridge sebelum A-002 dimulai.
+
+## 2026-12-18T12:08:53Z — Batas A-001/A-002; A-002 dimulai
+
+- `origin/main` disinkronkan pada `7190ce5`; CHARTER tetap v2.0.0 dan A-001 adalah satu-satunya tugas `DONE`.
+- Issue `for:app` terbuka hanya #5 (CI/Actions untuk PLATFORM). Tidak ada PR APP terbuka, file request antar-agen, workflow, `.github/`, atau `android-app/engine-bridge/` pada `main`.
+- A-002 ditandai `IN_PROGRESS`. Sumber yang akan dibaca adalah README, lisensi, dan struktur UI Orion-Store; temuan akan dibatasi pada bukti yang benar-benar dapat diakses.
+
+## 2026-12-18T12:09:06Z — Studi Orion-Store A-002
+
+- Membaca clone read-only Orion-Store pada revisi `2f6ad989af397c4a2e35b23c5997043a2259fe51`: README, ARCHITECTURE, LICENSE, tema/palet, root/navigasi, komponen/motion, storefront, detail adaptif, loading/gate/sheet, haptik, dan Activity.
+- `docs/design/references/orion-store.md` mencatat nilai konkret: width class 600/840 dp, konten 840 dp, grid 1200 dp, detail dua pane pada expanded, grouped-list 20/4/2 dp pada kode (berbeda dari 24/4/2 dp pada dokumentasi), sheet maksimum 640 dp, skeleton 900 ms, reveal delapan item/45 ms, dan throttle haptik selection/light 40 ms.
+- Pola yang dibawa ke sintesis: hierarki editorial, geometri stabil, navigasi berdasarkan jendela aktual, spatial/effects motion, reduced motion, fokus keyboard, skeleton sesuai footprint, serta empty/recovery state yang konstruktif.
+- Pola yang ditolak: galat mentah, progres dekoratif sebagai progres komputasi, carousel hasil otomatis, lock orientasi HP, navigasi utama yang bersembunyi, ViewModel raksasa/composition local global, serta efek/aset yang tidak diperlukan.
+- Lisensi referensi adalah GPL-3.0 dengan atribusi RookieEnough/RookieZ. Pemeriksaan menemukan `LICENSE` akar StatForge juga memuat teks GPL versi 3 tetapi berbeda byte dengan referensi, sementara charter mencatat rencana Apache-2.0 bila belum ada lisensi. Tidak ada kode/aset referensi yang disalin.
+- Issue #8 meminta PLATFORM mengklarifikasi lisensi otoritatif sebelum reuse implementasi/aset: https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/8
+- Studi bersifat statis; reference app tidak di-build/dijalankan dan screenshot tidak diklaim sebagai bukti visual independen. A-002 belum ditandai `DONE` sebelum PR hasilnya ter-merge.

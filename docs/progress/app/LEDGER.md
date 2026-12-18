@@ -7,7 +7,7 @@ Kriteria umum setiap tugas: hasil sesuai cakupan, pemeriksaan relevan lulus di G
 | ID | Tugas | Kriteria selesai khusus | Status | Bukti |
 |---|---|---|---|---|
 | A-001 | Audit lingkungan & ADR-0001 | JDK/SDK/Gradle dan kapabilitas `gh`/CI diaudit; versi AGP, Kotlin, Compose, Material 3, serta compileSdk diverifikasi dari sumber resmi; keputusan dicatat di `docs/adr/APP-0001-*`. | DONE | ADR-0001 dan blocker ter-merges melalui PR #6, squash commit `bb428039c0a5c07bec34ab09bde7a04c526f3e00`; sumber resmi tercantum dalam ADR. CI tidak tersedia dan tidak diklaim; Issue #5 terbuka untuk PLATFORM. |
-| A-002 | Studi desain: Orion-Store | README dan struktur UI dipelajari; temuan konkret, lisensi, dan atribusi dicatat di `docs/design/references/orion-store.md`. | TODO | Belum ada. |
+| A-002 | Studi desain: Orion-Store | README dan struktur UI dipelajari; temuan konkret, lisensi, dan atribusi dicatat di `docs/design/references/orion-store.md`. | IN_PROGRESS | Pemeriksaan batas selesai; hanya Issue #5 yang masih terbuka dan tidak memblokir studi dokumentasi. |
 | A-003 | Studi desain: compose-samples | Praktik Compose adaptif/arsitektur dipelajari; temuan, lisensi, dan atribusi dicatat di `docs/design/references/compose-samples.md`. | TODO | Belum ada. |
 | A-004 | Studi desain: Material-3-Design-Kit | Token dan komponen M3 dipelajari; temuan, lisensi, dan atribusi dicatat di `docs/design/references/material-3-design-kit.md`. | TODO | Belum ada. |
 | A-005 | Studi desain: Rhythm | Interaksi, motion, dan layar padat informasi dipelajari; temuan, lisensi, dan atribusi dicatat di `docs/design/references/rhythm.md`. | TODO | Belum ada. |
