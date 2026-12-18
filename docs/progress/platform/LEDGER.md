@@ -1,6 +1,9 @@
 # LEDGER AGEN-3 PLATFORM — Antrean Tugas
 
-Sumber tugas: BAGIAN B master prompt (`docs/agents/platform/MASTER_PROMPT.md`, CHARTER v2.0.0). Dikerjakan SERIAL, satu tugas `IN_PROGRESS` pada satu waktu. Kriteria selesai umum: artefak ada di `main`, terbukti berjalan (tautan run Actions hijau atau keluaran perintah), terdokumentasi, patuh A.12.
+Sumber tugas: BAGIAN B master prompt (`docs/agents/platform/MASTER_PROMPT.md`,
+CHARTER v2.0.0). Dikerjakan SERIAL, satu tugas `IN_PROGRESS` pada satu waktu.
+Kriteria selesai umum: artefak ada di `main`, terbukti berjalan (tautan run
+Actions hijau atau keluaran perintah), terdokumentasi, patuh A.12.
 
 | ID | Tugas | Kriteria selesai | Status | Bukti |
 | --- | --- | --- | --- | --- |
@@ -39,5 +42,12 @@ Sumber tugas: BAGIAN B master prompt (`docs/agents/platform/MASTER_PROMPT.md`, C
 
 ## Catatan lingkungan
 
-- Arena membatasi sesi ini pada satu branch tetap `arena/25d267cd-fixstatistik3-sikikaaaa` (sistem platform melarang pembuatan/push branch lain). Semua kerja PLATFORM dilakukan di branch itu; alur A.5 (branch `agent-platform/<topik>`) tidak dapat dipakai di lingkungan ini. Dicatat agar audit memahami penyimpangan mekanis, bukan substansi.
-- A.0 bootstrap: `docs/agents/platform/MASTER_PROMPT.md` disalin utuh dari lampiran pemilik (65999 byte, 493 baris, penanda `<!-- END-OF-MASTER-PROMPT PLATFORM -->` ada, 2 judul `# BAGIAN`, 14 `## A.x`, 13 `## B.x`).
+- Arena membatasi sesi ini pada satu branch tetap
+  `arena/25d267cd-fixstatistik3-sikikaaaa` (sistem platform melarang
+  pembuatan/push branch lain). Semua kerja PLATFORM dilakukan di branch itu;
+  alur A.5 (branch `agent-platform/<topik>`) tidak dapat dipakai di lingkungan
+  ini. Dicatat agar audit memahami penyimpangan mekanis, bukan substansi.
+- A.0 bootstrap: `docs/agents/platform/MASTER_PROMPT.md` disalin utuh dari
+  lampiran pemilik (65999 byte, 493 baris, penanda
+  `<!-- END-OF-MASTER-PROMPT PLATFORM -->` ada, 2 judul `# BAGIAN`, 14
+  `## A.x`, 13 `## B.x`).

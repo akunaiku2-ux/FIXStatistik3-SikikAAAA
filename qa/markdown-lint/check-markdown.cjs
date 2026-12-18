@@ -24,7 +24,14 @@ function existsAt(ref, path) {
 
 function baseRef() {
     const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
-    const base = event.pull_request ? event.pull_request.base.sha : event.before;
+    if (event.pull_request) {
+        const checkedHead = git('rev-parse', 'HEAD^2').trim();
+        if (checkedHead !== event.pull_request.head.sha) {
+            throw new Error('checkout merge does not match pull request head');
+        }
+        return git('rev-parse', 'HEAD^1').trim();
+    }
+    const base = event.before;
     if (!base || !/^[0-9a-f]{40}$/.test(base)) throw new Error('missing base commit');
     return base;
 }

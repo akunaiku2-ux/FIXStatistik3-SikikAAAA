@@ -1,6 +1,7 @@
 # TRACEABILITY PLATFORM — Persyaratan → Bukti
 
-Diperbarui di setiap batas tugas. Setiap baris: persyaratan prompt → file/modul → tes/bukti.
+Diperbarui di setiap batas tugas. Setiap baris: persyaratan prompt →
+file/modul → tes/bukti.
 
 | Persyaratan | File / modul | Tes / bukti | Status |
 | --- | --- | --- | --- |
