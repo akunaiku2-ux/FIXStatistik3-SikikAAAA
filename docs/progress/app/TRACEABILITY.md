@@ -4,10 +4,11 @@ Matriks ini diinisialisasi pada A.0 dan diperbarui bersama bukti setiap tugas. S
 
 | Persyaratan | Implementasi/dokumen yang diharapkan | Verifikasi/bukti yang diharapkan | Status |
 |---|---|---|---|
-| A.0 Prompt utuh dan memori kerja | `docs/agents/app/MASTER_PROMPT.md`; `docs/progress/app/{LEDGER,JOURNAL,TRACEABILITY}.md` | Perbandingan byte, penanda akhir, jumlah judul, PR bootstrap | IN_PROGRESS |
+| A.0 Prompt utuh dan memori kerja | `docs/agents/app/MASTER_PROMPT.md`; `docs/progress/app/{LEDGER,JOURNAL,TRACEABILITY}.md` | `cmp` byte-for-byte, penanda akhir, jumlah judul; PR #2 dan squash commit `2865f39` | DONE |
 | A.3 Eksekusi serial dan bukti jujur | LEDGER dan JOURNAL | Satu `IN_PROGRESS` maksimum; tautan pemeriksaan pada setiap tugas selesai | PLANNED |
 | A.4 Kepemilikan jalur | Perubahan hanya pada wilayah APP | Review diff dan `git status` sebelum commit | IN_PROGRESS |
 | A.5 Git dan PR profesional | Commit Conventional Commit dengan trailer `Agent: app` | Review staged diff dan riwayat PR | IN_PROGRESS |
+| A.9/A-001 Toolchain dan API Expressive | `docs/adr/APP-0001-android-toolchain.md`; `docs/blockers/app.md` | Metadata/POM resmi, API reference, checksum Gradle; Issue #5 untuk CI | IN_PROGRESS |
 | A.7.2 Antarmuka engine | `android-app/engine-api/` | Tes kontrak dan fixture JSON | PLANNED |
 | A.7.3–A.7.6 Data, katalog, guard, dan galat | Parser/model generik dan pemeta pesan | Fixture bentuk kontrak; tes field tak dikenal dan galat manusiawi | PLANNED |
 | B.2 Struktur Gradle dan arsitektur MVI | `android-app/` sesuai modul yang ditetapkan | `assembleDebug`, `testDebugUnitTest`, `lintDebug` pada CI bila tersedia | PLANNED |
