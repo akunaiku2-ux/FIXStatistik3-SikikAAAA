@@ -6,8 +6,8 @@ Diperbarui di setiap batas tugas. Setiap baris: persyaratan prompt → file/modu
 |---|---|---|---|
 | A.0 simpan prompt utuh | `docs/agents/platform/MASTER_PROMPT.md` | `cmp` identik dengan lampiran; [PR #3](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/3) merged | DONE |
 | A.0 LEDGER/JOURNAL/TRACEABILITY | `docs/progress/platform/` | [PR #3](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/3) merged | DONE |
-| P-001 audit + ADR 0001 | `docs/adr/PLATFORM-0001-repository-audit.md` | Audit awal; belum digabung ke main | IN_PROGRESS |
-| P-002 optimasi CI/CD (B.3) | `.github/workflows/` | YAML valid, PR merged, run hijau | TODO |
+| P-001 audit + ADR 0001 | `docs/adr/PLATFORM-0001-repository-audit.md` | [PR #4](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/4), [run PR](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50293731728), [run main](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50293795910) | DONE |
+| P-002 optimasi CI/CD (B.3) | `.github/workflows/` | YAML valid, PR merged, run hijau | IN_PROGRESS |
 | P-003 label/templat/berkas akar | `.github/`, `LICENSE`, `.editorconfig`, `.gitignore`, `CONTRIBUTING.md`, `SECURITY.md` | `gh label list`, file ada | TODO |
 | P-004 penjaga kepemilikan (B.5) | `.github/ownership.yml`, `ci-guard.yml` | PR uji pelanggaran gagal guard lalu ditutup | TODO |
 | P-005 `dev-*` (B.4) | `.github/workflows/dev-*.yml` | `gh workflow run` teruji | TODO |
