@@ -4,7 +4,7 @@ Sumber tugas: BAGIAN B master prompt (`docs/agents/platform/MASTER_PROMPT.md`, C
 
 | ID | Tugas | Kriteria selesai | Status | Bukti |
 |---|---|---|---|---|
-| P-001 | Audit repo, sandbox, kapabilitas GitHub | Tech stack, isi `.github/workflows/`, visibilitas repo (publik/privat), `gh` auth dan izin, strategi kuota. ADR `PLATFORM-0001`. | TODO | |
+| P-001 | Audit repo, sandbox, kapabilitas GitHub | Tech stack, isi `.github/workflows/`, visibilitas repo (publik/privat), `gh` auth dan izin, strategi kuota. ADR `PLATFORM-0001`. | IN_PROGRESS | Audit awal dan batas izin dicatat di ADR; penyelesaian menunggu PR dan bukti pada main. |
 | P-002 | PR optimasi CI/CD | B.3 penuh: cache hanya teknologi yang ada, tanpa pemicu ganda, `concurrency`, debug-di-PR/release-di-main, YAML valid, ringkasan di deskripsi PR. | TODO | |
 | P-003 | Pengaturan repo, label, templat, berkas akar | B.6 + `LICENSE` (ADR 0002), `.editorconfig`, `.gitignore`, `CONTRIBUTING.md`, `SECURITY.md`. | TODO | |
 | P-004 | Penjaga kepemilikan jalur | B.5 + PR uji pelanggaran. | TODO | |

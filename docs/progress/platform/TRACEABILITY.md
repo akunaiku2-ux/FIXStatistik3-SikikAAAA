@@ -4,9 +4,9 @@ Diperbarui di setiap batas tugas. Setiap baris: persyaratan prompt → file/modu
 
 | Persyaratan | File / modul | Tes / bukti | Status |
 |---|---|---|---|
-| A.0 simpan prompt utuh | `docs/agents/platform/MASTER_PROMPT.md` | Salinan dibandingkan dengan lampiran; PR dan merge belum selesai | IN_PROGRESS |
-| A.0 LEDGER/JOURNAL/TRACEABILITY | `docs/progress/platform/` | file ada di branch sesi; PR dan merge belum selesai | IN_PROGRESS |
-| P-001 audit + ADR 0001 | `docs/adr/PLATFORM-0001-*.md` | belum diverifikasi lengkap | TODO |
+| A.0 simpan prompt utuh | `docs/agents/platform/MASTER_PROMPT.md` | `cmp` identik dengan lampiran; [PR #3](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/3) merged | DONE |
+| A.0 LEDGER/JOURNAL/TRACEABILITY | `docs/progress/platform/` | [PR #3](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/3) merged | DONE |
+| P-001 audit + ADR 0001 | `docs/adr/PLATFORM-0001-repository-audit.md` | Audit awal; belum digabung ke main | IN_PROGRESS |
 | P-002 optimasi CI/CD (B.3) | `.github/workflows/` | YAML valid, PR merged, run hijau | TODO |
 | P-003 label/templat/berkas akar | `.github/`, `LICENSE`, `.editorconfig`, `.gitignore`, `CONTRIBUTING.md`, `SECURITY.md` | `gh label list`, file ada | TODO |
 | P-004 penjaga kepemilikan (B.5) | `.github/ownership.yml`, `ci-guard.yml` | PR uji pelanggaran gagal guard lalu ditutup | TODO |

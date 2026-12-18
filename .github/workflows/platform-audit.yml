@@ -1,0 +1,56 @@
+name: platform-audit
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/platform-audit.yml'
+      - 'docs/adr/PLATFORM-0001-repository-audit.md'
+      - 'docs/agents/platform/MASTER_PROMPT.md'
+      - 'docs/progress/platform/**'
+      - 'docs/blockers/platform.md'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/platform-audit.yml'
+      - 'docs/adr/PLATFORM-0001-repository-audit.md'
+      - 'docs/agents/platform/MASTER_PROMPT.md'
+      - 'docs/progress/platform/**'
+      - 'docs/blockers/platform.md'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit-records:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Verify bootstrap and historical audit evidence
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import subprocess
+
+          prompt = pathlib.Path('docs/agents/platform/MASTER_PROMPT.md').read_bytes()
+          assert len(prompt) == 65999, 'Unexpected master prompt length'
+          assert prompt.rstrip().endswith(b'<!-- END-OF-MASTER-PROMPT PLATFORM -->')
+          assert prompt.count(b'\n# BAGIAN ') == 2
+          tree = subprocess.check_output([
+              'git', 'ls-tree', '-r', '--name-only',
+              'f28c36921b7e8d1482f964306ce596e7a404baa2',
+          ], text=True).splitlines()
+          assert 'LICENSE' in tree
+          assert not any(p.startswith('.github/workflows/') for p in tree)
+          assert not any(p.endswith(('Cargo.toml', 'build.gradle', 'build.gradle.kts')) for p in tree)
+          assert pathlib.Path('docs/adr/PLATFORM-0001-repository-audit.md').is_file()
+          assert pathlib.Path('docs/blockers/platform.md').is_file()
+          print('Bootstrap and historical audit evidence verified.')
+          PY
