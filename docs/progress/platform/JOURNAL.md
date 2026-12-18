@@ -111,3 +111,5 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 
 - `main` belum memiliki `rust-core/`, `android-app/` atau harness oracle; workflow dispatch memeriksa komponen pada ref yang dipilih dan gagal jelas jika belum ada, bukan melaporkan tes palsu. Belum memasang cache teknologi yang tidak hadir. Checkout, setup Java dan toolchain Rust dipin ke SHA yang diperiksa melalui GitHub API.
 - Workflow menerima input sebagai variabel lingkungan dan argumen shell berarray, bukan interpolasi mentah ke perintah. Antarmuka harness oracle masih asumsi awal dan harus diselaraskan saat P-012; belum ada klaim verifikasi numerik.
+
+- Tinjauan sendiri P-005: filter Gradle harus diterapkan pada task test terpisah dari task assemble. Untuk oracle, jangan memakai filter `cargo test` yang bisa berhasil dengan nol tes; antarmuka CLI yang direncanakan menggunakan `--profile`/`--method` dan harus terbukti saat harness tersedia.
