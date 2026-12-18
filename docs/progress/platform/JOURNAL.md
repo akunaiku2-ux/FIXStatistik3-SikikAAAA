@@ -19,3 +19,9 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - P-001 sempat dimulai sebelum A.0 selesai, dan entri awal menyebutnya `IN_PROGRESS`. Sesuai A.0, kembalikan P-001 ke `TODO` sampai bootstrap digabung ke main. Observasi audit awal di atas bersifat pendahuluan, bukan bukti penyelesaian tugas.
 - Percobaan awal P-002 menghasilkan draft workflow dan skrip placeholder yang belum tervalidasi; seluruh draft yang belum dilacak dibuang. Tidak ada tugas P-002 yang dinyatakan selesai.
 - Penanda A.0 pada TRACEABILITY diperbaiki: keberadaan file pada branch belum membuktikan penggabungan ke main.
+
+## 2026-12-18 — A.0 selesai; P-001 dimulai
+
+- PR [#3](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/3) digabung ke main pada commit `f28c36921b7e8d1482f964306ce596e7a404baa2`. Sebelum PR, `cmp` memverifikasi salinan prompt identik byte demi byte dengan lampiran.
+- `git ls-tree -r --name-only origin/main`: dokumen tiga agen dan `LICENSE`, belum ada workflow atau manifest teknologi. `gh workflow list` dan `gh issue list` kosong. Rincian dan ketidakpastian audit disimpan pada ADR PLATFORM-0001.
+- Push, buka PR, merge dibuktikan oleh PR #3; izin menulis Issue/label dan menjalankan workflow belum dibuktikan. Endpoint pengaturan Actions dan proteksi branch mengembalikan 403; dicatat di `docs/blockers/platform.md` tanpa menyatakan `BLOCKED_EXTERNAL`.
