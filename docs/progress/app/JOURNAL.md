@@ -218,3 +218,16 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   JOURNAL. TRACEABILITY dipertahankan byte-identik dengan SHA-256
   `d08e9fa73e594834d39f7e0e98863852e51dedc9807dba4e15206d7b14002e54`.
   A-010 s.d. A-040 tetap TODO dan tidak diaktifkan oleh closeout ini.
+
+## 2026-12-18T16:43:23Z — Batas A-009.1/A-010; engine-api diaktifkan
+
+- A-009.1 direvisit setelah closeout PR #41 ter-merge sebagai
+  `1f7c587f5bc90949981fdd4f14fa2173235e7432`. Issue #35/#39 tetap OPEN dan PR
+  #28 tetap Draft dengan job Markdown gagal; status BLOCKED_EXTERNAL dipertahankan.
+- Tidak ada request file atau `android-app/engine-bridge/` baru. HEAD,
+  `origin/main`, dan branch sesi sinkron pada `1f7c587` sebelum aktivasi ini.
+- Baseline A-010 memverifikasi `engine-api` hanya memiliki build script dan
+  manifest, tanpa source Kotlin atau fixture. A-010 ditandai IN_PROGRESS untuk
+  kontrak A.7.2, parser bertipe, pemeta galat, loader refleksi, dan tes fixture.
+- Aktivasi ini tidak menulis implementasi engine-api. A-011 s.d. A-040 tetap
+  TODO; hanya `image-search/` yang tetap untracked dan tidak di-stage.
