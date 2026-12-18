@@ -25,7 +25,7 @@ val appModules = rootDir.listFiles().orEmpty()
     .map { it.name }
     .sorted()
 
-include(appModules.map { ":$it" }.toTypedArray())
+include(appModules.map { ":$it" })
 
 if (rootDir.resolve("engine-bridge").isDirectory) {
     include(":engine-bridge")
