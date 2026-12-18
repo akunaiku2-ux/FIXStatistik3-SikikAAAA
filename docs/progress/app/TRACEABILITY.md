@@ -12,7 +12,8 @@ Matriks ini diinisialisasi pada A.0 dan diperbarui bersama bukti setiap tugas. S
 | A.7.2 Antarmuka engine | `android-app/engine-api/` | Tes kontrak dan fixture JSON | PLANNED |
 | A.7.3–A.7.6 Data, katalog, guard, dan galat | Parser/model generik dan pemeta pesan | Fixture bentuk kontrak; tes field tak dikenal dan galat manusiawi | PLANNED |
 | B.2 Struktur Gradle dan arsitektur MVI | `android-app/` sesuai modul yang ditetapkan | `assembleDebug`, `testDebugUnitTest`, `lintDebug` pada CI bila tersedia | PLANNED |
-| B.3/A-002 Referensi Orion-Store | `docs/design/references/orion-store.md` | Revisi `2f6ad989af397c4a2e35b23c5997043a2259fe51`; tema/komponen/motion/navigasi/state/adaptif/lisensi; Issue #8 | IN_PROGRESS |
+| B.3/A-002 Referensi Orion-Store | `docs/design/references/orion-store.md` | Revisi `2f6ad989af397c4a2e35b23c5997043a2259fe51`; PR #9/commit `75ac6bc`; lisensi/atribusi; Issue #8 | DONE |
+| B.3/A-003 Referensi compose-samples | `docs/design/references/compose-samples.md` | Praktik adaptif/arsitektur, revisi sumber, lisensi dan atribusi | IN_PROGRESS |
 | B.3 Bahasa desain | Enam catatan referensi dan `docs/design/design-language.md` | Sumber dan lisensi terdokumentasi; token tercermin pada design system | IN_PROGRESS |
 | B.4 Enam hukum kemudahan pengguna | Alur sample, katalog generik, guard, undo/redo, auto-save, galat manusiawi | Tes untuk setiap hukum termasuk tiga ketukan | PLANNED |
 | B.5 Empat workspace | Data Studio, Analyze & Console, Model Canvas, Output Studio | Tes navigasi, fungsi, rendering, dan integrasi gateway | PLANNED |

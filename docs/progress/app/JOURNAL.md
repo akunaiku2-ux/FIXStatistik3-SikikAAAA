@@ -51,3 +51,9 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
 - Lisensi referensi adalah GPL-3.0 dengan atribusi RookieEnough/RookieZ. Pemeriksaan menemukan `LICENSE` akar StatForge juga memuat teks GPL versi 3 tetapi berbeda byte dengan referensi, sementara charter mencatat rencana Apache-2.0 bila belum ada lisensi. Tidak ada kode/aset referensi yang disalin.
 - Issue #8 meminta PLATFORM mengklarifikasi lisensi otoritatif sebelum reuse implementasi/aset: https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/8
 - Studi bersifat statis; reference app tidak di-build/dijalankan dan screenshot tidak diklaim sebagai bukti visual independen. A-002 belum ditandai `DONE` sebelum PR hasilnya ter-merge.
+
+## 2026-12-18T12:11:49Z — A-002 selesai; batas dan awal A-003
+
+- PR #9 terbukti `MERGED` dengan squash commit `75ac6bc0e695d138d759a05906b1983c4a532629`; A-002 baru ditandai `DONE` setelah bukti merge tersebut.
+- `origin/main` tetap pada `75ac6bc`, CHARTER v2.0.0, working tree bersih. Issue `for:app` terbuka #5 dan #8 tanpa komentar baru; tidak ada PR sesi terbuka, request antar-agen, workflow, `.github/`, `rust-core/`, atau `android-app/engine-bridge/`.
+- A-003 ditandai `IN_PROGRESS`. Sumber berikutnya adalah android/compose-samples; fokus pada praktik Compose adaptif dan arsitektur, dengan lisensi serta atribusi yang diverifikasi dari revisi aktual.
