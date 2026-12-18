@@ -34,15 +34,16 @@ jobs:
           fi
       - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable branch, verified 2026-12-18
       - name: Test selected Rust package
+        working-directory: rust-core
         env:
           PACKAGE: ${{ inputs.package }}
           FILTER: ${{ inputs.test_filter }}
           FEATURES: ${{ inputs.features }}
         shell: bash
         run: |
-          args=(test --manifest-path rust-core/Cargo.toml)
+          args=(test --manifest-path Cargo.toml)
           if [[ -n "$PACKAGE" ]]; then args+=(--package "$PACKAGE"); else args+=(--workspace); fi
           if [[ -n "$FEATURES" ]]; then args+=(--features "$FEATURES"); fi
           if [[ -n "$FILTER" ]]; then args+=(-- "$FILTER"); fi
-          printf 'Rust developer tests on `%s`.\n' "$GITHUB_REF_NAME" >> "$GITHUB_STEP_SUMMARY"
+          printf 'Rust developer tests on %s.\n' "$GITHUB_REF_NAME" >> "$GITHUB_STEP_SUMMARY"
           cargo "${args[@]}"

@@ -113,3 +113,18 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - Workflow menerima input sebagai variabel lingkungan dan argumen shell berarray, bukan interpolasi mentah ke perintah. Antarmuka harness oracle masih asumsi awal dan harus diselaraskan saat P-012; belum ada klaim verifikasi numerik.
 
 - Tinjauan sendiri P-005: filter Gradle harus diterapkan pada task test terpisah dari task assemble. Untuk oracle, jangan memakai filter `cargo test` yang bisa berhasil dengan nol tes; antarmuka CLI yang direncanakan menggunakan `--profile`/`--method` dan harus terbukti saat harness tersedia.
+
+## 2026-12-18 — P-005: workflow dispatch terdaftar, verifikasi belum lengkap
+
+- [PR #19](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/19) digabung pada `19e3c4ababdb7021bfb5a443c1b882d3ae0f9c98`; `gh workflow list --all` menampilkan ketiga workflow aktif.
+- Ketiganya dipicu dengan `gh workflow run` pada branch sesi. Hasilnya **failure**, bukan build hijau: [dev-rust](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50297766383) berhenti pada `Check workspace exists`; [dev-oracle](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50297770262) pada `Check oracle harness exists`; [dev-android](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50297774258) pada `Check Android wrapper exists`. Komponen tidak ada pada ref yang diuji; toolchain dan tes sesungguhnya belum berjalan.
+- [Issue #5](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/5#issuecomment-7840723705) diperbarui dengan status dispatch Android dan keterbatasannya. P-005 tetap `IN_PROGRESS`; uji substantif dan integrasi CLI oracle belum terbukti.
+
+## 2026-12-18 — P-005: validasi workflow dan toolchain
+
+- Audit ulang ref `main`: komponen produk/harness masih belum hadir; tidak mengubah hasil dispatch yang gagal menjadi hijau. Tambahkan validasi semantik seluruh workflow menggunakan actionlint v1.7.12 di Actions, dengan SHA-256 arsip dari GitHub API dan hak read-only.
+- Tinjauan `dev-rust`: jalankan Cargo dari `rust-core/` agar pemilihan toolchain oleh rustup dapat melihat `rust-toolchain.toml` di workspace; sebelumnya perintah dijalankan dari akar repo.
+
+- [Run actionlint 50298527789](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50298527789) gagal pada validasi, sementara instalasi checksum sukses. Unduhan log kembali gagal (`EOF`); ubah keluaran actionlint menjadi anotasi GitHub agar diagnosis tersedia melalui API tanpa menonaktifkan pemeriksaan.
+
+- Anotasi [run 50298661401](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50298661401) memperlihatkan tiga peringatan ShellCheck SC2016 pada backtick dalam format `printf` workflow developer. Hilangkan backtick yang tidak diperlukan tanpa mengabaikan aturan atau menonaktifkan check.
