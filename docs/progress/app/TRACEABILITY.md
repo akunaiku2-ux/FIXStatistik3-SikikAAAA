@@ -4,7 +4,7 @@ Matriks ini diinisialisasi pada A.0 dan diperbarui bersama bukti setiap tugas. S
 
 | Persyaratan | Implementasi/dokumen yang diharapkan | Verifikasi/bukti yang diharapkan | Status |
 |---|---|---|---|
-| A.0 Prompt utuh dan memori kerja | `docs/agents/app/MASTER_PROMPT.md`; `docs/progress/app/{LEDGER,JOURNAL,TRACEABILITY}.md` | Perbandingan byte, penanda akhir, jumlah judul, PR bootstrap | IN_PROGRESS |
+| A.0 Prompt utuh dan memori kerja | `docs/agents/app/MASTER_PROMPT.md`; `docs/progress/app/{LEDGER,JOURNAL,TRACEABILITY}.md` | `cmp` byte-for-byte, penanda akhir, jumlah judul; PR #2 dan squash commit `2865f39` | DONE |
 | A.3 Eksekusi serial dan bukti jujur | LEDGER dan JOURNAL | Satu `IN_PROGRESS` maksimum; tautan pemeriksaan pada setiap tugas selesai | PLANNED |
 | A.4 Kepemilikan jalur | Perubahan hanya pada wilayah APP | Review diff dan `git status` sebelum commit | IN_PROGRESS |
 | A.5 Git dan PR profesional | Commit Conventional Commit dengan trailer `Agent: app` | Review staged diff dan riwayat PR | IN_PROGRESS |
