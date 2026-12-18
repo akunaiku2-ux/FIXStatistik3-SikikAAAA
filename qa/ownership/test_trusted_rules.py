@@ -37,15 +37,21 @@ class TrustedRulesTests(unittest.TestCase):
 
     def run_guard(self):
         head = self.git("rev-parse", "HEAD").strip()
-        event = {"pull_request": {"base": {"sha": self.base},
-                                  "head": {"sha": head, "ref": "agent-core/probe"}}}
+        event = {
+            "pull_request": {
+                "base": {"sha": self.base},
+                "head": {"sha": head, "ref": "agent-core/probe"},
+            },
+        }
         event_file = self.repo / "event.json"
         event_file.write_text(json.dumps(event), encoding="utf-8")
         # Trusted execution reads the base rules, while git objects retain PR changes.
         self.rule_file.write_text(json.dumps(self.rules), encoding="utf-8")
         env = dict(os.environ, GITHUB_EVENT_PATH=str(event_file))
-        return subprocess.run([sys.executable, str(GUARD)], cwd=self.repo,
-                              env=env, capture_output=True, text=True, check=False)
+        return subprocess.run(
+            [sys.executable, str(GUARD)], cwd=self.repo, env=env,
+            capture_output=True, text=True, check=False,
+        )
 
     def test_valid_core_change_passes(self):
         path = self.repo / "rust-core" / "lib.rs"
