@@ -117,7 +117,7 @@ class DynamicColorResolverTest {
             DynamicColorInput(supported = true, darkScheme = AcademicPalette.dark.colorScheme),
         )
         assertEquals(ResolvedColorSource.DYNAMIC, resolution.source)
-        assertEquals(AcademicPalette.amoled.colorScheme, resolution.colors.colorScheme)
+        assertColorSchemesEqual(AcademicPalette.amoled.colorScheme, resolution.colors.colorScheme)
         assertSame(AcademicPalette.amoled.extensions, resolution.colors.extensions)
         assertEquals(Color.Black, resolution.colors.colorScheme.background)
         assertEquals(Color.Black, resolution.colors.colorScheme.surface)
@@ -160,6 +160,64 @@ class DynamicColorResolverTest {
         assertEquals(AcademicPalette.dark.colorScheme.onSurface, resolution.chartColors.text)
         assertEquals(AcademicPalette.dark.extensions.series, resolution.chartColors.series)
     }
+
+    private fun assertColorSchemesEqual(expected: ColorScheme, actual: ColorScheme) {
+        val expectedRoles = colorRoles(expected)
+        val actualRoles = colorRoles(actual)
+        assertEquals(48, expectedRoles.size)
+        assertEquals(expectedRoles, actualRoles)
+    }
+
+    private fun colorRoles(scheme: ColorScheme): List<Color> = listOf(
+        scheme.primary,
+        scheme.onPrimary,
+        scheme.primaryContainer,
+        scheme.onPrimaryContainer,
+        scheme.inversePrimary,
+        scheme.secondary,
+        scheme.onSecondary,
+        scheme.secondaryContainer,
+        scheme.onSecondaryContainer,
+        scheme.tertiary,
+        scheme.onTertiary,
+        scheme.tertiaryContainer,
+        scheme.onTertiaryContainer,
+        scheme.background,
+        scheme.onBackground,
+        scheme.surface,
+        scheme.onSurface,
+        scheme.surfaceVariant,
+        scheme.onSurfaceVariant,
+        scheme.surfaceTint,
+        scheme.inverseSurface,
+        scheme.inverseOnSurface,
+        scheme.error,
+        scheme.onError,
+        scheme.errorContainer,
+        scheme.onErrorContainer,
+        scheme.outline,
+        scheme.outlineVariant,
+        scheme.scrim,
+        scheme.surfaceBright,
+        scheme.surfaceDim,
+        scheme.surfaceContainer,
+        scheme.surfaceContainerHigh,
+        scheme.surfaceContainerHighest,
+        scheme.surfaceContainerLow,
+        scheme.surfaceContainerLowest,
+        scheme.primaryFixed,
+        scheme.primaryFixedDim,
+        scheme.onPrimaryFixed,
+        scheme.onPrimaryFixedVariant,
+        scheme.secondaryFixed,
+        scheme.secondaryFixedDim,
+        scheme.onSecondaryFixed,
+        scheme.onSecondaryFixedVariant,
+        scheme.tertiaryFixed,
+        scheme.tertiaryFixedDim,
+        scheme.onTertiaryFixed,
+        scheme.onTertiaryFixedVariant,
+    )
 
     private fun assertNeutralRemap(scheme: ColorScheme) {
         assertEquals(Color.Black, scheme.background)
