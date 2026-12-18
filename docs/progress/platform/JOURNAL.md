@@ -86,3 +86,7 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - Perbaikan terbatas: terima hanya trailer `Co-authored-by:` yang ditambahkan setelah `Agent:`; tetap tolak agen salah dan teks sewenang-wenang. Tambahkan pengujian regresi. Pembacaan log tetap dicoba lagi jika run berikutnya gagal.
 
 - [Run 50296706691](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50296706691) masih gagal pada pemeriksaan PR; log tetap tidak dapat diunduh (`EOF`). Inspeksi `git show --format=%B` menunjukkan baris kosong tambahan antara trailer `Agent:` dan `Co-authored-by:`. Parser diperbaiki untuk melewati baris kosong tersebut dan tes regresi disesuaikan dengan format nyata.
+
+## 2026-12-18 — P-004 uji negatif PR terkontrol
+
+- [Run 50296858142](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50296858142) lulus setelah format trailer Arena ditangani. Untuk menguji kegagalan PR tanpa menyentuh file agen lain atau membuat branch terlarang, sementara identitas branch PLATFORM pada konfigurasi PR disimulasikan sebagai CORE. Path PLATFORM dan trailer seharusnya ditolak; identitas dikembalikan setelah run. Ini bukan pengganti bukti PR terpisah yang ditutup sesuai B.5.
