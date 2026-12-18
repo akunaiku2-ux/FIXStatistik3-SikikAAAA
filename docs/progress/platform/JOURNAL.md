@@ -137,3 +137,14 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - [Run dev-rust 50298954457](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50298954457) sukses pada workspace smoke, bukan mesin produk. Untuk mencegah filter yang cocok nol tes dianggap sukses, workflow smoke sekarang juga memeriksa keluaran Cargo untuk kasus `dispatch_selects_feature` yang dipilih.
 
 - Uji dispatch Rust dengan `workspace=smoke`, package `platform-dispatch-smoke`, fitur `probe`, dan filter `dispatch_selects_feature`: [run 50299028018](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50299028018) sukses dan pemeriksaan keluaran memastikan tes yang dipilih benar-benar berjalan. Uji negatif tanpa fitur `probe` [run 50299171151](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50299171151) gagal seperti diharapkan; ini bukan kegagalan produk.
+
+- [PR #21](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/21) digabung ke `main` pada `3f9f48663064387865b33f620ae59a3461174d8c`; workflow lint, audit dan ownership semuanya hijau. P-005 tetap `IN_PROGRESS`: smoke Rust membuktikan dispatch dan filter pada proyek tes, bukan build produk; dispatch Android dan oracle belum lulus terhadap komponen nyata.
+
+## 2026-12-18 — P-005: rencana uji Android terisolasi
+
+- `main` dan branch CORE/APP yang dapat dilihat masih belum memiliki proyek produk. Untuk menguji task Gradle dan filter nyata tanpa mengklaim build produk, siapkan aplikasi Android smoke di `qa/dispatch-smoke/android/`, opsi `workspace=smoke` (default tetap `product`). Ini proyek uji aktual, bukan fixture oracle atau aplikasi StatForge.
+- Wrapper Gradle v8.14.3 diambil dari repositori resmi (Git blob script `0f14772e0e50ffe504fa3be1a869e6281b09ccd1`, JAR `1b33c55baabb587c669f562ae36f953de2481846`); checksum distribusi diverifikasi dari metadata rilis GitHub. AGP 8.10.1 diambil dari resep resmi Google. Verifikasi build hanya melalui Actions.
+
+- [Run Android smoke 50300078255](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50300078255) sukses untuk `workspace=smoke`, `debug`, filter `id.statforge.dispatch.DispatchSmokeTest`. Tambahkan pemeriksaan laporan JUnit dan keberadaan APK agar sukses berikutnya membuktikan tes tidak kosong dan APK smoke benar-benar dibuat. Ini tidak membuktikan build aplikasi produk.
+
+- [Run Android smoke 50300257611](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50300257611) sukses setelah memeriksa XML bahwa `unitTestRuns` lulus tepat sekali dan APK smoke tersedia. Uji negatif dengan filter `MissingTest` [run 50300427953](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50300427953) gagal pada langkah test/build; unduhan log gagal `EOF`, sehingga penyebab rinci tidak diklaim. Keduanya hanya proyek smoke, bukan APP produk.

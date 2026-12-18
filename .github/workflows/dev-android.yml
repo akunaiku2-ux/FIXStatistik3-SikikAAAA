@@ -3,6 +3,11 @@ name: dev-android
 on:
   workflow_dispatch:
     inputs:
+      workspace:
+        description: Product application or isolated dispatch smoke project
+        type: choice
+        options: [product, smoke]
+        default: product
       variant:
         description: Android build variant
         type: choice
@@ -25,19 +30,30 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Check Android wrapper exists
+      - name: Select Android workspace
+        id: workspace
+        env:
+          WORKSPACE: ${{ inputs.workspace }}
+        shell: bash
         run: |
-          if [ ! -f android-app/gradlew ]; then
-            echo '::error::android-app/gradlew is absent on the selected ref.'
+          case "$WORKSPACE" in
+            product) path=android-app ;;
+            smoke) path=qa/dispatch-smoke/android ;;
+            *) echo '::error::Unsupported workspace'; exit 1 ;;
+          esac
+          if [ ! -f "$path/gradlew" ]; then
+            echo "::error::$path/gradlew is absent on the selected ref."
             exit 1
           fi
+          echo "path=$path" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: '17'
       - name: Run selected tests and assemble
-        working-directory: android-app
+        working-directory: ${{ steps.workspace.outputs.path }}
         env:
+          WORKSPACE: ${{ inputs.workspace }}
           VARIANT: ${{ inputs.variant }}
           FILTER: ${{ inputs.test_filter }}
         shell: bash
@@ -52,3 +68,20 @@ jobs:
           printf 'Android developer build on %s, variant %s.\n' "$GITHUB_REF_NAME" "$VARIANT" >> "$GITHUB_STEP_SUMMARY"
           bash ./gradlew "${args[@]}"
           bash ./gradlew "$assemble_task" --no-daemon
+          if [[ "$WORKSPACE" == smoke ]]; then
+            python3 - "$test_task" "$VARIANT" <<'PYTHON'
+          import pathlib
+          import sys
+          import xml.etree.ElementTree as ET
+
+          task, variant = sys.argv[1:]
+          reports = list(pathlib.Path("app/build/test-results", task).glob("TEST-*.xml"))
+          cases = [case for report in reports for case in ET.parse(report).iter("testcase")]
+          matching = [case for case in cases if case.get("name") == "unitTestRuns"]
+          if len(matching) != 1 or any(matching[0].find(tag) is not None for tag in ("failure", "error", "skipped")):
+              raise SystemExit("Expected Android smoke unit test did not pass exactly once")
+          if not list(pathlib.Path("app/build/outputs/apk", variant).glob("*.apk")):
+              raise SystemExit("Android smoke APK was not produced")
+          print("Android smoke unit test and APK verified")
+          PYTHON
+          fi
