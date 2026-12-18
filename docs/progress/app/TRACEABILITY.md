@@ -4,14 +4,17 @@ Matriks ini diinisialisasi pada A.0 dan diperbarui bersama bukti setiap tugas. S
 
 | Persyaratan | Implementasi/dokumen yang diharapkan | Verifikasi/bukti yang diharapkan | Status |
 |---|---|---|---|
-| A.0 Prompt utuh dan memori kerja | `docs/agents/app/MASTER_PROMPT.md`; `docs/progress/app/{LEDGER,JOURNAL,TRACEABILITY}.md` | Perbandingan byte, penanda akhir, jumlah judul, PR bootstrap | IN_PROGRESS |
+| A.0 Prompt utuh dan memori kerja | `docs/agents/app/MASTER_PROMPT.md`; `docs/progress/app/{LEDGER,JOURNAL,TRACEABILITY}.md` | `cmp` byte-for-byte, penanda akhir, jumlah judul; PR #2 dan squash commit `2865f39` | DONE |
 | A.3 Eksekusi serial dan bukti jujur | LEDGER dan JOURNAL | Satu `IN_PROGRESS` maksimum; tautan pemeriksaan pada setiap tugas selesai | PLANNED |
 | A.4 Kepemilikan jalur | Perubahan hanya pada wilayah APP | Review diff dan `git status` sebelum commit | IN_PROGRESS |
 | A.5 Git dan PR profesional | Commit Conventional Commit dengan trailer `Agent: app` | Review staged diff dan riwayat PR | IN_PROGRESS |
+| A.9/A-001 Toolchain dan API Expressive | `docs/adr/APP-0001-android-toolchain.md`; `docs/blockers/app.md` | Metadata/POM resmi, API reference, checksum Gradle; PR #6/commit `bb42803`; Issue #5 untuk CI | DONE |
 | A.7.2 Antarmuka engine | `android-app/engine-api/` | Tes kontrak dan fixture JSON | PLANNED |
 | A.7.3–A.7.6 Data, katalog, guard, dan galat | Parser/model generik dan pemeta pesan | Fixture bentuk kontrak; tes field tak dikenal dan galat manusiawi | PLANNED |
 | B.2 Struktur Gradle dan arsitektur MVI | `android-app/` sesuai modul yang ditetapkan | `assembleDebug`, `testDebugUnitTest`, `lintDebug` pada CI bila tersedia | PLANNED |
-| B.3 Bahasa desain | Enam catatan referensi dan `docs/design/design-language.md` | Sumber dan lisensi terdokumentasi; token tercermin pada design system | PLANNED |
+| B.3/A-002 Referensi Orion-Store | `docs/design/references/orion-store.md` | Revisi `2f6ad989af397c4a2e35b23c5997043a2259fe51`; PR #9/commit `75ac6bc`; lisensi/atribusi; Issue #8 | DONE |
+| B.3/A-003 Referensi compose-samples | `docs/design/references/compose-samples.md` | Revisi `924e1b5587f54f1a8b48c39aee0f30c2f503f97d`; enam sample, adaptif/navigasi/state/grafik/tes; 83 tautan immutable tervalidasi; Apache-2.0/OFL dan Issue #8; studi statis tanpa klaim build | IN_PROGRESS |
+| B.3 Bahasa desain | Enam catatan referensi dan `docs/design/design-language.md` | Sumber dan lisensi terdokumentasi; token tercermin pada design system | IN_PROGRESS |
 | B.4 Enam hukum kemudahan pengguna | Alur sample, katalog generik, guard, undo/redo, auto-save, galat manusiawi | Tes untuk setiap hukum termasuk tiga ketukan | PLANNED |
 | B.5 Empat workspace | Data Studio, Analyze & Console, Model Canvas, Output Studio | Tes navigasi, fungsi, rendering, dan integrasi gateway | PLANNED |
 | B.6 Gerbang tes | Unit, lint, UI, performa, dan assemble | Hasil GitHub Actions atau pengecualian sementara yang didokumentasikan | PLANNED |

@@ -11,3 +11,59 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
 - Verifikasi judul pada salinan repo: satu `# BAGIAN A`, satu `# BAGIAN B`, 14 judul `## A.x`, dan 10 judul `## B.x`, identik dengan sumber.
 - LEDGER awal berisi A-001 s.d. A-040 dengan seluruh status `TODO`; JOURNAL dan TRACEABILITY dibuat sebagai kerangka memori kerja.
 - Batasan platform sesi: seluruh kerja Git harus tetap pada branch Arena `arena/077cc263-fixstatistik3-sikikaaaa`; branch `agent-app/*` tidak dibuat. Penyimpangan dari prefiks branch pada prompt dicatat di sini karena instruksi branch sesi memiliki prioritas lebih tinggi. Jalur tulis APP tetap dipatuhi.
+
+## 2026-12-18T12:04:46Z — A.0 selesai; A-001 dimulai
+
+- PR bootstrap: https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/2, digabung sebagai squash commit `2865f39`.
+- Setelah fetch, `origin/main` memuat prompt dan seluruh kerangka memori APP. Perbandingan `git show origin/main:docs/agents/app/MASTER_PROMPT.md` terhadap prompt sumber lulus byte-for-byte.
+- `main` juga memuat bootstrap CORE dari agen lain; tidak ada berkas milik CORE yang diubah oleh APP.
+- A-001 ditandai `IN_PROGRESS`. Fokus: audit JDK/SDK/Gradle, izin GitHub dan CI, serta verifikasi versi dari sumber resmi sebelum menetapkan ADR-0001.
+
+## 2026-12-18T12:07:16Z — Investigasi dan keputusan A-001
+
+- Rencana: audit toolchain lokal; uji kemampuan push/PR/merge/Issue/label/Actions; verifikasi AGP, Gradle, Kotlin, Compose, Material 3, compileSdk/targetSdk, dan API Expressive dari registry serta dokumentasi resmi; tulis ADR dan blocker sebelum PR.
+- Sandbox tidak memiliki Java, Javac, Gradle, Android SDK, adb, atau emulator. Tidak ada workflow Actions pada `main`. Endpoint administrasi Actions mengembalikan HTTP 403, sedangkan HTTPS push, PR #2, merge, label, dan Issue berhasil.
+- Label `for:app`, `for:core`, dan `for:platform` dibuat. Issue #5 meminta `ci-android`, `dev-android`, SDK/JDK, dan peninjauan izin Actions: https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/5
+- ADR-0001 menetapkan JDK 17, AGP 9.5.3, Gradle 9.6.0, Kotlin 2.5.0, Compose BOM 2026.12.00 (Compose 1.13.1 dan Material 3 1.5.0), minSdk 26, compileSdk 37.1, dan targetSdk 37. Checksum distribusi dan wrapper Gradle dicatat dari halaman resmi.
+- Metadata resmi menunjukkan alpha Material 3 terbaru adalah 1.6.0-alpha03; produksi tetap memakai stabil 1.5.0.
+- API referensi mengonfirmasi `MaterialExpressiveTheme`, `MotionScheme.expressive()`, `SplitButtonLayout`, `ButtonGroup`, `HorizontalFloatingToolbar`, `VerticalFloatingToolbar`, dan `LoadingIndicator`. Nama generik `FloatingToolbar` tidak dipakai; `LoadingIndicator` memerlukan `ExperimentalMaterial3ExpressiveApi`.
+- AGP 9 memakai built-in Kotlin. Keputusan mempertahankan deklarasi root sesuai charter dengan `apply false`, tidak menerapkan Kotlin Android di modul, dan menjadikan konfigurasi/build A-009 sebagai gerbang kompatibilitas.
+- `docs/blockers/app.md` mencatat bukti dan batas. Tidak ada build, tes, lint, emulator, atau APK yang diklaim lulus pada A-001.
+
+## 2026-12-18T12:08:23Z — A-001 selesai
+
+- PR #6 terbukti berstatus `MERGED`; squash commit `bb428039c0a5c07bec34ab09bde7a04c526f3e00`.
+- A-001 ditandai `DONE` hanya setelah merge tersebut terlihat. Bukti tugas adalah ADR-0001, blocker APP, sumber resmi, dan Issue #5; tidak ada klaim build atau tes.
+- Pemeriksaan batas tugas berikutnya akan memindai Issue dan request baru serta keberadaan CI/bridge sebelum A-002 dimulai.
+
+## 2026-12-18T12:08:53Z — Batas A-001/A-002; A-002 dimulai
+
+- `origin/main` disinkronkan pada `7190ce5`; CHARTER tetap v2.0.0 dan A-001 adalah satu-satunya tugas `DONE`.
+- Issue `for:app` terbuka hanya #5 (CI/Actions untuk PLATFORM). Tidak ada PR APP terbuka, file request antar-agen, workflow, `.github/`, atau `android-app/engine-bridge/` pada `main`.
+- A-002 ditandai `IN_PROGRESS`. Sumber yang akan dibaca adalah README, lisensi, dan struktur UI Orion-Store; temuan akan dibatasi pada bukti yang benar-benar dapat diakses.
+
+## 2026-12-18T12:09:06Z — Studi Orion-Store A-002
+
+- Membaca clone read-only Orion-Store pada revisi `2f6ad989af397c4a2e35b23c5997043a2259fe51`: README, ARCHITECTURE, LICENSE, tema/palet, root/navigasi, komponen/motion, storefront, detail adaptif, loading/gate/sheet, haptik, dan Activity.
+- `docs/design/references/orion-store.md` mencatat nilai konkret: width class 600/840 dp, konten 840 dp, grid 1200 dp, detail dua pane pada expanded, grouped-list 20/4/2 dp pada kode (berbeda dari 24/4/2 dp pada dokumentasi), sheet maksimum 640 dp, skeleton 900 ms, reveal delapan item/45 ms, dan throttle haptik selection/light 40 ms.
+- Pola yang dibawa ke sintesis: hierarki editorial, geometri stabil, navigasi berdasarkan jendela aktual, spatial/effects motion, reduced motion, fokus keyboard, skeleton sesuai footprint, serta empty/recovery state yang konstruktif.
+- Pola yang ditolak: galat mentah, progres dekoratif sebagai progres komputasi, carousel hasil otomatis, lock orientasi HP, navigasi utama yang bersembunyi, ViewModel raksasa/composition local global, serta efek/aset yang tidak diperlukan.
+- Lisensi referensi adalah GPL-3.0 dengan atribusi RookieEnough/RookieZ. Pemeriksaan menemukan `LICENSE` akar StatForge juga memuat teks GPL versi 3 tetapi berbeda byte dengan referensi, sementara charter mencatat rencana Apache-2.0 bila belum ada lisensi. Tidak ada kode/aset referensi yang disalin.
+- Issue #8 meminta PLATFORM mengklarifikasi lisensi otoritatif sebelum reuse implementasi/aset: https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/8
+- Studi bersifat statis; reference app tidak di-build/dijalankan dan screenshot tidak diklaim sebagai bukti visual independen. A-002 belum ditandai `DONE` sebelum PR hasilnya ter-merge.
+
+## 2026-12-18T12:11:49Z — A-002 selesai; batas dan awal A-003
+
+- PR #9 terbukti `MERGED` dengan squash commit `75ac6bc0e695d138d759a05906b1983c4a532629`; A-002 baru ditandai `DONE` setelah bukti merge tersebut.
+- `origin/main` tetap pada `75ac6bc`, CHARTER v2.0.0, working tree bersih. Issue `for:app` terbuka #5 dan #8 tanpa komentar baru; tidak ada PR sesi terbuka, request antar-agen, workflow, `.github/`, `rust-core/`, atau `android-app/engine-bridge/`.
+- A-003 ditandai `IN_PROGRESS`. Sumber berikutnya adalah android/compose-samples; fokus pada praktik Compose adaptif dan arsitektur, dengan lisensi serta atribusi yang diverifikasi dari revisi aktual.
+
+## 2026-12-18T12:15:42Z — Studi compose-samples A-003
+
+- Draft PR #10 dibuka sejak commit awal A-003 (`8055210`). Clone read-only depth-one android/compose-samples berada pada revisi `924e1b5587f54f1a8b48c39aee0f30c2f503f97d` bertanggal `2026-12-04T08:33:01+00:00`.
+- Membaca README/lisensi/katalog enam proyek independen serta sumber terpilih Reply, JetNews, Jetchat, Jetcaster, JetLagged, dan Jetsnack. `docs/design/references/compose-samples.md` mencatat 83 tautan immutable yang seluruhnya cocok dengan berkas pada clone.
+- Temuan utama: back stack Navigation 3 sebagai sumber kebenaran, state saved per tujuan, list-detail/supporting-pane berdasarkan jendela dan posture, grid adaptif 362 dp, pane 360 dp/spacer 24 dp, list JetNews 334 dp, state immutable/event, galat terlokalisasi dengan Retry, serta pemisahan perhitungan grafik dari drawing.
+- Catatan kritis: Reply memiliki referensi `navSuiteType` tanpa deklarasi call-site yang ditemukan dan akses `emails.first()` tanpa guard; JetLagged mendeklarasikan 48 bucket tetapi `0..numberEntries` menghasilkan 49 iterasi serta membaca data global dalam pengelompokan; Jetchat memiliki dua tes `@Ignore` dan `Thread.sleep(200)`; Jetsnack sengaja gagal setiap operasi tambah/kurang keranjang kelima. Semua dicatat sebagai pola yang tidak boleh disalin.
+- Katalog antar-sample berbeda dan tidak menggantikan ADR-0001. Opt-in Expressive pada Jetcaster tidak dianggap mengalahkan referensi API resmi Material 3 1.5.0; resolusi aktual harus dibuktikan pada A-009/A-011.
+- Lisensi akar referensi memuat Apache-2.0 dengan atribusi AOSP; `ASSETS_LICENSE` tiap sample membedakan font SIL OFL 1.1. Provenance gambar eksternal tetap perlu pemeriksaan tersendiri. Tidak ada kode/aset yang disalin; Issue #8 tetap menjadi gerbang klarifikasi reuse StatForge.
+- Studi bersifat statis: tidak ada build, emulator, atau tes yang dijalankan/diklaim lulus. A-003 tetap `IN_PROGRESS` sampai PR #10 terbukti ter-merge.
