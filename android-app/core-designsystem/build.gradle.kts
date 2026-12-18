@@ -12,6 +12,7 @@ dependencies {
     implementation(libs.compose.animation)
     implementation(libs.compose.material3)
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
 }
 
 tasks.withType<Test>().configureEach {
