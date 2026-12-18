@@ -51,6 +51,7 @@ jobs:
       - name: Test selected Rust package
         working-directory: ${{ steps.workspace.outputs.path }}
         env:
+          WORKSPACE: ${{ inputs.workspace }}
           PACKAGE: ${{ inputs.package }}
           FILTER: ${{ inputs.test_filter }}
           FEATURES: ${{ inputs.features }}
@@ -61,4 +62,11 @@ jobs:
           if [[ -n "$FEATURES" ]]; then args+=(--features "$FEATURES"); fi
           if [[ -n "$FILTER" ]]; then args+=(-- "$FILTER"); fi
           printf 'Rust developer tests on %s.\n' "$GITHUB_REF_NAME" >> "$GITHUB_STEP_SUMMARY"
-          cargo "${args[@]}"
+          set -o pipefail
+          cargo "${args[@]}" | tee "$RUNNER_TEMP/dev-rust-test.log"
+          if [[ "$WORKSPACE" == smoke && "$FILTER" == dispatch_selects_feature ]]; then
+            grep -Fq 'test tests::dispatch_selects_feature ... ok' "$RUNNER_TEMP/dev-rust-test.log" || {
+              echo '::error::The selected feature smoke test did not run and pass.'
+              exit 1
+            }
+          fi

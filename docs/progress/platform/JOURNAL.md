@@ -133,3 +133,5 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 
 - [PR #20](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/20) digabung pada `d506e265879db3f99216e42f39de430f4e26c807`, dengan [actionlint dan ShellCheck hijau](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50298755680). Audit branch CORE dan APP melalui GitHub API: belum ada path `rust-core/` atau `android-app/`.
 - Tambahkan workspace Rust kecil khusus pengujian dispatch di wilayah `qa/`, bukan mesin produk dan bukan fixture oracle. Pilihan `workspace=smoke` memungkinkan uji nyata package, fitur dan filter tanpa mengklaim produk tersedia; default tetap workspace produk. Jalankan di Actions sebelum menyimpulkan hasil.
+
+- [Run dev-rust 50298954457](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50298954457) sukses pada workspace smoke, bukan mesin produk. Untuk mencegah filter yang cocok nol tes dianggap sukses, workflow smoke sekarang juga memeriksa keluaran Cargo untuk kasus `dispatch_selects_feature` yang dipilih.
