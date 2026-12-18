@@ -110,3 +110,31 @@ jobs:
           PYTHON
           fi
           exit "$status"
+  markdown:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Install locked Markdown linter
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix qa/markdown-lint
+      - name: Lint tracked Markdown
+        shell: bash
+        run: |
+          set +e
+          git ls-files -z -- '*.md' | xargs -0 -r qa/markdown-lint/node_modules/.bin/markdownlint 2>&1 | tee "$RUNNER_TEMP/markdown.log"
+          status=${PIPESTATUS[1]}
+          set -e
+          if (( status != 0 )); then
+            python3 - "$RUNNER_TEMP/markdown.log" <<'PYTHON'
+          import pathlib
+          import sys
+
+          lines = pathlib.Path(sys.argv[1]).read_text().splitlines()
+          message = "\n".join(lines[:40]).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+          print(f"::error::{message}")
+          PYTHON
+          fi
+          exit "$status"

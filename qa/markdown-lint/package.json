@@ -1,0 +1,9 @@
+{
+  "name": "statforge-markdown-lint",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pinned Markdown lint tooling for repository checks",
+  "devDependencies": {
+    "markdownlint-cli": "0.50.1"
+  }
+}
