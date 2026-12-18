@@ -251,3 +251,20 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   oracle. Verifikasi wajib memakai dev-android workspace product variant debug
   pada ref
   implementasi Arena.
+
+## 2026-12-18T16:51:35Z — A-010: diagnosis compile Actions pertama
+
+- Draft PR #43 dibuka untuk implementasi. `dev-android` run `50342199953`
+  (job `155297445045`, product/debug) pada HEAD
+  `f3d670ed22b4f9dd49ebcb8d017ae0c7311a56c1` gagal pada
+  `:engine-api:compileDebugKotlin`; test dan assemble belum dijalankan.
+- Log resmi menunjukkan `EngineResult.kt:170` memakai `buildSerialDescriptor`
+  yang memerlukan opt-in `InternalSerializationApi`. Sumber tag runtime 1.13.0
+  diverifikasi: factory publik `SerialDescriptor(name, original)` tersedia.
+- Perbaikan kandidat membungkus `JsonObject.serializer().descriptor`, sesuai
+  bentuk objek yang benar-benar dibaca/ditulis serializer blok. Belum ada klaim
+  perbaikan lulus sebelum push dan run product/debug berikutnya selesai.
+- Log blob tidak dapat diunduh langsung dari sandbox karena EOF/host diblokir;
+  isi log berhasil dibaca melalui redirect API GitHub dan fetcher web. Java
+  lokal dan instalasi APT juga tidak tersedia, sehingga tidak ada hasil Gradle
+  lokal yang diklaim.

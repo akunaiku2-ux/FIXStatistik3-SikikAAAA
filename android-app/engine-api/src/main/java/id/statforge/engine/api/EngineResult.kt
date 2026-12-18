@@ -4,11 +4,9 @@ import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
-import kotlinx.serialization.descriptors.PolymorphicKind
 import kotlinx.serialization.descriptors.PrimitiveKind
 import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
 import kotlinx.serialization.descriptors.SerialDescriptor
-import kotlinx.serialization.descriptors.buildSerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.json.JsonDecoder
@@ -167,9 +165,9 @@ data class GenericBlock(val raw: JsonObject) : ResultBlock {
 
 /** Content-based result-block serializer using the contract's `type` discriminator. */
 object ResultBlockSerializer : KSerializer<ResultBlock> {
-    override val descriptor: SerialDescriptor = buildSerialDescriptor(
+    override val descriptor: SerialDescriptor = SerialDescriptor(
         "id.statforge.engine.api.ResultBlock",
-        PolymorphicKind.SEALED,
+        JsonObject.serializer().descriptor,
     )
 
     override fun deserialize(decoder: Decoder): ResultBlock {
