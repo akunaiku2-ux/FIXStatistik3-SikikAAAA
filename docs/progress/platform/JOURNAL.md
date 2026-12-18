@@ -126,3 +126,5 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - Tinjauan `dev-rust`: jalankan Cargo dari `rust-core/` agar pemilihan toolchain oleh rustup dapat melihat `rust-toolchain.toml` di workspace; sebelumnya perintah dijalankan dari akar repo.
 
 - [Run actionlint 50298527789](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50298527789) gagal pada validasi, sementara instalasi checksum sukses. Unduhan log kembali gagal (`EOF`); ubah keluaran actionlint menjadi anotasi GitHub agar diagnosis tersedia melalui API tanpa menonaktifkan pemeriksaan.
+
+- Anotasi [run 50298661401](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50298661401) memperlihatkan tiga peringatan ShellCheck SC2016 pada backtick dalam format `printf` workflow developer. Hilangkan backtick yang tidak diperlukan tanpa mengabaikan aturan atau menonaktifkan check.

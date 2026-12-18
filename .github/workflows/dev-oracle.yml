@@ -40,5 +40,5 @@ jobs:
         run: |
           args=(run --manifest-path qa/oracle-harness/Cargo.toml -- --profile "$ORACLE_PROFILE")
           if [[ -n "$ORACLE_METHOD_ID" ]]; then args+=(--method "$ORACLE_METHOD_ID"); fi
-          printf 'Oracle harness on `%s`, profile `%s`.\n' "$GITHUB_REF_NAME" "$ORACLE_PROFILE" >> "$GITHUB_STEP_SUMMARY"
+          printf 'Oracle harness on %s, profile %s.\n' "$GITHUB_REF_NAME" "$ORACLE_PROFILE" >> "$GITHUB_STEP_SUMMARY"
           cargo "${args[@]}"

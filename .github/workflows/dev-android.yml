@@ -49,6 +49,6 @@ jobs:
           esac
           args=("$test_task" --no-daemon)
           if [[ -n "$FILTER" ]]; then args+=(--tests "$FILTER"); fi
-          printf 'Android developer build on `%s`, variant `%s`.\n' "$GITHUB_REF_NAME" "$VARIANT" >> "$GITHUB_STEP_SUMMARY"
+          printf 'Android developer build on %s, variant %s.\n' "$GITHUB_REF_NAME" "$VARIANT" >> "$GITHUB_STEP_SUMMARY"
           bash ./gradlew "${args[@]}"
           bash ./gradlew "$assemble_task" --no-daemon

@@ -45,5 +45,5 @@ jobs:
           if [[ -n "$PACKAGE" ]]; then args+=(--package "$PACKAGE"); else args+=(--workspace); fi
           if [[ -n "$FEATURES" ]]; then args+=(--features "$FEATURES"); fi
           if [[ -n "$FILTER" ]]; then args+=(-- "$FILTER"); fi
-          printf 'Rust developer tests on `%s`.\n' "$GITHUB_REF_NAME" >> "$GITHUB_STEP_SUMMARY"
+          printf 'Rust developer tests on %s.\n' "$GITHUB_REF_NAME" >> "$GITHUB_STEP_SUMMARY"
           cargo "${args[@]}"
