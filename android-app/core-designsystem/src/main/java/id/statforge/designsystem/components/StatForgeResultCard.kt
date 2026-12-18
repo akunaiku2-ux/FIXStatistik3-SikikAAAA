@@ -1,0 +1,95 @@
+package id.statforge.designsystem.components
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import id.statforge.designsystem.theme.LocalStatForgeColors
+import id.statforge.designsystem.theme.LocalStatForgeShapes
+import id.statforge.designsystem.theme.LocalStatForgeSpacing
+import id.statforge.designsystem.theme.LocalStatForgeTypography
+import id.statforge.designsystem.theme.StatForgeElevationLevel
+
+/** Editorial result anatomy with stable values and an explicit, accessible disclosure action. */
+@Composable
+fun StatForgeResultCard(
+    kicker: String,
+    result: String,
+    interpretation: String,
+    metadata: String,
+    expanded: Boolean,
+    onExpandedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    expandLabel: String = "Show details",
+    collapseLabel: String = "Hide details",
+    compareLabel: String? = null,
+    onCompare: (() -> Unit)? = null,
+    evidence: (@Composable () -> Unit)? = null,
+    reference: (@Composable () -> Unit)? = null,
+) {
+    require((compareLabel == null) == (onCompare == null)) {
+        "Compare requires both a localized label and a real callback"
+    }
+    val colors = LocalStatForgeColors.current
+    val typography = LocalStatForgeTypography.current
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = LocalStatForgeShapes.current.large,
+        color = colors.colorScheme.surfaceContainerLow,
+        contentColor = colors.colorScheme.onSurface,
+        shadowElevation = StatForgeElevationLevel.Level1.elevation,
+        border = BorderStroke(1.dp, colors.colorScheme.outlineVariant),
+    ) {
+        Column(Modifier.padding(StatForgeSpacing.lg)) {
+            Text(kicker, style = typography.kicker, softWrap = true)
+            Text(
+                result,
+                style = typography.result,
+                softWrap = true,
+                modifier = Modifier.padding(top = StatForgeSpacing.xs),
+            )
+            Text(
+                interpretation,
+                style = typography.body,
+                softWrap = true,
+                modifier = Modifier.padding(top = StatForgeSpacing.sm),
+            )
+            Text(
+                metadata,
+                style = typography.metadata,
+                softWrap = true,
+                modifier = Modifier.padding(top = StatForgeSpacing.sm),
+            )
+            StatForgeButton(
+                label = if (expanded) collapseLabel else expandLabel,
+                onClick = { onExpandedChange(!expanded) },
+                tone = StatForgeButtonTone.TEXT,
+                modifier = Modifier
+                    .padding(top = StatForgeSpacing.sm)
+                    .align(Alignment.End),
+            )
+            if (expanded) {
+                if (evidence != null) {
+                    Column(Modifier.padding(top = StatForgeSpacing.md)) { evidence() }
+                }
+                if (reference != null) {
+                    Column(Modifier.padding(top = StatForgeSpacing.md)) { reference() }
+                }
+                if (compareLabel != null && onCompare != null) {
+                    StatForgeButton(
+                        label = compareLabel,
+                        onClick = onCompare,
+                        tone = StatForgeButtonTone.SECONDARY,
+                        modifier = Modifier.padding(top = StatForgeSpacing.sm),
+                    )
+                }
+            }
+        }
+    }
+}

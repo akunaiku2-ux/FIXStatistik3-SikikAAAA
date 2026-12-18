@@ -13,6 +13,7 @@ fun StatForgeTheme(
     typography: StatForgeTypography = StatForgeTypography.Default,
     shapes: StatForgeShapes = StatForgeShapes.Default,
     motion: StatForgeMotion = StatForgeMotion.Default,
+    reducedMotion: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val resolution = DynamicColorResolver.resolve(request, dynamicInput)
@@ -23,11 +24,12 @@ fun StatForgeTheme(
         LocalStatForgeTypography provides typography,
         LocalStatForgeShapes provides shapes,
         LocalStatForgeMotion provides motion,
+        LocalStatForgeReducedMotion provides reducedMotion,
         LocalStatForgeSpacing provides StatForgeSpacing,
     ) {
         MaterialExpressiveTheme(
             colorScheme = resolution.colors.colorScheme,
-            motionScheme = motion.expressive,
+            motionScheme = motion.material(reducedMotion),
             shapes = shapes.material,
             typography = typography.material,
             content = content,
@@ -42,14 +44,18 @@ fun StatForgeTheme(
     typography: StatForgeTypography = StatForgeTypography.Default,
     shapes: StatForgeShapes = StatForgeShapes.Default,
     motion: StatForgeMotion = StatForgeMotion.Default,
+    motionPreference: StatForgeMotionPreference = StatForgeMotionPreference.SYSTEM,
+    reducedMotion: Boolean? = null,
     content: @Composable () -> Unit,
 ) {
+    val resolvedReducedMotion = reducedMotion ?: motionPreference.isReduced(rememberSystemReducedMotion())
     StatForgeTheme(
         request = request,
         dynamicInput = platformDynamicColorInput(request),
         typography = typography,
         shapes = shapes,
         motion = motion,
+        reducedMotion = resolvedReducedMotion,
         content = content,
     )
 }
@@ -61,6 +67,8 @@ fun StatForgeTheme(
     amoled: Boolean = false,
     dynamicColor: Boolean = false,
     highContrast: Boolean = false,
+    motionPreference: StatForgeMotionPreference = StatForgeMotionPreference.SYSTEM,
+    reducedMotion: Boolean? = null,
     content: @Composable () -> Unit,
 ) {
     StatForgeTheme(
@@ -70,6 +78,8 @@ fun StatForgeTheme(
             dynamicColor = dynamicColor,
             highContrast = highContrast,
         ),
+        motionPreference = motionPreference,
+        reducedMotion = reducedMotion,
         content = content,
     )
 }

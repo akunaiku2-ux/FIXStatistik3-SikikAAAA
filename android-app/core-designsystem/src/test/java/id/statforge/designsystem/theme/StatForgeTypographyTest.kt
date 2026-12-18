@@ -76,6 +76,8 @@ class StatForgeTypographyTest {
             measuredOnAndroidRuntime = true,
         )
         assertTrue(base.passes)
+        assertTrue(base.copy(advances = List(9) { 12f } + listOf(12.005f)).passes)
+        assertFalse(base.copy(advances = List(9) { 12f } + listOf(12.02f)).passes)
         assertFalse(base.copy(advances = listOf(12f) + List(9) { 13f }).passes)
         assertFalse(base.copy(missingGlyphs = listOf('β')).passes)
         assertFalse(base.copy(featureSettings = null).passes)

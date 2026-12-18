@@ -95,5 +95,8 @@ class StatForgeTokensTest {
             motion.standard.defaultEffectsSpec<Float>(),
             motion.utilitarianEffects<Float>(reduced = false),
         )
+        assertTrue(motion.material(reduced = true).defaultSpatialSpec<Float>() is SnapSpec<*>)
+        assertTrue(motion.material(reduced = true).slowEffectsSpec<Float>() is SnapSpec<*>)
+        assertSame(motion.expressive, motion.material(reduced = false))
     }
 }

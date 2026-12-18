@@ -10,4 +10,5 @@ val LocalStatForgeChartColors = staticCompositionLocalOf<ChartColorTokens> { mis
 val LocalStatForgeTypography = staticCompositionLocalOf<StatForgeTypography> { missingTheme() }
 val LocalStatForgeShapes = staticCompositionLocalOf<StatForgeShapes> { missingTheme() }
 val LocalStatForgeMotion = staticCompositionLocalOf<StatForgeMotion> { missingTheme() }
+val LocalStatForgeReducedMotion = staticCompositionLocalOf<Boolean> { false }
 val LocalStatForgeSpacing = staticCompositionLocalOf<StatForgeSpacing> { StatForgeSpacing }
