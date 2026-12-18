@@ -106,3 +106,8 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - `git log origin/main --name-only` hingga akar diperiksa: commit APP setelah bootstrap menyentuh jalur APP dan PLATFORM menyentuh jalur PLATFORM. Commit akar memuat `LICENSE` dan dokumen CORE tanpa parent, sehingga tidak menyimpulkan file lisensi ditambahkan oleh agen dari daftar tersebut.
 - Periksa ulang P-003: API masih melaporkan auto-merge nonaktif dan metode merge commit/rebase aktif; hambatan administratif tetap terbuka. Issue lintas agen #5 dan #8 tetap terbuka.
 - P-005 dimulai: rancang workflow dispatch dengan input yang tervalidasi dan kegagalan jelas saat komponen belum tersedia; tidak mengklaim build produk berhasil sebelum ada komponen dan run nyata.
+
+## 2026-12-18 — P-005 implementasi awal
+
+- `main` belum memiliki `rust-core/`, `android-app/` atau harness oracle; workflow dispatch memeriksa komponen pada ref yang dipilih dan gagal jelas jika belum ada, bukan melaporkan tes palsu. Belum memasang cache teknologi yang tidak hadir. Checkout, setup Java dan toolchain Rust dipin ke SHA yang diperiksa melalui GitHub API.
+- Workflow menerima input sebagai variabel lingkungan dan argumen shell berarray, bukan interpolasi mentah ke perintah. Antarmuka harness oracle masih asumsi awal dan harus diselaraskan saat P-012; belum ada klaim verifikasi numerik.
