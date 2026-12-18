@@ -25,3 +25,8 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - PR [#3](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/3) digabung ke main pada commit `f28c36921b7e8d1482f964306ce596e7a404baa2`. Sebelum PR, `cmp` memverifikasi salinan prompt identik byte demi byte dengan lampiran.
 - `git ls-tree -r --name-only origin/main`: dokumen tiga agen dan `LICENSE`, belum ada workflow atau manifest teknologi. `gh workflow list` dan `gh issue list` kosong. Rincian dan ketidakpastian audit disimpan pada ADR PLATFORM-0001.
 - Push, buka PR, merge dibuktikan oleh PR #3; izin menulis Issue/label dan menjalankan workflow belum dibuktikan. Endpoint pengaturan Actions dan proteksi branch mengembalikan 403; dicatat di `docs/blockers/platform.md` tanpa menyatakan `BLOCKED_EXTERNAL`.
+
+## 2026-12-18 — P-001: pecahkan kebuntuan verifikasi
+
+- PR #4 belum mempunyai check karena `main` belum berisi workflow; pengecualian merge tanpa check A.0 sudah digunakan, sehingga tidak boleh menganggap check kosong sebagai hijau.
+- Pendekatan: tambahkan workflow audit yang memverifikasi penanda dan panjang prompt serta klaim struktur historis ADR terhadap commit yang diaudit. Ini adalah verifikasi P-001, bukan klaim bahwa CI produk atau P-002 sudah selesai. Checkout dipin ke SHA tag `actions/checkout` v7.0.1 yang diperiksa melalui GitHub API.
