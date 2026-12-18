@@ -172,7 +172,7 @@ jobs:
         shell: bash
         run: |
           set +e
-          "$LYCHEE_BIN" --no-progress --timeout 10 --max-retries 1 --files-from "$RUNNER_TEMP/markdown-files.txt" 2>&1 | tee "$RUNNER_TEMP/links-online.log"
+          "$LYCHEE_BIN" --config .github/lychee.toml --no-progress --timeout 10 --max-retries 2 --retry-wait-time 10 --files-from "$RUNNER_TEMP/markdown-files.txt" 2>&1 | tee "$RUNNER_TEMP/links-online.log"
           status=${PIPESTATUS[0]}
           set -e
           if (( status != 0 )); then

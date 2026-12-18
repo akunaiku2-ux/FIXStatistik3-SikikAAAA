@@ -237,3 +237,8 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   JOURNAL. Untuk PR, baseline jurnal kini memakai parent base aktual dari merge
   checkout, dan memastikan parent head cocok dengan event, agar perubahan main
   paralel tidak salah dianggap sebagai entri baru milik PR ini.
+- [Run 50355331691](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50355331691)
+  menunjukkan baseline PR membedakan JOURNAL APP yang sudah berada di main;
+  temuan yang tersisa berada pada file APP/CORE. Pemeriksaan tautan menemukan
+  tujuh HTTP 429 Maven Central, bukan bukti tautan rusak. Terapkan pembatasan
+  laju per host dan retry; 429 tetap merupakan kegagalan jika terjadi lagi.
