@@ -58,12 +58,12 @@ class AndroidFontFeatureProbe(
         }
         val advances = positions.zipWithNext { first, second -> abs(second - first) }
         val typeface = resolveExactPlatformTypeface(style)
-        val missingGlyphs = if (typeface == null) {
+        val missingGlyphs: List<Char> = if (typeface == null) {
             emptyList()
         } else {
             val paint = TextPaint().apply {
                 this.typeface = typeface
-                textSize = with(density) { style.fontSize.toPx() }
+                textSize = style.fontSize.value * density.density * density.fontScale
                 fontFeatureSettings = style.fontFeatureSettings
                 textLocale = locale
             }

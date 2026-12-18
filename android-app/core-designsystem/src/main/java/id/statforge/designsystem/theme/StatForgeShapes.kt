@@ -2,7 +2,6 @@ package id.statforge.designsystem.theme
 
 import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.foundation.shape.CornerSize
-import androidx.compose.foundation.shape.PercentCornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Shapes
 import androidx.compose.ui.unit.dp
@@ -55,6 +54,6 @@ class StatForgeShapes(
         val MediumCorner: CornerSize = CornerSize(12.dp)
         val LargeCorner: CornerSize = CornerSize(16.dp)
         val SheetCorner: CornerSize = CornerSize(28.dp)
-        val PillCorner: CornerSize = PercentCornerSize(50)
+        val PillCorner: CornerSize = CornerSize(50)
     }
 }
