@@ -69,8 +69,9 @@ class EngineJsonTest {
         assertEquals(false, report.ok)
         val issue = report.issues.single()
         assertEquals("E_TYPE_MISMATCH", issue.code)
-        assertEquals("make_dummies", issue.fix!!.actionId)
-        assertEquals("age", issue.fix!!.payload.getValue("column").jsonPrimitive.content)
+        val fix = requireNotNull(issue.fix)
+        assertEquals("make_dummies", fix.actionId)
+        assertEquals("age", fix.payload.getValue("column").jsonPrimitive.content)
     }
 
     @Test

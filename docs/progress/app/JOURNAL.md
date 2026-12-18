@@ -268,3 +268,20 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   isi log berhasil dibaca melalui redirect API GitHub dan fetcher web. Java
   lokal dan instalasi APT juga tidak tersedia, sehingga tidak ada hasil Gradle
   lokal yang diklaim.
+
+## 2026-12-18T16:55:46Z — A-010: product/debug hijau dan cleanup warning
+
+- `dev-android` run `50342744824` (job `155299332864`) pada HEAD
+  `d5969c9d0e76bb4e7d05835bb5350c91613f9955` sukses untuk product/debug.
+  Log resmi membuktikan `:engine-api:compileDebugUnitTestKotlin` dan
+  `:engine-api:testDebugUnitTest` tereksekusi, bukan NO-SOURCE; build test
+  berhasil. Terdapat 24 metode `@Test` tanpa `@Ignore`; workflow tidak
+  mengekspor XML sehingga tidak dibuat klaim laporan per-case terpisah.
+- Log kedua Gradle membuktikan `:app:packageDebug` dan `:app:assembleDebug`
+  sukses. Ini bukan inspeksi APK, emulator, runtime UI, accessibility, atau
+  integrasi engine nyata.
+- Ownership `ci-guard` run `50342755008` lulus pada HEAD yang sama. Compiler
+  mencatat tujuh warning ClassLoader nullable dan assertion berlebih; kandidat
+  cleanup mempertahankan signature dan memerlukan run product/debug final.
+- Prefix JOURNAL sejak baseline aktivasi tetap byte-identik. SHA-256 prefix
+  baseline: 23522d15415922112ea085b9985820b228eff569284ca97953195143d1417eb6.

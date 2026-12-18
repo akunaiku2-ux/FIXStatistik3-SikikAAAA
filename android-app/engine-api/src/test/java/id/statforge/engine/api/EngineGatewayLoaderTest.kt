@@ -6,6 +6,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class EngineGatewayLoaderTest {
+    private val classLoader = checkNotNull(javaClass.classLoader)
+
     @Test
     fun publicLoaderReturnsNullWhenBridgeIsAbsent() {
         assertNull(EngineGatewayLoader.load())
@@ -13,12 +15,14 @@ class EngineGatewayLoaderTest {
 
     @Test
     fun missingClassReturnsNull() {
-        assertNull(EngineGatewayLoader.load("id.statforge.bridge.DoesNotExist", javaClass.classLoader))
+        assertNull(
+            EngineGatewayLoader.load("id.statforge.bridge.DoesNotExist", classLoader),
+        )
     }
 
     @Test
     fun validNoArgumentGatewayLoads() {
-        val gateway = EngineGatewayLoader.load(ValidLoaderGateway::class.java.name, javaClass.classLoader)
+        val gateway = EngineGatewayLoader.load(ValidLoaderGateway::class.java.name, classLoader)
 
         assertTrue(gateway is ValidLoaderGateway)
     }
@@ -26,7 +30,7 @@ class EngineGatewayLoaderTest {
     @Test
     fun wrongTypeFailsInsteadOfPretendingBridgeIsAbsent() {
         val error = assertThrows(IllegalStateException::class.java) {
-            EngineGatewayLoader.load(WrongLoaderGateway::class.java.name, javaClass.classLoader)
+            EngineGatewayLoader.load(WrongLoaderGateway::class.java.name, classLoader)
         }
 
         assertTrue(error.message!!.contains("EngineGateway"))
@@ -37,7 +41,7 @@ class EngineGatewayLoaderTest {
         val error = assertThrows(IllegalStateException::class.java) {
             EngineGatewayLoader.load(
                 NoDefaultConstructorLoaderGateway::class.java.name,
-                javaClass.classLoader,
+                classLoader,
             )
         }
 
@@ -47,7 +51,7 @@ class EngineGatewayLoaderTest {
     @Test
     fun throwingConstructorFailsWithOriginalCause() {
         val error = assertThrows(IllegalStateException::class.java) {
-            EngineGatewayLoader.load(ThrowingLoaderGateway::class.java.name, javaClass.classLoader)
+            EngineGatewayLoader.load(ThrowingLoaderGateway::class.java.name, classLoader)
         }
 
         assertTrue(generateSequence(error as Throwable?) { it.cause }.any {
