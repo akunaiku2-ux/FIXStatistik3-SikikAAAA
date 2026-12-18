@@ -255,3 +255,7 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   menyebabkan lint push `main` salah membaca riwayat sebagai entri baru.
   Tambahkan tes terlebih dahulu untuk membuktikan checkpoint berbasis ukuran
   byte dan SHA-256 bekerja pada PR maupun push tanpa bergantung pada objek Git.
+- Gunakan awalan 31.300 byte dengan SHA-256 terpin sebagai checkpoint sementara
+  yang dapat diverifikasi dari isi jurnal sendiri. Base lama harus tetap prefix,
+  base yang sudah lebih baru tetap digunakan, dan mismatch gagal tertutup.
+  Pembuktian tes dan run setelah perubahan ini harus melalui Actions.

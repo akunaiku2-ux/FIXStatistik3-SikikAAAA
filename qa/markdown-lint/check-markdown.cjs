@@ -2,20 +2,20 @@
 
 const fs = require('node:fs');
 const { execFileSync, spawnSync } = require('node:child_process');
-const { isVerbatimPrompt, journalChange, newJournalFindings } = require('./journal-policy.cjs');
+const {
+    isVerbatimPrompt, journalChange, newJournalFindings, selectCheckpoint,
+} = require('./journal-policy.cjs');
 
 const JOURNAL = /^docs\/progress\/(core|app|platform)\/JOURNAL\.md$/;
-// This is the last PLATFORM journal snapshot before the policy was introduced.
-// It is only relevant until the first policy PR is merged into main.
-const PLATFORM_CHECKPOINT = '74fa73a56807f94c7285b09fd9c6d6cfdc6293e4';
+// The byte-for-byte snapshot before policy adoption, independent of Git ancestry.
+const PLATFORM_CHECKPOINT = {
+    bytes: 31300,
+    sha256: 'e99ecaa2e0515d041c34a0627adae11a151727731832759b2c797be9a0526c95',
+};
 const PLATFORM_JOURNAL = 'docs/progress/platform/JOURNAL.md';
 
 function git(...args) {
     return execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
-}
-
-function ancestor(older, newer) {
-    return spawnSync('git', ['merge-base', '--is-ancestor', older, newer]).status === 0;
 }
 
 function existsAt(ref, path) {
@@ -48,13 +48,10 @@ async function main() {
     for (const path of journals) {
         try {
             let before = existsAt(base, path) ? git('show', `${base}:${path}`) : '';
-            if (path === PLATFORM_JOURNAL && !ancestor(PLATFORM_CHECKPOINT, base) &&
-                ancestor(PLATFORM_CHECKPOINT, 'HEAD')) {
-                const checkpoint = git('show', `${PLATFORM_CHECKPOINT}:${path}`);
-                journalChange(before, checkpoint);
-                before = checkpoint;
-            }
             const current = fs.existsSync(path) ? fs.readFileSync(path, 'utf8') : '';
+            if (path === PLATFORM_JOURNAL) {
+                before = selectCheckpoint(before, current, PLATFORM_CHECKPOINT);
+            }
             lines.set(path, journalChange(before, current).oldLines);
         } catch (error) {
             console.error(`::error file=${path}::${error.message.replace(/\r?\n/g, ' ')}`);

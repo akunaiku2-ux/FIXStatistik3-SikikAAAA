@@ -1,5 +1,7 @@
 'use strict';
 
+const { createHash } = require('node:crypto');
+
 const VERBATIM_PROMPT = /^docs\/agents\/(core|app|platform)\/MASTER_PROMPT\.md$/;
 
 function isVerbatimPrompt(path) {
@@ -16,8 +18,21 @@ function journalChange(base, current) {
     return { oldLines: base ? base.split('\n').length - Number(base.endsWith('\n')) : 0 };
 }
 
+function selectCheckpoint(base, current, checkpoint) {
+    journalChange(base, current);
+    if (Buffer.byteLength(base, 'utf8') >= checkpoint.bytes) return base;
+    const prefixBytes = Buffer.from(current, 'utf8').subarray(0, checkpoint.bytes);
+    const digest = createHash('sha256').update(prefixBytes).digest('hex');
+    if (prefixBytes.length !== checkpoint.bytes || digest !== checkpoint.sha256) {
+        throw new Error('historical journal checkpoint does not match');
+    }
+    const prefix = prefixBytes.toString('utf8');
+    journalChange(base, prefix);
+    return prefix;
+}
+
 function newJournalFindings(findings, oldLines) {
     return findings.filter(finding => finding.lineNumber > oldLines);
 }
 
-module.exports = { isVerbatimPrompt, journalChange, newJournalFindings };
+module.exports = { isVerbatimPrompt, journalChange, newJournalFindings, selectCheckpoint };

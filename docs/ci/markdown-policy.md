@@ -25,10 +25,11 @@ pada sejarah yang tidak bisa diubah dihitung dan dilaporkan, bukan diklaim
 sudah diperbaiki. File baru diperiksa dari awal.
 
 PR #28 membawa jurnal PLATFORM yang telah ditulis sebelum kebijakan ini ada.
-Selama PR tersebut belum digabung, checkpoint `74fa73a56807f94c7285b09fd9c6d6cfdc6293e4`
-menjadi dasar tambahan hanya jika ia leluhur head tetapi belum leluhur base.
-Pemeriksa tetap memastikan checkpoint melanjutkan isi base tanpa perubahan.
-Setelah squash merge, base biasa berlaku; checkpoint tidak mengubah isi jurnal.
+Checkpoint adalah isi jurnal pada commit `74fa73a56807f94c7285b09fd9c6d6cfdc6293e4`.
+Pemeriksa memverifikasi panjang 31.300 byte dan SHA-256 dari awalan jurnal,
+serta memastikan bahwa awalan tersebut melanjutkan base tanpa perubahan.
+Ketika base sudah memuat checkpoint, base biasa berlaku. Ini juga bekerja pada
+push pertama setelah squash merge tanpa bergantung pada leluhur commit PR.
 
 ## Status
 
