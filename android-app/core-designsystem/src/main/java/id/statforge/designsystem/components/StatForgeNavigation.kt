@@ -2,12 +2,14 @@ package id.statforge.designsystem.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectable
-import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.AppBarColumn
+import androidx.compose.material3.AppBarMenuState
+import androidx.compose.material3.AppBarRow
+import androidx.compose.material3.AppBarScope
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FloatingToolbarColors
 import androidx.compose.material3.HorizontalFloatingToolbar
@@ -15,10 +17,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalFloatingToolbar
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -45,6 +43,7 @@ data class StatForgeDestination(val id: String, val label: String) {
     }
 }
 
+/** Compact navigation whose measured overflow keeps every destination reachable. */
 @Composable
 fun StatForgeHorizontalNavigation(
     selectedId: String,
@@ -61,22 +60,21 @@ fun StatForgeHorizontalNavigation(
         contentPadding = PaddingValues(LocalStatForgeSpacing.current.sm),
         shape = LocalStatForgeShapes.current.pill,
     ) {
-        destinations.forEach { destination ->
-            NavigationItem(
-                destination = destination,
-                selected = destination.id == selectedId,
-                onClick = { onNavigate(destination.id) },
+        AppBarRow(
+            overflowIndicator = { menuState ->
+                NavigationOverflow(menuState = menuState, label = overflowLabel)
+            },
+        ) {
+            DestinationItems(
+                destinations = destinations,
+                selectedId = selectedId,
+                onNavigate = onNavigate,
             )
         }
-        NavigationOverflow(
-            destinations = destinations,
-            selectedId = selectedId,
-            onNavigate = onNavigate,
-            label = overflowLabel,
-        )
     }
 }
 
+/** Vertical navigation uses height constraints independently from horizontal width decisions. */
 @Composable
 fun StatForgeVerticalNavigation(
     selectedId: String,
@@ -93,19 +91,17 @@ fun StatForgeVerticalNavigation(
         contentPadding = PaddingValues(LocalStatForgeSpacing.current.sm),
         shape = LocalStatForgeShapes.current.pill,
     ) {
-        destinations.forEach { destination ->
-            NavigationItem(
-                destination = destination,
-                selected = destination.id == selectedId,
-                onClick = { onNavigate(destination.id) },
+        AppBarColumn(
+            overflowIndicator = { menuState ->
+                NavigationOverflow(menuState = menuState, label = overflowLabel)
+            },
+        ) {
+            DestinationItems(
+                destinations = destinations,
+                selectedId = selectedId,
+                onNavigate = onNavigate,
             )
         }
-        NavigationOverflow(
-            destinations = destinations,
-            selectedId = selectedId,
-            onNavigate = onNavigate,
-            label = overflowLabel,
-        )
     }
 }
 
@@ -118,6 +114,43 @@ private fun navigationToolbarColors(): FloatingToolbarColors {
         fabContainerColor = colors.primaryContainer,
         fabContentColor = colors.onPrimaryContainer,
     )
+}
+
+/** Both orientations share destination IDs and callbacks; only their measured layout differs. */
+@Composable
+private fun AppBarScope.DestinationItems(
+    destinations: List<StatForgeDestination>,
+    selectedId: String,
+    onNavigate: (String) -> Unit,
+) {
+    destinations.forEach { destination ->
+        val selected = destination.id == selectedId
+        customItem(
+            appbarContent = {
+                NavigationItem(
+                    destination = destination,
+                    selected = selected,
+                    onClick = { onNavigate(destination.id) },
+                )
+            },
+            menuContent = { menuState ->
+                DropdownMenuItem(
+                    text = {
+                        Text(
+                            text = navigationLabel(destination, selected),
+                            style = LocalStatForgeTypography.current.labelSmall,
+                            softWrap = true,
+                        )
+                    },
+                    leadingIcon = { Text(if (selected) "✓" else "○") },
+                    onClick = {
+                        onNavigate(destination.id)
+                        menuState.dismiss()
+                    },
+                )
+            },
+        )
+    }
 }
 
 @Composable
@@ -141,7 +174,7 @@ private fun NavigationItem(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = if (selected) "Selected · ${destination.label}" else destination.label,
+            text = navigationLabel(destination, selected),
             style = LocalStatForgeTypography.current.labelSmall,
             color = if (selected) colors.onPrimaryContainer else colors.onSurface,
             softWrap = true,
@@ -150,43 +183,18 @@ private fun NavigationItem(
 }
 
 @Composable
-private fun NavigationOverflow(
-    destinations: List<StatForgeDestination>,
-    selectedId: String,
-    onNavigate: (String) -> Unit,
-    label: String,
-) {
-    var expanded by remember { mutableStateOf(false) }
-    Box {
-        StatForgeButton(
-            label = label,
-            onClick = { expanded = true },
-            tone = StatForgeButtonTone.TEXT,
-        )
-        DropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false },
-        ) {
-            destinations.forEach { destination ->
-                val selected = destination.id == selectedId
-                DropdownMenuItem(
-                    text = {
-                        Text(
-                            if (selected) "Selected · ${destination.label}" else destination.label,
-                            softWrap = true,
-                        )
-                    },
-                    leadingIcon = { Text(if (selected) "✓" else "○") },
-                    onClick = {
-                        onNavigate(destination.id)
-                        expanded = false
-                    },
-                )
-            }
-        }
-    }
+private fun NavigationOverflow(menuState: AppBarMenuState, label: String) {
+    StatForgeButton(
+        label = label,
+        onClick = { menuState.show() },
+        tone = StatForgeButtonTone.TEXT,
+    )
 }
 
+private fun navigationLabel(destination: StatForgeDestination, selected: Boolean): String =
+    if (selected) "Selected · ${destination.label}" else destination.label
+
+/** Validates the single supplied destination state before any orientation renders it. */
 fun validateDestinations(destinations: List<StatForgeDestination>, selectedId: String) {
     require(destinations.isNotEmpty()) { "At least one destination is required" }
     require(destinations.map { it.id }.distinct().size == destinations.size) {

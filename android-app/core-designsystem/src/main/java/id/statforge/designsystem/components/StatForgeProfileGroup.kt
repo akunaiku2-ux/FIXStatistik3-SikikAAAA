@@ -67,6 +67,7 @@ fun StatForgeProfileGroup(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(LocalStatForgeSpacing.current.xs),
     ) {
+        // Intrinsic, unweighted widths are required for ButtonGroup's overflow measurement.
         options.forEachIndexed { index, option ->
             val selected = option.id == selectedId
             customItem(
@@ -80,7 +81,6 @@ fun StatForgeProfileGroup(
                             count = options.size,
                             pillPreferred = pillPreferred,
                         ),
-                        modifier = Modifier.weight(1f),
                     )
                 },
                 menuContent = { menuState ->
@@ -110,12 +110,11 @@ private fun ProfileChoice(
     selected: Boolean,
     onClick: () -> Unit,
     shape: Shape,
-    modifier: Modifier = Modifier,
 ) {
     val colors = LocalStatForgeColors.current.colorScheme
     val typography = LocalStatForgeTypography.current
     Row(
-        modifier = modifier
+        modifier = Modifier
             .minimumInteractiveComponentSize()
             .clip(shape)
             .background(if (selected) colors.primaryContainer else colors.surfaceContainer)
