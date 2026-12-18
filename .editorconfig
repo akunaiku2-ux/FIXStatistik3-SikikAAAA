@@ -17,3 +17,8 @@ trim_trailing_whitespace = false
 # Preserve the upstream license text and its original typography.
 indent_style = unset
 indent_size = unset
+
+[docs/agents/*/MASTER_PROMPT.md]
+# These are verbatim task inputs and must not be reformatted.
+indent_style = unset
+indent_size = unset
