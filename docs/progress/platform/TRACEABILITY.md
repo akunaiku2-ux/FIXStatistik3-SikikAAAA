@@ -3,7 +3,7 @@
 Diperbarui di setiap batas tugas. Setiap baris: persyaratan prompt → file/modul → tes/bukti.
 
 | Persyaratan | File / modul | Tes / bukti | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | A.0 simpan prompt utuh | `docs/agents/platform/MASTER_PROMPT.md` | `cmp` identik dengan lampiran; [PR #3](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/3) merged | DONE |
 | A.0 LEDGER/JOURNAL/TRACEABILITY | `docs/progress/platform/` | [PR #3](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/3) merged | DONE |
 | P-001 audit + ADR 0001 | `docs/adr/PLATFORM-0001-repository-audit.md` | [PR #4](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/4), [run PR](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50293731728), [run main](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50293795910) | DONE |

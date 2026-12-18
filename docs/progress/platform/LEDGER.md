@@ -3,7 +3,7 @@
 Sumber tugas: BAGIAN B master prompt (`docs/agents/platform/MASTER_PROMPT.md`, CHARTER v2.0.0). Dikerjakan SERIAL, satu tugas `IN_PROGRESS` pada satu waktu. Kriteria selesai umum: artefak ada di `main`, terbukti berjalan (tautan run Actions hijau atau keluaran perintah), terdokumentasi, patuh A.12.
 
 | ID | Tugas | Kriteria selesai | Status | Bukti |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | P-001 | Audit repo, sandbox, kapabilitas GitHub | Tech stack, isi `.github/workflows/`, visibilitas repo (publik/privat), `gh` auth dan izin, strategi kuota. ADR `PLATFORM-0001`. | DONE | [PR #4](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/4), [Actions PR](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50293731728), [Actions main](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50293795910); izin yang belum dibuktikan dicatat. |
 | P-002 | PR optimasi CI/CD | B.3 penuh: cache hanya teknologi yang ada, tanpa pemicu ganda, `concurrency`, debug-di-PR/release-di-main, YAML valid, ringkasan di deskripsi PR. | DONE | [PR #12](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/12), [PR run](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50293967425), [main run](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50294051872). |
 | P-003 | Pengaturan repo, label, templat, berkas akar | B.6 + `LICENSE` (ADR 0002), `.editorconfig`, `.gitignore`, `CONTRIBUTING.md`, `SECURITY.md`. | BLOCKED_EXTERNAL | Artefak: [PR #13](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/13), [run main](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50295091155); pengaturan admin 403 dan upaya di `docs/blockers/platform.md`. |
