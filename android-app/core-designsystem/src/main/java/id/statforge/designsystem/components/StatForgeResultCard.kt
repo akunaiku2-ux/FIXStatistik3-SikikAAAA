@@ -74,21 +74,23 @@ fun StatForgeResultCard(
                     .padding(top = LocalStatForgeSpacing.current.sm)
                     .align(Alignment.End),
             )
-            if (expanded) {
-                if (evidence != null) {
+            if (evidence != null) {
+                StatForgeDisclosureSlot(expanded = expanded) {
                     Column(Modifier.padding(top = LocalStatForgeSpacing.current.md)) { evidence() }
                 }
-                if (reference != null) {
+            }
+            if (reference != null) {
+                StatForgeDisclosureSlot(expanded = expanded) {
                     Column(Modifier.padding(top = LocalStatForgeSpacing.current.md)) { reference() }
                 }
-                if (compareLabel != null && onCompare != null) {
-                    StatForgeButton(
-                        label = compareLabel,
-                        onClick = onCompare,
-                        tone = StatForgeButtonTone.SECONDARY,
-                        modifier = Modifier.padding(top = LocalStatForgeSpacing.current.sm),
-                    )
-                }
+            }
+            if (compareLabel != null && onCompare != null) {
+                StatForgeButton(
+                    label = compareLabel,
+                    onClick = onCompare,
+                    tone = StatForgeButtonTone.SECONDARY,
+                    modifier = Modifier.padding(top = LocalStatForgeSpacing.current.sm),
+                )
             }
         }
     }
