@@ -317,3 +317,15 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - Pada event target setelah workflow tersedia di main, job terpercaya juga
   memeriksa judul memakai skrip dari base; pemeriksaan judul pada PR biasa
   tetap ada. Event target nyata tetap menunggu verifikasi setelah merge.
+
+## P-006 — audit main dan penyimpangan lintas agen
+
+- Sinkronkan metadata Git dan periksa 14 commit `5e9409b..40622d2` pada
+  `origin/main`: identitas trailer dan jalur menurut `.github/ownership.yml`
+  menghasilkan nol temuan. Ini audit metadata Git, bukan bukti build produk.
+- Commit APP `fe58737122172d785a9c9c76b28ccc34d25287a0` secara terbuka
+  mencatat tiga commit sebelumnya memakai bypass hook yang dilarang A.3.4.
+  [Issue #51](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/51)
+  meminta pencegahan ke depan tanpa mengubah riwayat atau menyangkal hasil tes.
+- Pengaturan repo masih menunjukkan auto-merge nonaktif serta merge/rebase
+  diizinkan. Issue #49 tetap mencatat audit kecukupan eskalasi P-003.
