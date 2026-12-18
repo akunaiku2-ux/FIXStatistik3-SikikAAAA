@@ -1,0 +1,34 @@
+# TRACEABILITY PLATFORM — Persyaratan → Bukti
+
+Diperbarui di setiap batas tugas. Setiap baris: persyaratan prompt → file/modul → tes/bukti.
+
+| Persyaratan | File / modul | Tes / bukti | Status |
+|---|---|---|---|
+| A.0 simpan prompt utuh | `docs/agents/platform/MASTER_PROMPT.md` | `tail`, `grep -c` judul (2/14/13), 65999 byte | DONE |
+| A.0 LEDGER/JOURNAL/TRACEABILITY | `docs/progress/platform/` | file ada di branch sesi | DONE |
+| P-001 audit + ADR 0001 | `docs/adr/PLATFORM-0001-*.md` | perintah audit di JOURNAL | IN_PROGRESS |
+| P-002 optimasi CI/CD (B.3) | `.github/workflows/` | YAML valid, PR merged, run hijau | TODO |
+| P-003 label/templat/berkas akar | `.github/`, `LICENSE`, `.editorconfig`, `.gitignore`, `CONTRIBUTING.md`, `SECURITY.md` | `gh label list`, file ada | TODO |
+| P-004 penjaga kepemilikan (B.5) | `.github/ownership.yml`, `ci-guard.yml` | PR uji pelanggaran gagal guard lalu ditutup | TODO |
+| P-005 `dev-*` (B.4) | `.github/workflows/dev-*.yml` | `gh workflow run` teruji | TODO |
+| P-006 CI kualitas repo (B.9) | `ci-guard.yml` | run hijau | TODO |
+| P-007 CHARTER/README/STATUS (B.9) | `docs/CHARTER.md`, `README.md`, `scripts/status.sh`, `docs/STATUS.md` | file ada, skrip jalan | TODO |
+| P-008 skema kontrak (A.7.3–A.7.6) | `contracts/v1/*.schema.json` | tes validasi skema hijau | TODO |
+| P-009 engine-bridge (B.7) | `android-app/engine-bridge/` | build hijau dengan/tanpa `rust-core/` | TODO |
+| P-010 verifikasi 16 KB (B.4) | `scripts/verify_elf_alignment.sh` | skrip gagal bila alignment < 0x4000 | TODO |
+| P-011 oracle R infra (B.8) | `tools/oracle_r/` | fixture schema, NIST fetcher | TODO |
+| P-012 harness (B.8) | `qa/oracle-harness/` | `ReplayEngine` hijau | TODO |
+| P-013 tes kontrak (B.8) | `qa/contract-tests/` | invarian A.7 hijau | TODO |
+| P-014 audit lisensi (A.9) | `deny.toml`, `THIRD_PARTY_LICENSES` | `cargo deny check` bersih | TODO |
+| P-015 s.d. P-020 fixture oracle | `tools/oracle_r/fixtures/` | laporan per metode | TODO |
+| P-021 ci-oracle penuh | `ci-oracle.yml` | subset PR vs penuh main | TODO |
+| P-022 E2E emulator | `ci-e2e.yml`, `qa/e2e/` | run hijau di main | TODO |
+| P-023 performa | `ci-perf.yml`, `qa/perf/` | benchmark 100k×30, bootstrap 5000× | TODO |
+| P-024 release.yml + RRG (B.10) | `release.yml`, `scripts/release_readiness.sh`, `docs/release/READINESS.md` | `dry_run` hijau | TODO |
+| P-025 fixture P2 | `tools/oracle_r/fixtures/` | sub-tugas P-025.x | TODO |
+| P-026 tangkapan layar | `README.md` | gambar dari emulator CI | TODO |
+| P-027 pemantauan berkelanjutan | LEDGER + Issue | CORE/APP FINAL_REPORT atau BLOCKED_EXTERNAL | TODO |
+| P-028 evaluasi RRG (A.13) | `docs/release/READINESS.md` | tabel ya/tidak + bukti | TODO |
+| P-029 rilis stabil (A.13) | tag `vX.Y.Z`, GitHub Release | APK arm64, SHA256SUMS, SBOM | TODO |
+| P-030/P-031 audit 2 putaran (A.3.5) | JOURNAL + tugas baru | dua putaran penuh | TODO |
+| P-032 FINAL_REPORT (A.3.5) | `docs/progress/platform/FINAL_REPORT.md` | tabel DoD → bukti | TODO |
