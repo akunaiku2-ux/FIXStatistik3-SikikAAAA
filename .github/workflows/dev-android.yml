@@ -3,6 +3,11 @@ name: dev-android
 on:
   workflow_dispatch:
     inputs:
+      workspace:
+        description: Product application or isolated dispatch smoke project
+        type: choice
+        options: [product, smoke]
+        default: product
       variant:
         description: Android build variant
         type: choice
@@ -25,18 +30,28 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Check Android wrapper exists
+      - name: Select Android workspace
+        id: workspace
+        env:
+          WORKSPACE: ${{ inputs.workspace }}
+        shell: bash
         run: |
-          if [ ! -f android-app/gradlew ]; then
-            echo '::error::android-app/gradlew is absent on the selected ref.'
+          case "$WORKSPACE" in
+            product) path=android-app ;;
+            smoke) path=qa/dispatch-smoke/android ;;
+            *) echo '::error::Unsupported workspace'; exit 1 ;;
+          esac
+          if [ ! -f "$path/gradlew" ]; then
+            echo "::error::$path/gradlew is absent on the selected ref."
             exit 1
           fi
+          echo "path=$path" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: '17'
       - name: Run selected tests and assemble
-        working-directory: android-app
+        working-directory: ${{ steps.workspace.outputs.path }}
         env:
           VARIANT: ${{ inputs.variant }}
           FILTER: ${{ inputs.test_filter }}
