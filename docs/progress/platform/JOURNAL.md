@@ -124,3 +124,5 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 
 - Audit ulang ref `main`: komponen produk/harness masih belum hadir; tidak mengubah hasil dispatch yang gagal menjadi hijau. Tambahkan validasi semantik seluruh workflow menggunakan actionlint v1.7.12 di Actions, dengan SHA-256 arsip dari GitHub API dan hak read-only.
 - Tinjauan `dev-rust`: jalankan Cargo dari `rust-core/` agar pemilihan toolchain oleh rustup dapat melihat `rust-toolchain.toml` di workspace; sebelumnya perintah dijalankan dari akar repo.
+
+- [Run actionlint 50298527789](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50298527789) gagal pada validasi, sementara instalasi checksum sukses. Unduhan log kembali gagal (`EOF`); ubah keluaran actionlint menjadi anotasi GitHub agar diagnosis tersedia melalui API tanpa menonaktifkan pemeriksaan.
