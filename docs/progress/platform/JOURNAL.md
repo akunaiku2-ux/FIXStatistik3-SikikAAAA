@@ -84,3 +84,5 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 
 - [Run ci-guard 50296574722](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50296574722) gagal pada pemeriksaan PR aktual, sementara unit test lulus. Unduhan log gagal (`EOF`); pemeriksaan pesan commit aktual menemukan Arena otomatis menambahkan `Co-authored-by:` setelah trailer `Agent:`. Ini membuat persyaratan trailer harus baris terakhir tidak dapat dipenuhi secara mekanis meskipun `Agent:` benar hadir.
 - Perbaikan terbatas: terima hanya trailer `Co-authored-by:` yang ditambahkan setelah `Agent:`; tetap tolak agen salah dan teks sewenang-wenang. Tambahkan pengujian regresi. Pembacaan log tetap dicoba lagi jika run berikutnya gagal.
+
+- [Run 50296706691](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50296706691) masih gagal pada pemeriksaan PR; log tetap tidak dapat diunduh (`EOF`). Inspeksi `git show --format=%B` menunjukkan baris kosong tambahan antara trailer `Agent:` dan `Co-authored-by:`. Parser diperbaiki untuk melewati baris kosong tersebut dan tes regresi disesuaikan dengan format nyata.

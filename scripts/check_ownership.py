@@ -44,7 +44,7 @@ def allowed(agent, path, rules):
 def valid_trailer(message, agent):
     lines = message.rstrip().splitlines()
     # Arena appends co-author trailers after the agent trailer to every commit.
-    while lines and lines[-1].startswith("Co-authored-by: "):
+    while lines and (not lines[-1].strip() or lines[-1].startswith("Co-authored-by: ")):
         lines.pop()
     return bool(lines) and lines[-1] == f"Agent: {agent}"
 

@@ -39,7 +39,7 @@ class OwnershipTests(unittest.TestCase):
 
     def test_agent_trailer_must_be_last_line(self):
         self.assertTrue(guard.valid_trailer("fix(core): test\n\nAgent: core\n", "core"))
-        self.assertTrue(guard.valid_trailer("fix(core): test\n\nAgent: core\nCo-authored-by: Bot <bot@example.com>\n", "core"))
+        self.assertTrue(guard.valid_trailer("fix(core): test\n\nAgent: core\n\nCo-authored-by: Bot <bot@example.com>\n", "core"))
         self.assertFalse(guard.valid_trailer("fix(core): test\n\nAgent: app\n", "core"))
         self.assertFalse(guard.valid_trailer("fix(core): test\n\nAgent: core\nnot a trailer\n", "core"))
 
