@@ -9,7 +9,8 @@ untuk hasil sebenarnya; run yang gagal bukan bukti build yang sukses.
 ## Rust
 
 ```sh
-gh workflow run dev-rust.yml --ref BRANCH -f package=PACKAGE -f test_filter=FILTER -f features=FEATURES
+gh workflow run dev-rust.yml --ref BRANCH -f package=PACKAGE \
+  -f test_filter=FILTER -f features=FEATURES
 ```
 
 `package`, `test_filter`, dan `features` opsional. Tanpa package, Cargo
@@ -20,7 +21,8 @@ QA terpisah dan tidak menguji mesin statistik.
 ## Android
 
 ```sh
-gh workflow run dev-android.yml --ref BRANCH -f variant=debug -f test_filter=TEST_CLASS
+gh workflow run dev-android.yml --ref BRANCH -f variant=debug \
+  -f test_filter=TEST_CLASS
 ```
 
 `variant` adalah `debug` atau `release`; `test_filter` opsional. Default
@@ -32,7 +34,8 @@ produk tetap perlu dibuktikan pada ref APP yang sebenarnya.
 ## Oracle
 
 ```sh
-gh workflow run dev-oracle.yml --ref BRANCH -f profile=fast -f method_id=METHOD_ID
+gh workflow run dev-oracle.yml --ref BRANCH -f profile=fast \
+  -f method_id=METHOD_ID
 ```
 
 `profile` adalah `fast` atau `full`; `method_id` opsional dan dapat berisi
