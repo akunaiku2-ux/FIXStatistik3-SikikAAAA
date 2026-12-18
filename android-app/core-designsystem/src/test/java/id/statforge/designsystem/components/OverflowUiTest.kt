@@ -8,6 +8,9 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -18,6 +21,7 @@ import id.statforge.designsystem.theme.ColorRequest
 import id.statforge.designsystem.theme.DynamicColorInput
 import id.statforge.designsystem.theme.StatForgeTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -48,7 +52,15 @@ class OverflowUiTest {
         }
 
         composeRule.onNodeWithTag(DestinationMenuTag).assertDoesNotExist()
-        composeRule.onNodeWithText(MoreDestinations).assertIsDisplayed().performClick()
+        val overflow = composeRule.onNodeWithText(MoreDestinations)
+        val displayed = overflow.isDisplayed()
+        val bounds = overflow.getBoundsInRoot()
+        val unclippedBounds = overflow.getUnclippedBoundsInRoot()
+        assertTrue(
+            "Overflow displayed=$displayed bounds=$bounds unclipped=$unclippedBounds",
+            displayed,
+        )
+        overflow.performClick()
         composeRule.waitForIdle()
         composeRule.onNodeWithTag(DestinationMenuTag).assertIsDisplayed().performClick()
         assertEquals(listOf("output-studio"), navigations)
