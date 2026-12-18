@@ -1,0 +1,40 @@
+"""Unit tests for repository hygiene checks."""
+
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+import check_repo_hygiene as hygiene
+
+
+class HygieneTests(unittest.TestCase):
+    def test_backup_and_scratch_paths(self):
+        for path in ("x/a.orig", "x/a.bak", "temp/note.txt", "x/misc/a"):
+            with self.subTest(path=path):
+                self.assertTrue(hygiene.path_issues(path, 10))
+        self.assertFalse(hygiene.path_issues("docs/temporary-design.md", 10))
+
+    def test_oversize_file(self):
+        self.assertTrue(hygiene.path_issues("data.txt", hygiene.MAX_FILE_SIZE + 1))
+        self.assertFalse(hygiene.path_issues("data.txt", hygiene.MAX_FILE_SIZE))
+
+    def test_comment_todo_requires_issue_reference(self):
+        self.assertTrue(hygiene.text_issues("x.py", "# " + "TO" + "DO implement this\n"))
+        self.assertFalse(hygiene.text_issues("x.py", "# " + "TO" + "DO #123 implement this\n"))
+        self.assertFalse(hygiene.text_issues("ledger.md", "| P-001 | TO" + "DO |\n"))
+
+    def test_detects_private_key_and_secret_token(self):
+        key = "-----BEGIN " + "PRIVATE KEY-----"
+        token = "gh" + "p_" + "a" * 36
+        self.assertTrue(hygiene.text_issues("x.txt", key))
+        self.assertTrue(hygiene.text_issues("x.txt", token))
+        self.assertFalse(hygiene.text_issues("x.txt", "example: gh" + "p_REDACTED"))
+
+    def test_emoji_in_markdown(self):
+        self.assertTrue(hygiene.text_issues("docs/x.md", "text " + chr(0x1F680)))
+        self.assertFalse(hygiene.text_issues("docs/x.md", "math: ≤ ± α"))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

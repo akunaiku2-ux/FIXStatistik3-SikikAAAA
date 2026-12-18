@@ -168,3 +168,8 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - [PR #25](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/25) digabung pada `682ba2a8d33bfa68a85b79691f886f45ad511053`. P-005 mensyaratkan tiga workflow dispatch teruji; ketiganya teruji nyata pada proyek smoke terpisah, termasuk uji negatif dan batasan yang dituliskan. P-005 selesai hanya dalam cakupan penyediaan dispatch, **bukan** klaim bahwa aplikasi, mesin, atau perbandingan oracle telah lulus.
 - CLI harness `--profile`/`--method` pada `dev-oracle` masih kontrak yang direncanakan dan wajib diimplementasikan serta diverifikasi pada P-012; produk CORE/APP pada `main` belum ada. Tidak ada data numerik atau fixture palsu yang dibuat.
 - Batas tugas: cek ulang pengaturan repo masih menunjukkan auto-merge nonaktif serta merge commit/rebase aktif; P-003 tetap `BLOCKED_EXTERNAL`. Mulai P-006, audit `ci-guard` terhadap B.9, tulis tes dan tambahkan pemeriksa secara bertahap di Actions.
+
+## 2026-12-18 — P-006: tes dahulu
+
+- B.9 memerlukan hygiene, secret, ukuran berkas, typo, EditorConfig, Markdown/link dan aturan PR; `ci-guard` saat ini baru memeriksa kepemilikan/trailer, sementara `workflow-lint` menyediakan actionlint dan ShellCheck. Versi rilis tersedia saat diperiksa melalui GitHub API: typos v1.53.0, editorconfig-checker v4.1.0, markdownlint-cli v0.50.1; kompatibilitas dan temuan nyata masih perlu diuji.
+- Siapkan unit test untuk jalur backup/temp, ukuran, TODO komentar tanpa Issue, pola secret dan emoji Markdown sebelum implementasi. Pemeriksaan tidak boleh mengubah berkas milik rekan; temuan di wilayah lain ditangani melalui Issue.
