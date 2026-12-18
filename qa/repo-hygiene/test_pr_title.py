@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-from check_pr_title import valid_title
+from check_pr_title import valid_agent_title, valid_title
 
 
 class PullRequestTitleTests(unittest.TestCase):
@@ -18,3 +18,12 @@ class PullRequestTitleTests(unittest.TestCase):
         for title in ("Fix stuff", "fix:", "fix: ", "fix : broken", "fix: first\nsecond"):
             with self.subTest(title=title):
                 self.assertFalse(valid_title(title))
+
+    def test_agent_titles_obey_type_scope_and_subject(self):
+        self.assertTrue(valid_agent_title("fix(core/ols): handle input", "core"))
+        self.assertTrue(valid_agent_title("ci(platform): add checks", "platform"))
+        self.assertFalse(valid_agent_title("update(core): handle input", "core"))
+        self.assertFalse(valid_agent_title("fix(app): handle input", "core"))
+        self.assertFalse(valid_agent_title("fix: handle input", "core"))
+        self.assertFalse(valid_agent_title("fix(core): Handle input", "core"))
+        self.assertFalse(valid_agent_title("fix(core): handle input.", "core"))

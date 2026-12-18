@@ -259,3 +259,6 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   yang dapat diverifikasi dari isi jurnal sendiri. Base lama harus tetap prefix,
   base yang sudah lebih baru tetap digunakan, dan mismatch gagal tertutup.
   Pembuktian tes dan run setelah perubahan ini harus melalui Actions.
+- Pemeriksaan judul saat ini menerima tipe dan scope bebas, padahal A.5.5
+  menetapkan tipe dan scope agen. Tambahkan tes untuk judul agen tanpa
+  menghapus tes Conventional Commits umum; enforcement menyusul di PR ini.
