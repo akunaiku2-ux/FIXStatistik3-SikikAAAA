@@ -1,0 +1,16 @@
+{
+  "dataset_id": "dataset-1",
+  "revision": 7,
+  "offset": 2,
+  "row_count": 4,
+  "columns": [
+    {
+      "index": 0,
+      "name": "mixed",
+      "values": [1.5, null, "raw", true],
+      "user_missing_flags": [false, true, false, false],
+      "future_row_column_key": "ignored"
+    }
+  ],
+  "future_rows_key": "ignored"
+}

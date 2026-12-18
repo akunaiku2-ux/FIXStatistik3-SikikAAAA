@@ -1,0 +1,26 @@
+{
+  "dataset_id": "dataset-1",
+  "name": "Synthetic dataset",
+  "n_rows": 2,
+  "n_cols": 1,
+  "revision": 7,
+  "can_undo": true,
+  "can_redo": false,
+  "filter_active": false,
+  "weight_col": null,
+  "split_cols": ["group"],
+  "columns": [
+    {
+      "index": 0,
+      "name": "age",
+      "label": "Age",
+      "dtype": "f64",
+      "measure": "scale",
+      "value_labels": {"1": "One"},
+      "user_missing": [99, null],
+      "n_missing": 1,
+      "future_column_key": "ignored"
+    }
+  ],
+  "future_dataset_key": "ignored"
+}

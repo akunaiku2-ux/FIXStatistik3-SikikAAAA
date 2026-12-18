@@ -1,0 +1,12 @@
+{
+  "contract": "1.0",
+  "method_id": "general.descriptives.summary",
+  "dataset_id": "dataset-1",
+  "profile": "neutral",
+  "roles": {"variables": ["age"]},
+  "options": {"missing": "listwise", "future_option": 1},
+  "seed": 18446744073709551615,
+  "model": {"constructs": [], "future_model": true},
+  "spatial": {"weights": {"type": "knn", "k": 4}, "future_spatial": true},
+  "future_request_key": "ignored"
+}

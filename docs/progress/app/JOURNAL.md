@@ -231,3 +231,57 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   kontrak A.7.2, parser bertipe, pemeta galat, loader refleksi, dan tes fixture.
 - Aktivasi ini tidak menulis implementasi engine-api. A-011 s.d. A-040 tetap
   TODO; hanya `image-search/` yang tetap untracked dan tidak di-stage.
+
+## 2026-12-18T16:47:24Z — A-010: fixture dan kontrak awal engine-api
+
+- Aktivasi PR #42 ter-merge sebagai `7fa8d4b81ec14725c9d6705926dcf6b4591a5efd`.
+  Implementasi dimulai hanya setelah merge tersebut; A-009.1 tetap
+  BLOCKED_EXTERNAL dan A-011 s.d. A-040 tetap TODO.
+- Sumber resmi Kotlin memverifikasi plugin serialization 2.5.0 dengan runtime
+  1.13.0; metadata Maven memverifikasi JUnit 4.13.2 dan lisensi Apache-2.0
+  runtime. Keputusan serta batas model dicatat pada ADR APP-0003.
+- Delapan fixture sintetis dan tes ditulis sebelum implementasi untuk signature
+  A.7.2, field tak dikenal, null sel, seed u64 maksimum, fallback blok/chart,
+  mapper galat, dan loader refleksi. Fake loader hanya berada pada src/test.
+- Implementasi awal menambahkan interface, model/parser, serializer blok,
+  EngineErrorMapper, dan EngineGatewayLoader. Parser mengabaikan field baru
+  tetapi tidak memaksa tipe yang salah; mapper tidak memuat details/technical.
+- Build dan tes Actions belum dijalankan pada titik entri ini sehingga belum
+  ada klaim kompilasi, jumlah test case, integrasi bridge, emulator, atau
+  oracle. Verifikasi wajib memakai dev-android workspace product variant debug
+  pada ref
+  implementasi Arena.
+
+## 2026-12-18T16:51:35Z — A-010: diagnosis compile Actions pertama
+
+- Draft PR #43 dibuka untuk implementasi. `dev-android` run `50342199953`
+  (job `155297445045`, product/debug) pada HEAD
+  `f3d670ed22b4f9dd49ebcb8d017ae0c7311a56c1` gagal pada
+  `:engine-api:compileDebugKotlin`; test dan assemble belum dijalankan.
+- Log resmi menunjukkan `EngineResult.kt:170` memakai `buildSerialDescriptor`
+  yang memerlukan opt-in `InternalSerializationApi`. Sumber tag runtime 1.13.0
+  diverifikasi: factory publik `SerialDescriptor(name, original)` tersedia.
+- Perbaikan kandidat membungkus `JsonObject.serializer().descriptor`, sesuai
+  bentuk objek yang benar-benar dibaca/ditulis serializer blok. Belum ada klaim
+  perbaikan lulus sebelum push dan run product/debug berikutnya selesai.
+- Log blob tidak dapat diunduh langsung dari sandbox karena EOF/host diblokir;
+  isi log berhasil dibaca melalui redirect API GitHub dan fetcher web. Java
+  lokal dan instalasi APT juga tidak tersedia, sehingga tidak ada hasil Gradle
+  lokal yang diklaim.
+
+## 2026-12-18T16:55:46Z — A-010: product/debug hijau dan cleanup warning
+
+- `dev-android` run `50342744824` (job `155299332864`) pada HEAD
+  `d5969c9d0e76bb4e7d05835bb5350c91613f9955` sukses untuk product/debug.
+  Log resmi membuktikan `:engine-api:compileDebugUnitTestKotlin` dan
+  `:engine-api:testDebugUnitTest` tereksekusi, bukan NO-SOURCE; build test
+  berhasil. Terdapat 24 metode `@Test` tanpa `@Ignore`; workflow tidak
+  mengekspor XML sehingga tidak dibuat klaim laporan per-case terpisah.
+- Log kedua Gradle membuktikan `:app:packageDebug` dan `:app:assembleDebug`
+  sukses. Ini bukan inspeksi APK, emulator, runtime UI, accessibility, atau
+  integrasi engine nyata.
+- Ownership `ci-guard` run `50342755008` lulus pada HEAD yang sama. Compiler
+  mencatat tujuh warning ClassLoader nullable dan assertion berlebih; kandidat
+  cleanup mempertahankan signature dan memerlukan run product/debug final.
+- Prefix JOURNAL sejak baseline aktivasi tetap byte-identik. SHA-256 prefix
+  baseline: 23522d15415922112ea085b9985820b228eff569284ca97953195143d1417eb6.

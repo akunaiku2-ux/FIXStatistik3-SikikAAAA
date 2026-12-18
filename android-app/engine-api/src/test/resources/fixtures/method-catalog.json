@@ -1,0 +1,63 @@
+{
+  "contract": "1.0",
+  "methods": [
+    {
+      "id": "general.descriptives.summary",
+      "tier": "general",
+      "family": "descriptives",
+      "priority": "P1",
+      "title_id": "Ringkasan deskriptif",
+      "title_en": "Descriptive summary",
+      "description_id": "Fixture sintetis",
+      "description_en": "Synthetic fixture",
+      "status": "implemented",
+      "profiles_supported": ["neutral", "spss"],
+      "slots": [
+        {
+          "key": "variables",
+          "label_id": "Variabel",
+          "label_en": "Variables",
+          "accepts": {
+            "measures": ["scale", "ordinal"],
+            "dtypes": ["f64", "i64"],
+            "future_accepts_key": true
+          },
+          "min": 1,
+          "max": 20,
+          "required": true,
+          "future_slot_key": "ignored"
+        }
+      ],
+      "options": [
+        {
+          "key": "missing",
+          "type": "enum",
+          "default": "listwise",
+          "default_by_profile": {"spss": "pairwise"},
+          "advanced": false,
+          "choices": ["listwise", "pairwise"],
+          "min": null,
+          "max": null,
+          "label_id": "Data hilang",
+          "label_en": "Missing data",
+          "future_option_key": 1
+        }
+      ],
+      "references": [
+        {
+          "id": "ref-1",
+          "citation_text": "Synthetic fixture",
+          "doi": null,
+          "url": null,
+          "why_id": "Fixture parser",
+          "why_en": "Parser fixture",
+          "verified": false,
+          "future_reference_key": "ignored"
+        }
+      ],
+      "supports_canvas": false,
+      "future_method_key": "ignored"
+    }
+  ],
+  "future_catalog_key": "ignored"
+}
