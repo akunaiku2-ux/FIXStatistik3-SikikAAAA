@@ -155,3 +155,10 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - Harness oracle nyata belum ada dan termasuk P-012. Untuk menguji hanya penerusan input P-005 tanpa membuat fixture numerik palsu, tambahkan binary Rust kecil yang memvalidasi `--profile` dan `--method`, dengan unit test positif/negatif. Opsi dispatch default tetap `product`; `smoke` secara eksplisit menyatakan tidak menjalankan oracle atau menghasilkan fixture.
 
 - `dev-oracle` dengan `workspace=smoke`, `profile=fast`, `method_id=descriptives.mean` lulus pada [run 50300945157](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50300945157); `profile=full` tanpa metode lulus pada [run 50301057895](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50301057895). Unit test parser positif/negatif dan pencocokan output dijalankan dalam kedua run. Permintaan profil `invalid` ditolak GitHub dengan HTTP 422 sebelum run. Tidak ada perbandingan numerik yang dijalankan.
+
+- [PR #23](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/23) digabung pada `61816763830e4ebc9a9de69a4088d7fca279a95e` setelah lint, audit dan ownership hijau. Ketiga jalur dispatch telah diuji pada proyek smoke yang jelas terpisah dari produk. Integrasi `dev-oracle` dengan harness sebenarnya masih asumsi sampai `qa/oracle-harness` tersedia; `rust-core/` dan `android-app/` juga belum ada pada `main`. P-005 belum dinyatakan DONE.
+
+## 2026-12-18 — P-005: kontrak penggunaan dan batas verifikasi
+
+- Tiga workflow `workflow_dispatch` telah terdaftar di `main` dan masing-masing diuji dengan run nyata pada proyek smoke; kegagalan saat produk belum ada juga tercatat. Tambahkan `docs/ci/developer-workflows.md` agar rekan mengetahui input, batasan dan CLI harness P-012 yang perlu diintegrasikan.
+- Tinjauan kriteria P-005 membedakan ketersediaan dan pengujian dispatch dari implementasi CORE/APP dan oracle pada tugas berikutnya. Keberhasilan smoke tidak diklaim sebagai build produk atau verifikasi numerik; kesesuaian CLI harness wajib diuji pada P-012.
