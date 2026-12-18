@@ -8,8 +8,8 @@ Diperbarui di setiap batas tugas. Setiap baris: persyaratan prompt → file/modu
 | A.0 LEDGER/JOURNAL/TRACEABILITY | `docs/progress/platform/` | [PR #3](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/3) merged | DONE |
 | P-001 audit + ADR 0001 | `docs/adr/PLATFORM-0001-repository-audit.md` | [PR #4](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/4), [run PR](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50293731728), [run main](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50293795910) | DONE |
 | P-002 optimasi CI/CD (B.3) | `.github/workflows/` | [PR #12](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/12), [run PR](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50293967425), [run main](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50294051872) | DONE |
-| P-003 label/templat/berkas akar | `.github/`, `LICENSE`, `.editorconfig`, `.gitignore`, `CONTRIBUTING.md`, `SECURITY.md` | [PR #13](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/13), [run main](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50295091155); pengaturan admin belum selesai | IN_PROGRESS |
-| P-004 penjaga kepemilikan (B.5) | `.github/ownership.yml`, `ci-guard.yml` | PR uji pelanggaran gagal guard lalu ditutup | TODO |
+| P-003 label/templat/berkas akar | `.github/`, `LICENSE`, `.editorconfig`, `.gitignore`, `CONTRIBUTING.md`, `SECURITY.md` | [PR #13](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/13), [run main](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50295091155); pengaturan admin 403, lihat blockers | BLOCKED_EXTERNAL |
+| P-004 penjaga kepemilikan (B.5) | `.github/ownership.yml`, `ci-guard.yml` | PR uji pelanggaran gagal guard lalu ditutup | IN_PROGRESS |
 | P-005 `dev-*` (B.4) | `.github/workflows/dev-*.yml` | `gh workflow run` teruji | TODO |
 | P-006 CI kualitas repo (B.9) | `ci-guard.yml` | run hijau | TODO |
 | P-007 CHARTER/README/STATUS (B.9) | `docs/CHARTER.md`, `README.md`, `scripts/status.sh`, `docs/STATUS.md` | file ada, skrip jalan | TODO |
