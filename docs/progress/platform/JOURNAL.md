@@ -262,3 +262,6 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - Pemeriksaan judul saat ini menerima tipe dan scope bebas, padahal A.5.5
   menetapkan tipe dan scope agen. Tambahkan tes untuk judul agen tanpa
   menghapus tes Conventional Commits umum; enforcement menyusul di PR ini.
+- Validasi judul agen kini memakai pemetaan branch yang sama dengan ownership,
+  membatasi tipe dan scope sesuai A.5.5, serta mempertahankan validasi umum
+  untuk branch tanpa identitas agen. Tes dan penerapan perlu dibuktikan di CI.
