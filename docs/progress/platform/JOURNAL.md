@@ -148,3 +148,8 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - [Run Android smoke 50300078255](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50300078255) sukses untuk `workspace=smoke`, `debug`, filter `id.statforge.dispatch.DispatchSmokeTest`. Tambahkan pemeriksaan laporan JUnit dan keberadaan APK agar sukses berikutnya membuktikan tes tidak kosong dan APK smoke benar-benar dibuat. Ini tidak membuktikan build aplikasi produk.
 
 - [Run Android smoke 50300257611](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50300257611) sukses setelah memeriksa XML bahwa `unitTestRuns` lulus tepat sekali dan APK smoke tersedia. Uji negatif dengan filter `MissingTest` [run 50300427953](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50300427953) gagal pada langkah test/build; unduhan log gagal `EOF`, sehingga penyebab rinci tidak diklaim. Keduanya hanya proyek smoke, bukan APP produk.
+
+## 2026-12-18 — P-005: smoke test argumen oracle
+
+- [PR #22](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/22) digabung pada `f059de26dcabb774eddcb2c16e04bf6958442f39`. Uji Android smoke positif dan negatif tercatat di atas; tidak membuktikan APP produk.
+- Harness oracle nyata belum ada dan termasuk P-012. Untuk menguji hanya penerusan input P-005 tanpa membuat fixture numerik palsu, tambahkan binary Rust kecil yang memvalidasi `--profile` dan `--method`, dengan unit test positif/negatif. Opsi dispatch default tetap `product`; `smoke` secara eksplisit menyatakan tidak menjalankan oracle atau menghasilkan fixture.
