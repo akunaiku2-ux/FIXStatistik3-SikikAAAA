@@ -9,6 +9,15 @@ on:
       - 'docs/agents/platform/MASTER_PROMPT.md'
       - 'docs/progress/platform/**'
       - 'docs/blockers/platform.md'
+      - 'docs/adr/PLATFORM-0002-existing-license.md'
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/pull_request_template.md'
+      - '.editorconfig'
+      - '.gitignore'
+      - 'CONTRIBUTING.md'
+      - 'SECURITY.md'
+      - 'LICENSE'
+      - 'scripts/check_platform_setup.py'
   push:
     branches: [main]
     paths:
@@ -17,6 +26,15 @@ on:
       - 'docs/agents/platform/MASTER_PROMPT.md'
       - 'docs/progress/platform/**'
       - 'docs/blockers/platform.md'
+      - 'docs/adr/PLATFORM-0002-existing-license.md'
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/pull_request_template.md'
+      - '.editorconfig'
+      - '.gitignore'
+      - 'CONTRIBUTING.md'
+      - 'SECURITY.md'
+      - 'LICENSE'
+      - 'scripts/check_platform_setup.py'
 
 permissions:
   contents: read
@@ -56,3 +74,5 @@ jobs:
           assert pathlib.Path('docs/blockers/platform.md').is_file()
           print('Bootstrap and historical audit evidence verified.')
           PY
+      - name: Verify repository contribution standards
+        run: python3 scripts/check_platform_setup.py

@@ -1,0 +1,22 @@
+# Rust and Android build outputs
+target/
+build/
+.gradle/
+*.so
+*.apk
+*.aab
+
+# IDE and local configuration
+.idea/
+*.iml
+local.properties
+.cache/
+
+# Signing material and local credentials
+*.jks
+*.keystore
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
