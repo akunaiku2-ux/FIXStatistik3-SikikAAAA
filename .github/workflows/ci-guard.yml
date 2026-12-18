@@ -115,6 +115,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.0.0
         with:
           node-version: '22'
@@ -124,33 +126,8 @@ jobs:
         run: node --test qa/markdown-lint/*.test.cjs
       - name: Parse tracked YAML and JSON
         run: node qa/markdown-lint/check-structured.cjs
-      - name: Lint tracked Markdown
-        shell: bash
-        run: |
-          set +e
-          git ls-files -z -- '*.md' | xargs -0 -r qa/markdown-lint/node_modules/.bin/markdownlint 2>&1 | tee "$RUNNER_TEMP/markdown.log"
-          status=${PIPESTATUS[1]}
-          set -e
-          if (( status != 0 )); then
-            python3 - "$RUNNER_TEMP/markdown.log" <<'PYTHON'
-          import pathlib
-          import sys
-
-          import collections
-          import re
-
-          lines = pathlib.Path(sys.argv[1]).read_text().splitlines()
-          counts = collections.Counter()
-          for line in lines:
-              match = re.match(r"(.*?):\d+(?::\d+)? error (MD\d+)", line)
-              counts[(match.group(1), match.group(2)) if match else (line, "other")] += 1
-          summary = "\n".join(f"{path} {rule}: {count}" for (path, rule), count in sorted(counts.items()))
-          for offset in range(0, len(summary), 3000):
-              message = summary[offset:offset + 3000].replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
-              print(f"::error::{message}")
-          PYTHON
-          fi
-          exit "$status"
+      - name: Lint tracked Markdown and protect journal history
+        run: node qa/markdown-lint/check-markdown.cjs
   links-local:
     runs-on: ubuntu-latest
     timeout-minutes: 10
