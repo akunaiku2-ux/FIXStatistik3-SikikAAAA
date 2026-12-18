@@ -41,6 +41,17 @@ class HygieneTests(unittest.TestCase):
         self.assertTrue(hygiene.text_issues("x.txt", token))
         self.assertFalse(hygiene.text_issues("x.txt", "example: gh" + "p_REDACTED"))
 
+    def test_additional_secret_patterns(self):
+        github = "github" + "_pat_" + "a" * 40
+        aws = "AK" + "IA" + "A" * 16
+        slack = "xox" + "b-" + "1" * 24
+        for candidate in (github, aws, slack):
+            with self.subTest(kind=candidate[:4]):
+                problems = hygiene.text_issues("config.txt", candidate)
+                self.assertTrue(problems)
+                self.assertNotIn(candidate, str(problems))
+        self.assertFalse(hygiene.text_issues("config.txt", "AK" + "IA_SHORT"))
+
     def test_emoji_in_markdown(self):
         self.assertTrue(hygiene.text_issues("docs/x.md", "text " + chr(0x1F680)))
         self.assertFalse(hygiene.text_issues("docs/x.md", "math: ≤ ± α"))

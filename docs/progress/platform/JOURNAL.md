@@ -303,3 +303,7 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   membuktikan shadow job memakai base dan lulus pada PR sendiri. Tes serangan
   menggunakan repo Git terisolasi, bukan event target sebenarnya. Dokumentasikan
   batas tersebut dan fakta bahwa proteksi server belum dapat diverifikasi.
+- Self-review menemukan tiga commit sesi memakai tipe `style`, yang tidak ada
+  dalam daftar A.5.5. Catat [Issue #50](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/50)
+  tanpa menyembunyikan riwayat. Tambahkan tes untuk deteksi jenis token lain;
+  nilai tes dibentuk dalam memori dan keluaran tidak boleh menampilkan rahasia.
