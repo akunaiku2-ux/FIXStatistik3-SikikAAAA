@@ -1,7 +1,11 @@
 package id.statforge.designsystem.theme
 
 import androidx.compose.animation.core.SnapSpec
+import androidx.compose.foundation.shape.CornerBasedShape
+import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -29,36 +33,36 @@ class StatForgeTokensTest {
     @Test
     fun shapeScaleAndEveryMaterialSlotUseReviewedAliases() {
         val shapes = StatForgeShapes.Default
-        assertEquals(RoundedCornerShape(0.dp), shapes.square)
-        assertEquals(RoundedCornerShape(8.dp), shapes.small)
-        assertEquals(RoundedCornerShape(12.dp), shapes.medium)
-        assertEquals(RoundedCornerShape(16.dp), shapes.large)
-        assertEquals(StatForgeShapes.PillCorner, (shapes.pill as RoundedCornerShape).topStart)
-        assertEquals(shapes.small, shapes.material.extraSmall)
-        assertEquals(shapes.small, shapes.material.small)
-        assertEquals(shapes.medium, shapes.material.medium)
-        assertEquals(shapes.large, shapes.material.large)
-        assertEquals(shapes.sheet, shapes.material.extraLarge)
-        assertEquals(shapes.large, shapes.material.largeIncreased)
-        assertEquals(shapes.sheet, shapes.material.extraLargeIncreased)
-        assertEquals(shapes.sheet, shapes.material.extraExtraLarge)
+        assertUniformShape(CornerSize(0.dp), shapes.square)
+        assertUniformShape(CornerSize(8.dp), shapes.small)
+        assertUniformShape(CornerSize(12.dp), shapes.medium)
+        assertUniformShape(CornerSize(16.dp), shapes.large)
+        assertCorner(StatForgeShapes.PillCorner, (shapes.pill as RoundedCornerShape).topStart)
+        assertSame(shapes.small, shapes.material.extraSmall)
+        assertSame(shapes.small, shapes.material.small)
+        assertSame(shapes.medium, shapes.material.medium)
+        assertSame(shapes.large, shapes.material.large)
+        assertSame(shapes.sheet, shapes.material.extraLarge)
+        assertSame(shapes.large, shapes.material.largeIncreased)
+        assertSame(shapes.sheet, shapes.material.extraLargeIncreased)
+        assertSame(shapes.sheet, shapes.material.extraExtraLarge)
     }
 
     @Test
     fun connectedShapesKeepStableOuterAndInnerCorners() {
         val shapes = StatForgeShapes.Default
         val single = shapes.connected(index = 0, count = 1) as RoundedCornerShape
-        assertEquals(StatForgeShapes.MediumCorner, single.topStart)
-        assertEquals(StatForgeShapes.MediumCorner, single.topEnd)
+        assertCorner(StatForgeShapes.MediumCorner, single.topStart)
+        assertCorner(StatForgeShapes.MediumCorner, single.topEnd)
         val first = shapes.connected(index = 0, count = 3) as RoundedCornerShape
-        assertEquals(StatForgeShapes.MediumCorner, first.topStart)
-        assertEquals(StatForgeShapes.SmallCorner, first.topEnd)
+        assertCorner(StatForgeShapes.MediumCorner, first.topStart)
+        assertCorner(StatForgeShapes.SmallCorner, first.topEnd)
         val middle = shapes.connected(index = 1, count = 3) as RoundedCornerShape
-        assertEquals(StatForgeShapes.SmallCorner, middle.topStart)
-        assertEquals(StatForgeShapes.SmallCorner, middle.topEnd)
+        assertCorner(StatForgeShapes.SmallCorner, middle.topStart)
+        assertCorner(StatForgeShapes.SmallCorner, middle.topEnd)
         val last = shapes.connected(index = 2, count = 3, pillPreferred = true) as RoundedCornerShape
-        assertEquals(StatForgeShapes.SmallCorner, last.topStart)
-        assertEquals(StatForgeShapes.PillCorner, last.topEnd)
+        assertCorner(StatForgeShapes.SmallCorner, last.topStart)
+        assertCorner(StatForgeShapes.PillCorner, last.topEnd)
     }
 
     @Test(expected = IllegalArgumentException::class)
@@ -98,5 +102,19 @@ class StatForgeTokensTest {
         assertTrue(motion.material(reduced = true).defaultSpatialSpec<Float>() is SnapSpec<*>)
         assertTrue(motion.material(reduced = true).slowEffectsSpec<Float>() is SnapSpec<*>)
         assertSame(motion.expressive, motion.material(reduced = false))
+    }
+
+    private val density = Density(density = 1f, fontScale = 1f)
+    private val shapeSize = Size(width = 200f, height = 100f)
+
+    private fun assertUniformShape(expected: CornerSize, actual: CornerBasedShape) {
+        listOf(actual.topStart, actual.topEnd, actual.bottomEnd, actual.bottomStart)
+            .forEach { corner -> assertCorner(expected, corner) }
+    }
+
+    private fun assertCorner(expected: CornerSize, actual: CornerSize) {
+        val expectedPx = expected.toPx(shapeSize, density)
+        val actualPx = actual.toPx(shapeSize, density)
+        assertEquals("Corner geometry differs", expectedPx, actualPx, 0f)
     }
 }
