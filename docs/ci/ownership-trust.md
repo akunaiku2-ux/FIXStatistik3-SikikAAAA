@@ -20,9 +20,10 @@ bebas menurut B.5; ini bukan autentikasi identitas manusia atau agen.
 
 ## Bukti dan batas
 
-[Run 50359215419](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50359215419)
-menjalankan tes Git terisolasi: perubahan CORE sah diterima, dan perubahan APP
-bersama manipulasi aturan head ditolak ketika aturan base dipakai.
+[Run 50367323389](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50367323389)
+menjalankan tes Git terisolasi: perubahan CORE sah diterima. Simulasi perubahan
+APP mengganti aturan dan skrip head; skrip head sintetis mengembalikan sukses,
+sedangkan guard dengan skrip dan aturan base menolaknya.
 [Run 50359495535](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50359495535)
 menunjukkan shadow job `trusted-ownership` lolos pada PR #28. Ini **belum**
 menguji event `pull_request_target` sebenarnya atau membuktikan bahwa check

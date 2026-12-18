@@ -338,3 +338,8 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   serta shadow trusted-ownership. Tambahkan pembanding yang membuktikan skrip
   head sintetis akan mengembalikan sukses, sedangkan skrip base menolaknya.
   Ini tetap bukan uji event target aktual; Markdown dan EditorConfig gagal.
+- [Run 50367323389](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50367323389)
+  lulus pembanding sintetis: skrip head yang dimanipulasi mengembalikan sukses,
+  tetapi guard base menolak perubahan APP dan modifikasi skrip/aturan. Job
+  target sebenarnya dan proteksi server tetap belum terbukti. Markdown dan
+  EditorConfig masih gagal; PR #28 tetap draft dan P-006 IN_PROGRESS.
