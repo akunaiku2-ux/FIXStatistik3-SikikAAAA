@@ -79,3 +79,8 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 
 - Konfigurasi kepemilikan disimpan sebagai JSON yang juga YAML valid; guard membaca identitas branch, path diff termasuk penghapusan/rename sebagai path terpisah, dan trailer pada setiap commit non-merge. Branch manusia tak dikenal dibiarkan sesuai B.5. Workflow berjalan pada setiap PR ke main dan menjalankan unit test sebelum pemeriksaan PR aktual.
 - Pemetaan Arena hanya untuk tiga branch yang diamati; branch sesi Arena lain tidak otomatis dikenali. Nama jalur baru yang tidak tercantum ditolak untuk agen sebagai pilihan fail-closed, dan dapat ditambahkan setelah kepemilikan jelas.
+
+## 2026-12-18 — P-004 perbaikan CI
+
+- [Run ci-guard 50296574722](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50296574722) gagal pada pemeriksaan PR aktual, sementara unit test lulus. Unduhan log gagal (`EOF`); pemeriksaan pesan commit aktual menemukan Arena otomatis menambahkan `Co-authored-by:` setelah trailer `Agent:`. Ini membuat persyaratan trailer harus baris terakhir tidak dapat dipenuhi secara mekanis meskipun `Agent:` benar hadir.
+- Perbaikan terbatas: terima hanya trailer `Co-authored-by:` yang ditambahkan setelah `Agent:`; tetap tolak agen salah dan teks sewenang-wenang. Tambahkan pengujian regresi. Pembacaan log tetap dicoba lagi jika run berikutnya gagal.
