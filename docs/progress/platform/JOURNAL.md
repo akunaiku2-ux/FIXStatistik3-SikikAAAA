@@ -52,3 +52,9 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - Delapan label B.6 dibuat secara idempoten dengan `gh label create --force` dan terlihat pada `gh label list`.
 - Pembacaan pengaturan repo menunjukkan tiga metode merge aktif, auto-merge nonaktif dan Issues aktif. PATCH untuk squash-only dan auto-merge mengembalikan 403; rincian dicatat pada blockers. Penghapusan branch otomatis tidak dicoba karena branch sesi harus tetap ada.
 - ADR PLATFORM-0002 mempertahankan GPL-3.0 yang sudah ada, sesuai pengecualian A.9; templat dan berkas kontribusi awal dibuat.
+
+## 2026-12-18 — P-003: verifikasi dan hak administratif
+
+- [Issue #8](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/8#issuecomment-7840299846) dijawab: lisensi lama dipertahankan, tidak memberi izin untuk menyalin kode/aset. [Issue #5](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/5#issuecomment-7840300285) diperbarui dengan bukti Actions dan status workflow Android yang masih belum tersedia.
+- `gh repo edit --enable-auto-merge`, PATCH tunggal untuk auto-merge, dan PATCH metode merge masing-masing menghasilkan 403. Introspeksi GraphQL tidak menyediakan field setara pada `UpdateRepositoryInput`. Detail dicatat tanpa mengklaim lima pendekatan independen atau menandai selesai.
+- Tambahkan tes standar kontribusi dalam Actions: bandingkan lisensi historis, verifikasi templat, `.gitignore`, `.editorconfig`, dan dokumen P-003; perlu run sukses sebelum merge.
