@@ -65,7 +65,7 @@ fun StatForgeHorizontalNavigation(
                 NavigationOverflow(menuState = menuState, label = overflowLabel)
             },
         ) {
-            DestinationItems(
+            addDestinationItems(
                 destinations = destinations,
                 selectedId = selectedId,
                 onNavigate = onNavigate,
@@ -96,7 +96,7 @@ fun StatForgeVerticalNavigation(
                 NavigationOverflow(menuState = menuState, label = overflowLabel)
             },
         ) {
-            DestinationItems(
+            addDestinationItems(
                 destinations = destinations,
                 selectedId = selectedId,
                 onNavigate = onNavigate,
@@ -117,8 +117,7 @@ private fun navigationToolbarColors(): FloatingToolbarColors {
 }
 
 /** Both orientations share destination IDs and callbacks; only their measured layout differs. */
-@Composable
-private fun AppBarScope.DestinationItems(
+private fun AppBarScope.addDestinationItems(
     destinations: List<StatForgeDestination>,
     selectedId: String,
     onNavigate: (String) -> Unit,
