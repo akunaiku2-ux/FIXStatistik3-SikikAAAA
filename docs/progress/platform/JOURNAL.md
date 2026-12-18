@@ -221,3 +221,6 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   dokumen biasa yang belum sesuai, dan EditorConfig masih menemukan jalur APP
   pada Issue #47. Jelaskan kebijakan dan checkpoint di `docs/ci/` dan balas
   Issue #39 agar agen lain dapat menindaklanjuti dengan aturan yang sama.
+- P-006 juga harus mencakup `FIXME`, direktori `old`, dan emoji pada kode serta
+  commit, bukan hanya TODO/Markdown. Tambahkan tes negatif lebih dahulu;
+  implementasi dan validasi commit aktual akan menyusul dalam PR yang sama.

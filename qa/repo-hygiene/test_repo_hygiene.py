@@ -10,7 +10,7 @@ import check_repo_hygiene as hygiene
 
 class HygieneTests(unittest.TestCase):
     def test_backup_and_scratch_paths(self):
-        for path in ("x/a.orig", "x/a.bak", "temp/note.txt", "x/misc/a"):
+        for path in ("x/a.orig", "x/a.bak", "temp/note.txt", "x/misc/a", "old/file.py"):
             with self.subTest(path=path):
                 self.assertTrue(hygiene.path_issues(path, 10))
         self.assertFalse(hygiene.path_issues("docs/temporary-design.md", 10))
@@ -23,6 +23,16 @@ class HygieneTests(unittest.TestCase):
         self.assertTrue(hygiene.text_issues("x.py", "# " + "TO" + "DO implement this\n"))
         self.assertFalse(hygiene.text_issues("x.py", "# " + "TO" + "DO #123 implement this\n"))
         self.assertFalse(hygiene.text_issues("ledger.md", "| P-001 | TO" + "DO |\n"))
+
+    def test_fixme_comment_requires_issue_reference(self):
+        self.assertTrue(hygiene.text_issues("x.py", "# " + "FIX" + "ME handle input\n"))
+        self.assertFalse(hygiene.text_issues("x.py", "# " + "FIX" + "ME #123 handle input\n"))
+
+    def test_emoji_in_code_and_commit_message(self):
+        emoji = chr(0x1F680)
+        self.assertTrue(hygiene.text_issues("x.py", "print('" + emoji + "')"))
+        self.assertTrue(hygiene.commit_issues("fix: launch " + emoji))
+        self.assertFalse(hygiene.commit_issues("fix: handle input"))
 
     def test_detects_private_key_and_secret_token(self):
         key = "-----BEGIN " + "PRIVATE KEY-----"
