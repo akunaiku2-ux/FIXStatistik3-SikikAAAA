@@ -245,4 +245,16 @@ eval "set -- $(
         tr '\n' ' '
     )" '"$@"'
 
-exec "$JAVACMD" "$@"
+LOG_FILE=${TMPDIR:-/tmp}/statforge-gradle-diagnostic.log
+"$JAVACMD" "$@" > "$LOG_FILE" 2>&1
+status=$?
+cat "$LOG_FILE"
+if [ "$status" -ne 0 ]; then
+    printf '::error::Gradle diagnostic tail:%0A'
+    tail -40 "$LOG_FILE" | tr -d '\r' | sed 's/%/%25/g' | while IFS= read -r line; do
+        printf '%s%%0A' "$line"
+    done
+    printf '\n'
+fi
+rm -f "$LOG_FILE"
+exit "$status"
