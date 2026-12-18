@@ -307,3 +307,6 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   dalam daftar A.5.5. Catat [Issue #50](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/50)
   tanpa menyembunyikan riwayat. Tambahkan tes untuk deteksi jenis token lain;
   nilai tes dibentuk dalam memori dan keluaran tidak boleh menampilkan rahasia.
+- Pemindai secret kini juga mengenali pola token GitHub fine-grained, AWS
+  access key ID dan Slack; diagnostik tetap hanya menyebut jalur/baris, bukan
+  nilai yang cocok. Ini adalah pemindai pola terbatas, bukan audit semua secret.

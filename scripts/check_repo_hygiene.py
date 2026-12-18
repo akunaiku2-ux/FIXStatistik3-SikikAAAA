@@ -10,7 +10,9 @@ import sys
 
 MAX_FILE_SIZE = 1_048_576
 PRIVATE_KEY = re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----")
-GITHUB_TOKEN = re.compile(r"\bgh[pousr]_[A-Za-z0-9_]{30,}\b")
+GITHUB_TOKEN = re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9_]{30,}|github_pat_[A-Za-z0-9_]{40,})\b")
+AWS_ACCESS_KEY = re.compile(r"(?<![A-Z0-9])(?:AKIA|ASIA)[A-Z0-9]{16}(?![A-Z0-9])")
+SLACK_TOKEN = re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{20,}\b")
 TODO_COMMENT = re.compile(r"(?:#|//|/\*|<!--)\s*(?:TODO|FIXME)\b", re.IGNORECASE)
 ISSUE_REF = re.compile(r"(?:#\d+|https://github\.com/[^/\s]+/[^/\s]+/issues/\d+)")
 EMOJI = re.compile("[\U0001f300-\U0001faff\u2600-\u27bf]")
@@ -29,7 +31,7 @@ def path_issues(path, size):
 def text_issues(path, text):
     issues = []
     for number, line in enumerate(text.splitlines(), 1):
-        if PRIVATE_KEY.search(line) or GITHUB_TOKEN.search(line):
+        if any(pattern.search(line) for pattern in (PRIVATE_KEY, GITHUB_TOKEN, AWS_ACCESS_KEY, SLACK_TOKEN)):
             issues.append((number, "possible secret; investigate without posting its value"))
         if TODO_COMMENT.search(line) and not ISSUE_REF.search(line):
             issues.append((number, "TODO or FIXME comment lacks an issue reference"))
