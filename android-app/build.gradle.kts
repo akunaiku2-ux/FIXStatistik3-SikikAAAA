@@ -24,15 +24,11 @@ private fun CommonExtension.configureStatforge(
     minSdkVersion: Int,
     compileSdk: Int,
     compileSdkMinor: Int,
-    targetSdk: Int,
 ) {
     namespace = moduleNamespace
     this.compileSdk = compileSdk
     this.compileSdkMinor = compileSdkMinor
-    defaultConfig {
-        minSdk = minSdkVersion
-        this.targetSdk = targetSdk
-    }
+    defaultConfig.minSdk = minSdkVersion
 }
 
 subprojects {
@@ -47,8 +43,8 @@ subprojects {
                 minimumSdk,
                 compileSdkVersion,
                 minorSdkVersion,
-                targetSdkVersion,
             )
+            defaultConfig.targetSdk = targetSdkVersion
         }
     }
     plugins.withId("com.android.library") {
@@ -58,7 +54,6 @@ subprojects {
                 minimumSdk,
                 compileSdkVersion,
                 minorSdkVersion,
-                targetSdkVersion,
             )
         }
     }
