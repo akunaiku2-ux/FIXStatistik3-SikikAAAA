@@ -13,6 +13,8 @@ dependencies {
     implementation(libs.compose.material3)
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
+    testImplementation(libs.compose.ui.test.junit4)
+    debugImplementation(libs.compose.ui.test.manifest)
 }
 
 tasks.withType<Test>().configureEach {
