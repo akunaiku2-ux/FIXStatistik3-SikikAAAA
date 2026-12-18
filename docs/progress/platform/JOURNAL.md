@@ -46,3 +46,9 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 
 - [PR #12](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/12) digabung pada `65810e3566c23f5b17f38faf02a7e5ba0b70c6d3`; [run PR](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50293967425) dan [run main](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50294051872) sukses.
 - P-003: periksa pengaturan dan izin, buat label idempoten, templat, berkas akar dan ADR lisensi. Lisensi yang ada dipertahankan sesuai A.9 yang mengungguli B.12. Penghapusan otomatis branch berpotensi bertentangan dengan branch Arena yang tetap; jangan aktifkan sampai konsekuensinya aman.
+
+## 2026-12-18 — P-003 pekerjaan awal
+
+- Delapan label B.6 dibuat secara idempoten dengan `gh label create --force` dan terlihat pada `gh label list`.
+- Pembacaan pengaturan repo menunjukkan tiga metode merge aktif, auto-merge nonaktif dan Issues aktif. PATCH untuk squash-only dan auto-merge mengembalikan 403; rincian dicatat pada blockers. Penghapusan branch otomatis tidak dicoba karena branch sesi harus tetap ada.
+- ADR PLATFORM-0002 mempertahankan GPL-3.0 yang sudah ada, sesuai pengecualian A.9; templat dan berkas kontribusi awal dibuat.
