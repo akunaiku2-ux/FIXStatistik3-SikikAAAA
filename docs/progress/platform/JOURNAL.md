@@ -74,3 +74,8 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 
 - Siapkan tes pemisahan CORE/APP/PLATFORM, pengecualian `engine-bridge`, trailer akhir, jalur tidak aman, serta pemetaan branch Arena yang benar-benar teramati dari PR #1–#3. Branch yang tidak cocok tetap bebas sesuai B.5; branch Arena yang tidak diketahui belum bisa diidentifikasi otomatis secara aman.
 - B.5 meminta PR pelanggaran sengaja, tetapi lingkungan ini melarang membuat branch lain maupun menulis jalur agen lain. Jangan membuat pelanggaran nyata; uji kondisi pelanggaran lewat pengujian terisolasi dan catat bahwa acceptance PR pelanggaran belum terbukti.
+
+## 2026-12-18 — P-004 implementasi awal
+
+- Konfigurasi kepemilikan disimpan sebagai JSON yang juga YAML valid; guard membaca identitas branch, path diff termasuk penghapusan/rename sebagai path terpisah, dan trailer pada setiap commit non-merge. Branch manusia tak dikenal dibiarkan sesuai B.5. Workflow berjalan pada setiap PR ke main dan menjalankan unit test sebelum pemeriksaan PR aktual.
+- Pemetaan Arena hanya untuk tiga branch yang diamati; branch sesi Arena lain tidak otomatis dikenali. Nama jalur baru yang tidak tercantum ditolak untuk agen sebagai pilihan fail-closed, dan dapat ditambahkan setelah kepemilikan jelas.
