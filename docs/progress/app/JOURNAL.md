@@ -35,3 +35,9 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
 - PR #6 terbukti berstatus `MERGED`; squash commit `bb428039c0a5c07bec34ab09bde7a04c526f3e00`.
 - A-001 ditandai `DONE` hanya setelah merge tersebut terlihat. Bukti tugas adalah ADR-0001, blocker APP, sumber resmi, dan Issue #5; tidak ada klaim build atau tes.
 - Pemeriksaan batas tugas berikutnya akan memindai Issue dan request baru serta keberadaan CI/bridge sebelum A-002 dimulai.
+
+## 2026-12-18T12:08:53Z — Batas A-001/A-002; A-002 dimulai
+
+- `origin/main` disinkronkan pada `7190ce5`; CHARTER tetap v2.0.0 dan A-001 adalah satu-satunya tugas `DONE`.
+- Issue `for:app` terbuka hanya #5 (CI/Actions untuk PLATFORM). Tidak ada PR APP terbuka, file request antar-agen, workflow, `.github/`, atau `android-app/engine-bridge/` pada `main`.
+- A-002 ditandai `IN_PROGRESS`. Sumber yang akan dibaca adalah README, lisensi, dan struktur UI Orion-Store; temuan akan dibatasi pada bukti yang benar-benar dapat diakses.
