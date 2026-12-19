@@ -63,7 +63,11 @@ fun StatForgeHorizontalNavigation(
     ) {
         AppBarRow(
             overflowIndicator = { menuState ->
-                NavigationOverflow(menuState = menuState, label = overflowLabel)
+                NavigationOverflow(
+                    menuState = menuState,
+                    label = overflowLabel,
+                    testTag = "horizontal-navigation-overflow",
+                )
             },
         ) {
             addDestinationItems(
@@ -94,7 +98,11 @@ fun StatForgeVerticalNavigation(
     ) {
         AppBarColumn(
             overflowIndicator = { menuState ->
-                NavigationOverflow(menuState = menuState, label = overflowLabel)
+                NavigationOverflow(
+                    menuState = menuState,
+                    label = overflowLabel,
+                    testTag = "vertical-navigation-overflow",
+                )
             },
         ) {
             addDestinationItems(
@@ -163,6 +171,7 @@ private fun NavigationItem(
     val colors = LocalStatForgeColors.current.colorScheme
     Row(
         modifier = Modifier
+            .testTag("destination-item-${destination.id}")
             .minimumInteractiveComponentSize()
             .clip(LocalStatForgeShapes.current.pill)
             .background(if (selected) colors.primaryContainer else colors.surfaceContainer)
@@ -184,10 +193,11 @@ private fun NavigationItem(
 }
 
 @Composable
-private fun NavigationOverflow(menuState: AppBarMenuState, label: String) {
+private fun NavigationOverflow(menuState: AppBarMenuState, label: String, testTag: String) {
     StatForgeButton(
         label = label,
         onClick = { menuState.show() },
+        modifier = Modifier.testTag(testTag),
         tone = StatForgeButtonTone.TEXT,
     )
 }

@@ -9,17 +9,17 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.printToString
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.height
+import androidx.compose.ui.unit.width
 import id.statforge.designsystem.theme.ColorRequest
 import id.statforge.designsystem.theme.DynamicColorInput
 import id.statforge.designsystem.theme.StatForgeTheme
@@ -58,6 +58,7 @@ class OverflowUiTest {
                 "Output Studio dengan label navigasi panjang untuk hasil analisis",
             ),
         )
+        val ids = destinations.map { it.id }
         composeRule.setContent {
             OverflowTestTheme {
                 CompositionLocalProvider(LocalDensity provides Density(density = 1f, fontScale = 2f)) {
@@ -74,40 +75,28 @@ class OverflowUiTest {
             }
         }
 
-        composeRule.onNodeWithTag(DestinationMenuTag).assertDoesNotExist()
-        val overflow = composeRule.onNodeWithText(MoreDestinations)
-        val displayed = overflow.isDisplayed()
-        val bounds = overflow.getBoundsInRoot()
-        val unclippedBounds = overflow.getUnclippedBoundsInRoot()
-        val destinationStates = destinations.joinToString { destination ->
-            val label = if (destination.id == "data-studio") {
-                "Selected · ${destination.label}"
-            } else {
-                destination.label
-            }
-            runCatching {
-                val node = composeRule.onNodeWithText(label)
-                "$label(displayed=${node.isDisplayed()}, bounds=${node.getBoundsInRoot()}, " +
-                    "unclipped=${node.getUnclippedBoundsInRoot()})"
-            }.getOrElse { "$label(error=${it.message})" }
-        }
-        val rootBounds = composeRule.onRoot().getBoundsInRoot()
-        val semanticsTree = composeRule.onRoot(useUnmergedTree = true).printToString(maxDepth = 30)
-        assertTrue(
-            "Overflow displayed=$displayed bounds=$bounds unclipped=$unclippedBounds " +
-                "root=$rootBounds destinations=$destinationStates tree=$semanticsTree",
-            displayed,
-        )
+        assertEquals(0, menuNodeCount(ids, ::destinationMenuTag))
+        val visibleBefore = visibleNodeCount(ids, ::destinationItemTag)
+        assertTrue("The fixture must omit at least one destination", visibleBefore < ids.size)
+        val overflow = composeRule.onNodeWithTag(HorizontalOverflowTag)
+        overflow.assertIsDisplayed()
+        composeRule.onNodeWithText(MoreDestinations).assertIsDisplayed()
+        assertTouchTarget(HorizontalOverflowTag)
+        assertVisibleTouchTargets(ids, ::destinationItemTag)
+
         overflow.performClick()
         composeRule.waitForIdle()
+        assertMenuPartition(ids, ::destinationItemTag, ::destinationMenuTag, visibleBefore)
         composeRule.onNodeWithTag(DestinationMenuTag).assertIsDisplayed().performClick()
+        composeRule.waitForIdle()
         assertEquals(listOf("output-studio"), navigations)
-        composeRule.onNodeWithTag(DestinationMenuTag).assertDoesNotExist()
+        assertEquals(0, menuNodeCount(ids, ::destinationMenuTag))
     }
 
     @Test
     fun verticalNavigationKeepsDestinationReachableAtConstrainedHeight() {
         val navigations = mutableListOf<String>()
+        val ids = StatForgeDestination.Default.map { it.id }
         composeRule.setContent {
             OverflowTestTheme {
                 Box(Modifier.width(280.dp).height(180.dp)) {
@@ -120,17 +109,27 @@ class OverflowUiTest {
             }
         }
 
-        composeRule.onNodeWithTag(DestinationMenuTag).assertDoesNotExist()
-        composeRule.onNodeWithText(MoreDestinations).assertIsDisplayed().performClick()
+        assertEquals(0, menuNodeCount(ids, ::destinationMenuTag))
+        val visibleBefore = visibleNodeCount(ids, ::destinationItemTag)
+        assertTrue("The constrained column must omit a destination", visibleBefore < ids.size)
+        val overflow = composeRule.onNodeWithTag(VerticalOverflowTag)
+        overflow.assertIsDisplayed()
+        assertTouchTarget(VerticalOverflowTag)
+        assertVisibleTouchTargets(ids, ::destinationItemTag)
+
+        overflow.performClick()
         composeRule.waitForIdle()
+        assertMenuPartition(ids, ::destinationItemTag, ::destinationMenuTag, visibleBefore)
         composeRule.onNodeWithTag(DestinationMenuTag).assertIsDisplayed().performClick()
+        composeRule.waitForIdle()
         assertEquals(listOf("output-studio"), navigations)
-        composeRule.onNodeWithTag(DestinationMenuTag).assertDoesNotExist()
+        assertEquals(0, menuNodeCount(ids, ::destinationMenuTag))
     }
 
     @Test
     fun profileGroupUsesIntrinsicOverflowAndReturnsStableOptionId() {
         val selections = mutableListOf<String>()
+        val ids = StatForgeProfileOption.Default.map { it.id }
         composeRule.setContent {
             OverflowTestTheme {
                 Box(Modifier.width(240.dp)) {
@@ -143,21 +142,76 @@ class OverflowUiTest {
             }
         }
 
-        composeRule.onNodeWithTag(ProfileMenuTag).assertDoesNotExist()
-        composeRule.onNodeWithText(MoreProfiles).assertIsDisplayed().performClick()
+        assertEquals(0, menuNodeCount(ids, ::profileMenuTag))
+        val visibleBefore = visibleNodeCount(ids, ::profileItemTag)
+        assertTrue("The narrow profile group must omit an option", visibleBefore < ids.size)
+        val overflow = composeRule.onNodeWithTag(ProfileOverflowTag)
+        overflow.assertIsDisplayed()
+        assertTouchTarget(ProfileOverflowTag)
+        assertVisibleTouchTargets(ids, ::profileItemTag)
+
+        overflow.performClick()
         composeRule.waitForIdle()
+        assertMenuPartition(ids, ::profileItemTag, ::profileMenuTag, visibleBefore)
         composeRule.onNodeWithTag(ProfileMenuTag).assertIsDisplayed().performClick()
+        composeRule.waitForIdle()
         assertEquals(listOf("neutral"), selections)
-        composeRule.onNodeWithTag(ProfileMenuTag).assertDoesNotExist()
+        assertEquals(0, menuNodeCount(ids, ::profileMenuTag))
+    }
+
+    private fun visibleNodeCount(ids: List<String>, tag: (String) -> String): Int =
+        ids.count { id -> composeRule.onNodeWithTag(tag(id)).isDisplayed() }
+
+    private fun menuNodeCount(ids: List<String>, tag: (String) -> String): Int =
+        ids.sumOf { id -> composeRule.onAllNodesWithTag(tag(id)).fetchSemanticsNodes().size }
+
+    private fun assertVisibleTouchTargets(ids: List<String>, tag: (String) -> String) {
+        ids.filter { id -> composeRule.onNodeWithTag(tag(id)).isDisplayed() }
+            .forEach { id -> assertTouchTarget(tag(id)) }
+    }
+
+    private fun assertMenuPartition(
+        ids: List<String>,
+        itemTag: (String) -> String,
+        menuTag: (String) -> String,
+        expectedVisible: Int,
+    ) {
+        assertEquals(expectedVisible, visibleNodeCount(ids, itemTag))
+        ids.forEach { id ->
+            val itemDisplayed = composeRule.onNodeWithTag(itemTag(id)).isDisplayed()
+            val expectedMenuNodes = if (itemDisplayed) 0 else 1
+            assertEquals(
+                "Destination/profile $id must occur in exactly one presentation",
+                expectedMenuNodes,
+                composeRule.onAllNodesWithTag(menuTag(id)).fetchSemanticsNodes().size,
+            )
+        }
+        assertEquals(ids.size - expectedVisible, menuNodeCount(ids, menuTag))
+    }
+
+    private fun assertTouchTarget(tag: String) {
+        val bounds = composeRule.onNodeWithTag(tag).getUnclippedBoundsInRoot()
+        assertTrue(
+            "$tag must have an effective 48dp touch target, bounds=$bounds",
+            bounds.width >= 48.dp && bounds.height >= 48.dp,
+        )
     }
 
     private companion object {
         const val MoreDestinations = "More destinations"
         const val MoreProfiles = "More profiles"
+        const val HorizontalOverflowTag = "horizontal-navigation-overflow"
+        const val VerticalOverflowTag = "vertical-navigation-overflow"
+        const val ProfileOverflowTag = "profile-overflow"
         const val DestinationMenuTag = "destination-menu-output-studio"
         const val ProfileMenuTag = "profile-menu-neutral"
     }
 }
+
+private fun destinationItemTag(id: String) = "destination-item-$id"
+private fun destinationMenuTag(id: String) = "destination-menu-$id"
+private fun profileItemTag(id: String) = "profile-item-$id"
+private fun profileMenuTag(id: String) = "profile-menu-$id"
 
 @Composable
 private fun OverflowTestTheme(content: @Composable () -> Unit) {

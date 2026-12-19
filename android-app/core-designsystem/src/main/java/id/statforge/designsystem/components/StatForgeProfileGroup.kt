@@ -62,6 +62,7 @@ fun StatForgeProfileGroup(
             StatForgeButton(
                 label = overflowLabel,
                 onClick = { menuState.show() },
+                modifier = Modifier.testTag("profile-overflow"),
                 tone = StatForgeButtonTone.TEXT,
             )
         },
@@ -74,6 +75,7 @@ fun StatForgeProfileGroup(
             customItem(
                 buttonGroupContent = {
                     ProfileChoice(
+                        id = option.id,
                         label = option.label,
                         selected = selected,
                         onClick = { onSelected(option.id) },
@@ -108,6 +110,7 @@ fun StatForgeProfileGroup(
 
 @Composable
 private fun ProfileChoice(
+    id: String,
     label: String,
     selected: Boolean,
     onClick: () -> Unit,
@@ -117,6 +120,7 @@ private fun ProfileChoice(
     val typography = LocalStatForgeTypography.current
     Row(
         modifier = Modifier
+            .testTag("profile-item-$id")
             .minimumInteractiveComponentSize()
             .clip(shape)
             .background(if (selected) colors.primaryContainer else colors.surfaceContainer)
