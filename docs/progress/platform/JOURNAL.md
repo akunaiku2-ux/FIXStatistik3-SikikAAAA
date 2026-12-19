@@ -904,8 +904,8 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 ## 2026-12-19 — P-010: merge dan bukti `main`
 
 - PR [#70](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/70)
-  squash-merged pada `2026-12-19T18:43:15Z` sebagai commit
-  [b04ded0e15bb701aee58ba6ac6db5b1469ba7816](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/commit/b04ded0e15bb701aee58ba6ac6db5b1469ba7816).
+  squash-merged ke `main` pada `2026-12-19T18:43:15Z`; tautan PR menyimpan
+  metadata commit merge dan perubahan yang disetujui.
 - Pada commit `main` itu lulus `ci-guard`
   [50525245519](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50525245519),
   workflow-lint/actionlint
