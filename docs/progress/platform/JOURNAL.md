@@ -255,3 +255,21 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - Branch sesi tidak dihapus atau diganti karena aturan Arena menetapkannya
   sebagai branch aktif; `origin/main` diintegrasikan ke branch sesi setelah
   PR merge agar PR berikutnya hanya memuat perubahan baru.
+
+## 2026-12-19 — P-005 batas tugas; P-003 audit ulang dimulai
+
+- [PR #56](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/56)
+  mencatat status ledger `DONE`, squash-merged pada
+  `070d41fc3765559d5d17134710712faff76d4fa1`. Checks PR ownership
+  [50438408735](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50438408735)
+  dan audit [50438408783](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50438408783)
+  lulus; run main [50438514441](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50438514441)
+  juga lulus.
+- Pada batas tugas, P-003 dibuka kembali ke `IN_PROGRESS` sesuai A.3.2 dan
+  Issue #49. Artefak P-003 tetap ada; cakupan ulang adalah pengaturan repo
+  squash-only, auto-merge, penghapusan branch, dan bukti izin yang tertinggal.
+- Rencana audit: baca ulang metadata dan hak API; pisahkan REST pengaturan repo,
+  GraphQL `updateRepository`, branch protection, rulesets, dan token GitHub
+  Actions sebagai jalur berbeda; bedakan semuanya dari mitigasi squash manual.
+  Tidak meminta atau menyimpan kredensial. Tidak akan mengaktifkan penghapusan
+  branch selama itu dapat menghapus branch sesi Arena yang wajib dipertahankan.
