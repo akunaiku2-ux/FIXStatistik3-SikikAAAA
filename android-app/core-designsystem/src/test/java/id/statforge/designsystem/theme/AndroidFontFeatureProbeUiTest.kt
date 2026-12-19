@@ -38,7 +38,11 @@ class AndroidFontFeatureProbeUiTest {
         // measurement path and finite values only; equal positive advances and glyph
         // coverage still require FontFeatureReport.passes on an Android runtime.
         assertTrue("Non-finite host advance in $report", report.advances.all { it.isFinite() })
-        assertFalse(report.copy(measuredOnAndroidRuntime = false).passes)
+        assertFalse(
+            "Robolectric must not certify an Android runtime: $report",
+            report.measuredOnAndroidRuntime,
+        )
+        assertFalse("Robolectric must not pass the runtime font gate: $report", report.passes)
 
         assertThrows(IllegalArgumentException::class.java) {
             probe.verify(StatForgeTypography.Default.body)
