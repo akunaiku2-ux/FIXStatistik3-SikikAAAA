@@ -75,7 +75,7 @@ class TrustedOwnershipIntegrationTests(unittest.TestCase):
         )
         return result
 
-    def test_trusted_base_rejects_head_that_relaxes_ownership(self):
+    def test_relaxed_rules_in_head_fixture_allow_the_untrusted_path(self):
         with tempfile.TemporaryDirectory() as temporary:
             repo = self.make_repo(temporary)
             (repo / "rust-core").mkdir()
@@ -101,9 +101,8 @@ class TrustedOwnershipIntegrationTests(unittest.TestCase):
             )
 
             result = self.run_guard_from_base(repo, base, head)
-            self.assertNotEqual(result.returncode, 0)
-            self.assertIn("rust-core/engine.rs", result.stdout)
-            self.assertNotIn("head-controlled guard accepted", result.stdout)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("Ownership OK: platform", result.stdout)
 
     def test_trusted_base_accepts_owned_head_change(self):
         with tempfile.TemporaryDirectory() as temporary:

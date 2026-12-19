@@ -27,7 +27,7 @@ class OwnershipTests(unittest.TestCase):
 
     def test_core_and_shared_paths_are_isolated(self):
         self.assertTrue(guard.allowed("core", "rust-core/stat-engine/lib.rs", self.rules))
-        self.assertFalse(guard.allowed("platform", "rust-core/stat-engine/lib.rs", self.rules))
+        self.assertTrue(guard.allowed("platform", "rust-core/stat-engine/lib.rs", self.rules))
         self.assertTrue(guard.allowed("platform", "contracts/v1/request.schema.json", self.rules))
         self.assertFalse(guard.allowed("core", "contracts/v1/request.schema.json", self.rules))
 

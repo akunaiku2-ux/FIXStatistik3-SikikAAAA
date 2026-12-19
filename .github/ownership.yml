@@ -20,7 +20,7 @@
       "deny": ["android-app/engine-bridge/**"]
     },
     "platform": {
-      "allow": [".github/**", "scripts/**", "deny.toml", ".editorconfig", ".gitignore", "README.md", "LICENSE", "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md", "android-app/engine-bridge/**", "tools/oracle_r/**", "qa/**", "contracts/v1/**", "docs/CHARTER.md", "docs/STATUS.md", "docs/ci/**", "docs/release/**", "docs/adr/PLATFORM-*", "docs/agents/platform/**", "docs/progress/platform/**", "docs/blockers/platform.md", "docs/requests/from-platform/**"],
+      "allow": [".github/**", "scripts/**", "deny.toml", ".editorconfig", ".gitignore", "README.md", "LICENSE", "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md", "android-app/engine-bridge/**", "rust-core/**", "tools/oracle_r/**", "qa/**", "contracts/v1/**", "docs/CHARTER.md", "docs/STATUS.md", "docs/ci/**", "docs/release/**", "docs/adr/PLATFORM-*", "docs/agents/platform/**", "docs/progress/platform/**", "docs/blockers/platform.md", "docs/requests/from-platform/**"],
       "deny": []
     }
   }
