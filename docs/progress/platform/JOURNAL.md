@@ -683,3 +683,21 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   perintah anotasi baru. Ini uji harness, bukan build Android produk.
 - Perlu commit/push dan rerun `dev-android` untuk memperoleh diagnostik Gradle
   yang sesungguhnya. P-009 tetap `IN_PROGRESS`.
+
+## 2026-12-19 — P-009: koreksi Gradle setelah diagnostik
+
+- Dispatch Android pada [run 50490542482](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50490542482)
+  kini menerbitkan pesan kegagalan yang berguna. Gradle menolak penerapan
+  `org.jetbrains.kotlin.android` pada `engine-bridge/build.gradle.kts` dan
+  menyarankan plugin itu dihapus. Versi katalog APP menunjukkan AGP `9.5.3`
+  dan Kotlin `2.5.0`; bridge hanya mengaplikasikan alias AGP library, mengikuti
+  saran error tanpa mengubah wilayah APP.
+- Run `workflow-lint` [50490542662](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50490542662)
+  juga gagal pada ShellCheck SC2016 karena backtick Markdown di string
+  `printf` bersingle-quote. Format ringkasan diubah tanpa backtick; CI-guard
+  [50490542727](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50490542727)
+  dan audit [50490542660](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50490542660)
+  lulus.
+- Plugin Kotlin Android dihapus hanya dari `engine-bridge`; `printf` dirapikan.
+  Rerun actionlint dan `dev-android` pada head baru diperlukan. Hasil build
+  bridge belum sukses; P-009 tetap `IN_PROGRESS`.

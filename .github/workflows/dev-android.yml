@@ -76,7 +76,7 @@ jobs:
             if bash ./gradlew "$@" 2>&1 | tee "$log_file"; then
               return 0
             fi
-            printf '\n## Gradle failure: `%s`\n\n' "$task" >> "$GITHUB_STEP_SUMMARY"
+            printf '\n## Gradle failure: %s\n\n' "$task" >> "$GITHUB_STEP_SUMMARY"
             python3 - "$log_file" <<'PYTHON'
           import pathlib
           import re

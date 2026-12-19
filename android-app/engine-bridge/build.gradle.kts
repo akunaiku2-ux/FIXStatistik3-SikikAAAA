@@ -7,7 +7,6 @@ import org.gradle.api.tasks.Sync
 
 plugins {
     alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.android)
 }
 
 val minimumSdk = providers.gradleProperty("statforge.minSdk").get().toInt()
