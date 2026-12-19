@@ -239,3 +239,19 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - Koreksi fakta: daftar file PR draft CORE #53 memuat `rust-core/**`, tetapi
   tidak memuat `qa/oracle-harness/**`. Harness tidak ada di `main` maupun PR
   tersebut; P-012 harus membangunnya sendiri.
+
+## 2026-12-19 — P-005 selesai
+
+- [PR #55](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/55)
+  squash-merged ke `main` pada `a7c4744187e2a01a10320a51e187127a9110ad44`.
+  Checks ownership [50438154033](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50438154033)
+  dan audit [50438154032](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50438154032)
+  sukses; run `platform-audit` pada `main`
+  [50438285803](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50438285803)
+  juga sukses.
+- P-005 ditandai `DONE` berdasarkan acceptance B.12. Status P-003
+  `BLOCKED_EXTERNAL` belum dibersihkan; sebelum tugas berikutnya, Issue #49
+  mewajibkan audit ulang jumlah pendekatan pengaturan administratif.
+- Branch sesi tidak dihapus atau diganti karena aturan Arena menetapkannya
+  sebagai branch aktif; `origin/main` diintegrasikan ke branch sesi setelah
+  PR merge agar PR berikutnya hanya memuat perubahan baru.
