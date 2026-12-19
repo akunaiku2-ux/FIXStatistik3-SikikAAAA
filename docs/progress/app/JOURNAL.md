@@ -542,3 +542,47 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   TRACEABILITY
   `52eb6cf8bfe9eba222fe6cb8c26c24c3913dc11ee1d8a4c87a1eccd6924dfbeb`;
   blockers `858c63b1e24e678d3063b84a83136978bf1594659534ce2de58585a80d5b4d06`.
+
+## 2026-12-19T05:08:18Z — A-011: quality gate dan transisi bukti
+
+- Quality gate PLATFORM `f246ae122ed4e0d52e72b6c8640cc49a7e213166` sekarang
+  berlaku pada merge PR. `main` telah dire-fetch ke
+  `620429e1427f63656171e97aa8276594555e4297`; increment berikutnya hanya
+  dokumen PLATFORM. Base PR tetap `40622d23…`, sedangkan merge `cdde7c90…`
+  mempunyai parent base aktual `620429e1…` dan head `c7e1b494…`.
+- Checkpoint `44d39d18de280c3aa36a88b42d35df74455787e7` kemudian lulus
+  product/debug run `50444839809` (job `155649401226`) melalui API. Guard
+  `50444837201` gagal pada quality gate baru; raw log tidak diklaim telah dibaca.
+- `c7e1b49473b0cf2142868938a156452d2dd11deb` mengganti emoji dengan indicator
+  vektor internal 18.dp dan status async `OK`, menambah dua tes host, serta
+  merapikan indentasi blocker: delapan file, 185 insertions/37 deletions.
+  Subject lowercase dan trailer akhir `Agent: app` terverifikasi; hook no-op.
+- Product/debug `50446628691` (job `155655052869`) SUCCESS melalui API pada
+  `c7e1b49`, termasuk step selected-tests/assemble pada level job. Artifact
+  kosong dan raw log tidak diklaim. Inventaris source menjadi 74 `@Test` dalam
+  18 file design-system, nol `@Ignore`/`@Disabled`; bukan jumlah XML per-case.
+- Guard `50446626776` berakhir FAILURE hanya pada `markdown` dan `pr-title`.
+  Ownership `155655042531`, trusted-ownership `155655042202`, typos
+  `155655042422`, hygiene `155655042484`, EditorConfig `155655042498`, dan links
+  `155655042592` SUCCESS. Commit lowercase `c7e1b49` tidak muncul pada sepuluh
+  annotation subjek; history yang ditolak tetap tidak ditulis ulang.
+- Issue #50 comment `7861252158` meminta transisi untuk range SHA tersebut.
+  Run `pull_request_target` `50446623616` terpisah gagal sebelum job karena
+  Actions policy public repository; Issue #5 comment `7861260870` mencatatnya.
+- Markdown gagal sebelum lint karena base event tidak sama dengan parent merge.
+  Issue #39 comment `7861265409` memuat bukti parent. Diagnostic read-only pada
+  parent aktual mula-mula menemukan 34 temuan: 22 MD013 JOURNAL lama dan 12
+  blocker mutable. Setelah prose/link/heading diperbaiki, full lint lokal
+  `markdownlint 0.42.2` pada blockers menemukan nol temuan; ini bukan CI hijau.
+- JOURNAL lama tidak diubah. Issue #39 comment `7861315431` mengusulkan
+  checkpoint prefix `44d39d1`/`c7e1b49`: 71.283 byte, SHA-256
+  `64ec76f5f1c51f3a8d00b7dd3f87af0ddf9e5f4b97d77c3fe2710bb8f165dbb5`.
+  Usulan hanya untuk prefix tersebut; setiap entri sesudahnya tetap wajib lint.
+- A-011 tetap IN_PROGRESS; A-009.1 BLOCKED_EXTERNAL hanya untuk closeout penuh,
+  A-010 DONE, dan A-012 s.d. A-040 TODO. Tidak ada device, merge, lint repo,
+  per-case XML, atau DONE yang diklaim. Prefix sebelum pembaruan: JOURNAL
+  SHA-256 `64ec76f5f1c51f3a8d00b7dd3f87af0ddf9e5f4b97d77c3fe2710bb8f165dbb5`;
+  LEDGER `a7b7e513917a6026bcd61a3cc9f65fb74d11bc641ba241c60ae1f3db81f7e803`;
+  TRACEABILITY
+  `36e105c4cde0b57c4c6e8ae22312388aecceb22dceb07075cc8c91d388e6f868`;
+  blockers `490abe37311196c66b6ec38c38fe79572658ac1c6eb78174117949949816c201`.

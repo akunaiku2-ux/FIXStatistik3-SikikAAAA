@@ -2,13 +2,18 @@
 
 ## B-APP-001 — Toolchain/device lokal dan administrasi Actions masih terbatas
 
-- Status: `BLOCKED_EXTERNAL` untuk validasi lokal/device dan administrasi Actions; workflow CI host GitHub tersedia dan telah lulus pada checkpoint yang dicatat.
-- Issue lintas-agen: https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/5 (OPEN pada pemeriksaan 2026-12-19).
+- Status: `BLOCKED_EXTERNAL` untuk validasi lokal/device dan administrasi
+  Actions; workflow CI host GitHub tersedia dan telah lulus pada checkpoint
+  yang dicatat.
+- Issue lintas-agen: [Issue #5][i5] (OPEN pada pemeriksaan 2026-12-19).
 - Terdeteksi: 2026-12-18 pada A-001; diperbarui pada A-011, 2026-12-19.
 
 ### Bukti
 
-1. Pemeriksaan 2026-12-19 kembali menemukan `java`, `javac`, `gradle`, `sdkmanager`, `adb`, dan `emulator` tidak tersedia di sandbox APP; `JAVA_HOME`, `ANDROID_HOME`, dan `ANDROID_SDK_ROOT` kosong. Karena itu tidak ada klaim build lokal, emulator, atau device dari sandbox.
+1. Pemeriksaan 2026-12-19 kembali menemukan `java`, `javac`, `gradle`,
+    `sdkmanager`, `adb`, dan `emulator` tidak tersedia di sandbox APP;
+    `JAVA_HOME`, `ANDROID_HOME`, dan `ANDROID_SDK_ROOT` kosong. Karena itu
+    tidak ada klaim build lokal, emulator, atau device dari sandbox.
 2. `.github/workflows/dev-android.yml` dan `ci-guard.yml` sekarang tersedia.
     Full unfiltered product/debug run `50441152666` (job `155637490273`) sukses
     pada HEAD `a9e13bba70400c1f249abf9c2f2ede192f583ef2`; raw log chunk 4
@@ -18,8 +23,12 @@
     sukses pada SHA yang sama. Ini menggantikan bukti lama yang menyatakan
     workflow belum ada, tetapi bukan bukti runtime perangkat, jumlah XML
     per-case, atau warning-free seluruh log.
-3. `gh api repos/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/permissions` pada 2026-12-19 masih menghasilkan HTTP 403 `Resource not accessible by integration`. Issue #5 dan Issue #8 tetap OPEN.
-4. Autentikasi `gh`, HTTPS push, PR, dan pembacaan run tetap berfungsi. Hambatan yang tersisa adalah toolchain/device lokal serta izin endpoint administrasi Actions, bukan seluruh akses GitHub atau keberadaan workflow.
+3. `gh api repos/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/permissions`
+    pada 2026-12-19 masih menghasilkan HTTP 403 `Resource not accessible by
+    integration`. Issue #5 dan Issue #8 tetap OPEN.
+4. Autentikasi `gh`, HTTPS push, PR, dan pembacaan run tetap berfungsi.
+    Hambatan yang tersisa adalah toolchain/device lokal serta izin endpoint
+    administrasi Actions, bukan seluruh akses GitHub atau keberadaan workflow.
 5. Checkpoint audit berikutnya memverifikasi assertion font host, KDoc,
     dan status warna terlokalisasi. Commit
     `3408bb586e8fe72d1053951186e0c4757e9eb9a2`
@@ -34,26 +43,50 @@
     API. Pada run chart `50444170174`, artifact kosong, unduhan raw log EOF, dan
     halaman job truncated/loading. Status API tetap dicatat apa adanya, tetapi
     tidak dinaikkan menjadi bukti raw task, FILTER kosong, atau XML per-case.
+7. Run `50444835380` dan `50446623616` berstatus `startup_failure` sebelum job
+    karena Actions policy membatasi `pull_request_target` pada public
+    repository. Issue #5 comment `7861260870` mencatat annotation dan nol job.
+8. Product/debug `50446628691` (job `155655052869`) SUCCESS melalui API pada
+    `c7e1b49473b0cf2142868938a156452d2dd11deb`; step selected-tests/assemble
+    juga SUCCESS. Artifact kosong dan raw log tidak diklaim telah dibaca.
 
 ### Pendekatan yang sudah dicoba
 
-- Menjalankan workflow product/debug tanpa filter root-class dan membaca log job untuk memverifikasi task tes serta assemble pada SHA yang sama.
+- Menjalankan workflow product/debug tanpa filter root-class dan membaca log
+  job untuk memverifikasi task tes serta assemble pada SHA yang sama.
 - Setelah REST rate-limit dan EOF pada unduhan langsung, memakai satu dispatch
   terjadwal setelah reset serta signed redirect yang dibaca per chunk melalui
   `fetch_page`; tidak ada dispatch duplikat atau klaim dari exit watcher saja.
-- Memakai Robolectric hanya untuk bukti host: callback, semantik, touch bounds, font-scale/RTL, resolver warna, observer reduced-motion, dan path probe font. Hasil host tidak dinaikkan menjadi sertifikasi rendering, font, accessibility, real touch, dynamic-color, atau animator perangkat.
-- Memisahkan kegagalan antara dari checkpoint hijau: compile `fda609e` diperbaiki oleh `ff2216a`; assertion probe font `0f3f935` yang tidak valid pada stub Robolectric diperjelas batasnya oleh `1e87cc6` tanpa mengklaim `tnum` lulus.
-- Mempertahankan Issue #5 untuk PLATFORM dan tidak memakai kredensial alternatif untuk mengelilingi pembatasan administrasi.
+- Memakai Robolectric hanya untuk bukti host: callback, semantik, touch
+  bounds, font-scale/RTL, resolver warna, observer reduced-motion, dan path
+  probe font. Hasil host tidak dinaikkan menjadi sertifikasi rendering, font,
+  accessibility, real touch, dynamic-color, atau animator perangkat.
+- Memisahkan kegagalan antara dari checkpoint hijau: compile `fda609e`
+  diperbaiki oleh `ff2216a`; assertion probe font `0f3f935` yang tidak valid
+  pada stub Robolectric diperjelas batasnya oleh `1e87cc6` tanpa mengklaim
+  `tnum` lulus.
+- Mempertahankan Issue #5 untuk PLATFORM dan tidak memakai kredensial
+  alternatif untuk mengelilingi pembatasan administrasi.
 
 ### Dampak dan batas
 
-Build, tes host, dan assemble boleh diklaim hanya untuk run/SHA yang secara eksplisit tercatat. Tidak ada emulator/device UI, rendering atau resolved-font nyata, TalkBack/accessibility, real-touch, animator-setting perangkat, dynamic-color runtime, inspeksi APK, lint seluruh repositori, atau closeout A-011 yang dibuktikan oleh checkpoint ini. Administrasi Actions masih memerlukan perhatian koneksi/izin GitHub di Arena bila diperlukan.
+Build, tes host, dan assemble boleh diklaim hanya untuk run/SHA yang secara
+eksplisit tercatat. Tidak ada emulator/device UI, rendering atau resolved-font
+nyata, TalkBack/accessibility, real-touch, animator-setting perangkat,
+dynamic-color runtime, inspeksi APK, lint seluruh repositori, atau closeout
+A-011 yang dibuktikan oleh checkpoint ini. Administrasi Actions masih
+memerlukan perhatian koneksi/izin GitHub di Arena bila diperlukan.
 
 ### Kondisi penyelesaian
 
-PLATFORM menyediakan toolchain Android dan perangkat/emulator yang dapat diaudit, serta memulihkan akses administrasi Actions yang diperlukan. APP mengulang pemeriksaan pada SHA hasil perbaikan, menautkan bukti runtime yang benar-benar tersedia, dan baru dapat mengusulkan penutupan Issue #5 serta blocker ini setelah kondisi tersebut terpenuhi. Workflow hijau saja tidak menutup blocker device/runtime.
+PLATFORM menyediakan toolchain Android dan perangkat/emulator yang dapat
+diaudit, serta memulihkan akses administrasi Actions yang diperlukan. APP
+mengulang pemeriksaan pada SHA hasil perbaikan, menautkan bukti runtime yang
+benar-benar tersedia, dan baru dapat mengusulkan penutupan Issue #5 serta
+blocker ini setelah kondisi tersebut terpenuhi. Workflow hijau saja tidak
+menutup blocker device/runtime.
 
-## B-APP-002 — Penutupan Markdown lint menunggu merge/main dan temuan APP
+## B-APP-002 — Transisi Markdown lint dan temuan APP
 
 - Status: `BLOCKED_EXTERNAL` hanya untuk penutupan penuh A-009.1; perbaikan
   jalur APP tetap berjalan serial tanpa menunggu sesuai Issue #35.
@@ -64,16 +97,24 @@ PLATFORM menyediakan toolchain Android dan perangkat/emulator yang dapat diaudit
 
 1. Baseline `67a6046` memakai `markdownlint-cli 0.50.1` menghasilkan 2.433
     temuan pada 26 file; 1.586 di antaranya berada pada jalur APP.
-2. Issue #39 telah mengonfirmasi kebijakan: prompt verbatim dikecualikan hanya
-    dari style lint, riwayat JOURNAL dijaga append-only sementara entri baru
-    tetap diperiksa, MD013 prose 80 dengan pengecualian tabel/kode, dan
-    MD034/MD060/MD024 tetap aktif. Implementasi tersedia pada PR #28; audit
-    2026-12-19 membaca HEAD
-    `8a2364d8a1bbab8df3b991ff4c9656f87cfb179c` berstatus OPEN non-draft dengan
-    check Markdown dan EditorConfig masih FAILURE pada run `50436864152`.
+2. Kebijakan prompt verbatim, JOURNAL append-only, MD013 prose 80 dengan
+    pengecualian tabel/kode, serta MD034/MD060/MD024 kini tersedia pada `main`
+    melalui quality gate `f246ae122ed4e0d52e72b6c8640cc49a7e213166`.
+    Status lama yang hanya menunjuk PR #28 tidak lagi dipakai sebagai bukti
+    terbaru.
 3. Empat temuan MD024 pada studi Orion ditangani melalui enam heading unik.
-    MD013, MD034, dan MD060 kini mempunyai kebijakan eksplisit; temuan pada jalur
-    APP masih harus diperbaiki serial dan diverifikasi setelah PR PLATFORM merge.
+4. Run `50446626776` gagal sebelum lint karena base event `40622d23…` berbeda
+    dari parent base merge `cdde7c90…` yaitu `620429e1…`; parent head sesuai
+    dengan `c7e1b494…`. Issue #39 mencatat bukti dan permintaan regression test.
+5. Diagnostic read-only dengan core policy pada parent aktual menemukan 22
+    MD013 pada JOURNAL lama baris 358–389 serta temuan blocker mutable.
+    Checkpoint JOURNAL `44d39d1`/`c7e1b49`: 71.283 byte; SHA-256
+    `64ec76f5f1c51f3a8d00b7dd3f87af0ddf9e5f4b97d77c3fe2710bb8f165dbb5`.
+    Usulan transisi hanya melindungi prefix itu, bukan entri berikutnya.
+6. Setelah perbaikan prose, link, dan heading, full lint lokal
+    `markdownlint 0.42.2` dengan konfigurasi `main` menemukan nol temuan pada
+    `docs/blockers/app.md`. Ini diagnostic lokal, bukan CI Markdown yang masih
+    terblokir pada validasi base.
 
 ### B-APP-002: Pendekatan yang sudah dicoba
 
@@ -88,19 +129,54 @@ PLATFORM menyediakan toolchain Android dan perangkat/emulator yang dapat diaudit
 
 ### B-APP-002: Dampak dan batas
 
-Kebijakan sudah dikonfirmasi, tetapi APP tidak dapat menggabungkan PR PLATFORM,
-membuat job Markdown hijau tanpa memperbaiki temuan lintas-pemilik, atau
-mengklaim lint penuh. Issue #35 secara eksplisit meminta perbaikan jalur APP
-dilanjutkan tanpa menunggu merge kebijakan; penanganannya harus masuk antrean
+Kebijakan sudah tersedia pada `main`, tetapi validasi base PR lama dan
+transisi checkpoint APP masih membutuhkan PLATFORM. APP memperbaiki dokumen
+mutable miliknya tanpa menunggu, secara serial. Issue #35 secara eksplisit
+meminta perbaikan jalur APP dilanjutkan; penanganannya tetap masuk antrean
 serial pada batas tugas. Tidak ada reformat massal, perubahan prompt, penulisan
 ulang JOURNAL lama, atau klaim lint penuh. A-010 sudah DONE; A-011 sedang
 IN_PROGRESS dan A-012 s.d. A-040 TODO.
 
 ### B-APP-002: Kondisi penyelesaian
 
-PLATFORM menggabungkan kebijakan untuk prompt verbatim, JOURNAL append-only,
-MD013/MD034/MD060, dan MD024 ke `main`; APP menyelesaikan temuan jalur miliknya
-secara serial, mengulang pemeriksaan yang berlaku, dan menautkan bukti pada
-Issue #35 serta A-009.1.
+PLATFORM memperbaiki validasi base long-lived PR dan menetapkan checkpoint
+transisi APP yang terbukti byte-exact. APP menyelesaikan temuan mutable,
+menjaga JOURNAL append-only, mengulang pemeriksaan yang berlaku, dan menautkan
+bukti pada Issue #35 serta A-009.1.
 
+## B-APP-003 — Transisi subjek commit pada quality gate
+
+- Status: hambatan eksternal pada closeout PR #46; A-011 tetap IN_PROGRESS.
+- Issue lintas-agen: [Issue #50][i50].
+
+### B-APP-003: Bukti
+
+1. Run `50446626776` pada job `pr-title` menolak sepuluh subjek: sembilan dari
+    history APP dan checkpoint `44d39d18de280c3aa36a88b42d35df74455787e7`.
+    Commit baru `c7e1b49473b0cf2142868938a156452d2dd11deb` memakai subjek
+    lowercase dan tidak muncul pada annotation.
+2. Issue #50 comment `7861252158` memuat seluruh SHA/subjek. Loader saat ini
+    hanya mengizinkan enam pengecualian PLATFORM, sehingga APP tidak dapat
+    menambah pengecualian melalui jalur miliknya.
+
+### B-APP-003: Pendekatan yang sudah dicoba
+
+- Commit baru memakai subjek lowercase dan trailer akhir `Agent: app`.
+- Meminta mekanisme transisi yang direview tanpa rewrite/force-push, tanpa
+  `--no-verify`, dan tanpa menonaktifkan check.
+
+### B-APP-003: Dampak dan batas
+
+PR #46 belum dapat diklaim memenuhi quality gate atau siap merge. Kegagalan
+subjek history dipisahkan dari job hygiene/EditorConfig/ownership yang SUCCESS.
+Tidak ada DONE, merge, atau kepatuhan literal history yang diklaim.
+
+### B-APP-003: Kondisi penyelesaian
+
+PLATFORM menetapkan mekanisme transisi untuk range SHA yang telah direview.
+APP mengulang guard pada exact HEAD setelah kebijakan tersedia dan tetap
+memakai subjek lowercase untuk setiap commit baru.
+
+[i5]: https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/5
 [i39]: https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/39
+[i50]: https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/50
