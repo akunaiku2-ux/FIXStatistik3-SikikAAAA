@@ -449,3 +449,27 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   P-007 tetap `IN_PROGRESS`. Issue #48 tetap OPEN dan tidak ada klaim bahwa
   `pull_request_target` atau proteksi branch sisi server telah terverifikasi;
   PR #28 tetap hanya diaudit read-only.
+
+## 2026-12-19 — P-007: koreksi dan verifikasi CI
+
+- [Run awal `ci-guard` 50448585745](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50448585745)
+  gagal pada EditorConfig karena indentasi Bagian A di Charter verbatim tidak
+  boleh diubah. `.editorconfig` kini meniadakan aturan indentasi hanya untuk
+  `docs/CHARTER.md`; encoding, line ending, pemeriksaan secret/ukuran/tautan,
+  dan tes identitas byte tetap berlaku. Kebijakan batas ini dijelaskan di
+  `docs/ci/markdown-policy.md`.
+- [Run 50448719823](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50448719823)
+  meluluskan EditorConfig tetapi menangkap huruf kapital pada subjek commit.
+  Subjek diperbaiki menjadi `fix(platform): preserve verbatim charter
+  indentation`; run tersebut bukan hasil akhir.
+- Pada head `9660f9fabb376bbff8db8c037fb2d83ed783bdbd`, seluruh `ci-guard`
+  PR #62 lulus di [run 50448942803](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50448942803):
+  ownership, trusted-ownership, PR title/subject, hygiene, EditorConfig,
+  typos, Markdown, dan tautan lokal/eksternal. Audit platform
+  [50448942801](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50448942801)
+  juga lulus. Pemeriksaan lokal tetap lulus: repo-hygiene 36, ownership 9,
+  Markdown Node 11, setup 5, 18 file YAML/JSON, dan `scripts/status.sh --check`.
+- `pull_request_target` [run 50448940686](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50448940686)
+  gagal saat startup tanpa check. Ini bukan bukti enforcement; Issue #48 tetap
+  terbuka. P-007 masih `IN_PROGRESS` sampai PR #62 digabung. PR #28 tetap
+  read-only; tidak ada klaim tentang proteksi branch sisi server.
