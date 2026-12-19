@@ -343,3 +343,13 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   tetapi guard base menolak perubahan APP dan modifikasi skrip/aturan. Job
   target sebenarnya dan proteksi server tetap belum terbukti. Markdown dan
   EditorConfig masih gagal; PR #28 tetap draft dan P-006 IN_PROGRESS.
+
+## P-006 — periksa ulang basis PR
+
+- Main kini `4266394069bf9bcc0abb270b61b34314f5349184` setelah PR CORE #52.
+  Ketika memeriksa ulang, ref merge PR #28 masih memiliki parent base
+  `40622d23b1337ceceabee1271455aa3ea7c5c7e2`; event `edited` menghasilkan
+  [run 50423726591](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50423726591)
+  dengan Markdown dan EditorConfig gagal. Karena ref merge masih lama, run
+  tersebut belum membuktikan lint terhadap main terbaru. Push pembaruan ini
+  memicu event synchronize; verifikasi parent ref merge dan run berikutnya.
