@@ -564,3 +564,18 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   pemeriksaan tautan; audit PLATFORM lulus di run `50451560267`, dan `actionlint`
   lulus di run `50451560231`. PR #64 masih menunggu merge; P-008 tetap
   `IN_PROGRESS` hingga artefak masuk ke `main`.
+
+## 2026-12-19 — P-008 digabung ke main
+
+- PR #64 [squash-merged](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/64)
+  pada `2026-12-19T06:00:22Z` sebagai `0503b06eadf3257dc15510f1bf731896719b49e8`.
+  PR-level `ci-guard` run `50451775038`, audit run `50451675692`, dan actionlint
+  run `50451675673` lulus; semua status yang ditampilkan untuk PR final hijau.
+- P-008 ditandai `DONE`: tujuh kontrak plus shared definitions, README, delapan
+  subtes AJV positif/negatif, dan gate CI tersedia di `main`. Task P-013 tetap
+  berbeda: uji keluaran mesin nyata akan menunggu CORE menyediakan output dan
+  implementasi integrasi.
+- Pemeriksaan daftar workflow `push` ke `main` sesudah merge tidak berhasil
+  dibaca karena GitHub API mengembalikan HTTP 403 rate limit pada endpoint
+  Actions. Karena itu catatan ini hanya mengklaim hasil PR CI di atas, bukan
+  status run `main` pasca-merge. Issue #48/enforcement tidak berubah.
