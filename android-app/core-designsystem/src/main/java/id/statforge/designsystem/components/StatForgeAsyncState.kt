@@ -51,26 +51,27 @@ fun StatForgeAsyncStatePanel(
     val typography = LocalStatForgeTypography.current
     val (container, content) = statusColors(status, colors)
     Surface(
-        modifier = modifier
-            .fillMaxWidth()
-            .semantics { liveRegion = LiveRegionMode.Polite },
+        modifier = modifier.fillMaxWidth(),
         shape = LocalStatForgeShapes.current.medium,
         color = container,
         contentColor = content,
         border = BorderStroke(1.dp, colors.colorScheme.outlineVariant),
     ) {
         Column(Modifier.padding(LocalStatForgeSpacing.current.lg)) {
-            Text(
-                text = "${status.symbol} $title",
-                style = typography.section,
-                softWrap = true,
-            )
-            Text(
-                text = message,
-                style = typography.body,
-                softWrap = true,
-                modifier = Modifier.padding(top = LocalStatForgeSpacing.current.sm),
-            )
+            // Announce status copy, not every progress tick or action-label change.
+            Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
+                Text(
+                    text = "${status.symbol} $title",
+                    style = typography.section,
+                    softWrap = true,
+                )
+                Text(
+                    text = message,
+                    style = typography.body,
+                    softWrap = true,
+                    modifier = Modifier.padding(top = LocalStatForgeSpacing.current.sm),
+                )
+            }
             if (status == StatForgeAsyncStatus.INITIAL_LOADING ||
                 status == StatForgeAsyncStatus.REFRESHING
             ) {

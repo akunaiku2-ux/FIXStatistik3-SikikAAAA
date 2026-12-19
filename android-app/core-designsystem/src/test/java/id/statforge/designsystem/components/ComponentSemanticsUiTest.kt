@@ -8,6 +8,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
@@ -25,6 +26,7 @@ import id.statforge.designsystem.theme.LocalStatForgeTypography
 import id.statforge.designsystem.theme.StatForgeTheme
 import id.statforge.designsystem.theme.StatForgeTypography
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -56,13 +58,36 @@ class ComponentSemanticsUiTest {
         }
 
         val panel = composeRule.onNodeWithTag(AsyncPanelTag).fetchSemanticsNode()
-        assertEquals(LiveRegionMode.Polite, panel.config[SemanticsProperties.LiveRegion])
+        assertFalse(panel.config.contains(SemanticsProperties.LiveRegion))
+        val title = composeRule.onNodeWithText("! $ErrorTitle").fetchSemanticsNode()
+        assertEquals(LiveRegionMode.Polite, title.liveRegionFromAncestor())
         val retry = composeRule.onNodeWithText(RetryLabel)
         retry.assertIsDisplayed()
+        assertFalse(retry.fetchSemanticsNode().hasLiveRegionAncestor())
         assertTouchTarget(retry)
         retry.performClick()
         composeRule.waitForIdle()
         assertEquals(1, retries)
+    }
+
+    @Test
+    fun asyncProgressStaysOutsidePoliteStatusAnnouncement() {
+        composeRule.setContent {
+            ComponentSemanticsTheme {
+                StatForgeAsyncStatePanel(
+                    status = StatForgeAsyncStatus.REFRESHING,
+                    title = LoadingTitle,
+                    message = LoadingMessage,
+                    progress = NormalizedProgress.of(0.42f),
+                    reducedMotion = true,
+                )
+            }
+        }
+
+        val title = composeRule.onNodeWithText("↻ $LoadingTitle").fetchSemanticsNode()
+        assertEquals(LiveRegionMode.Polite, title.liveRegionFromAncestor())
+        val progress = composeRule.onNodeWithContentDescription(ProgressLabel).fetchSemanticsNode()
+        assertFalse(progress.hasLiveRegionAncestor())
     }
 
     @Test
@@ -169,6 +194,20 @@ class ComponentSemanticsUiTest {
         assertTrue(semanticColors != null)
         assertTrue(chartColors != null)
     }
+
+    private fun SemanticsNode.liveRegionFromAncestor(): LiveRegionMode? {
+        var ancestor: SemanticsNode? = this
+        while (ancestor != null) {
+            val node = ancestor ?: break
+            if (node.config.contains(SemanticsProperties.LiveRegion)) {
+                return node.config[SemanticsProperties.LiveRegion]
+            }
+            ancestor = node.parent
+        }
+        return null
+    }
+
+    private fun SemanticsNode.hasLiveRegionAncestor(): Boolean = liveRegionFromAncestor() != null
 
     private fun assertTouchTarget(node: SemanticsNodeInteraction) {
         val bounds = node.fetchSemanticsNode().touchBoundsInRoot
