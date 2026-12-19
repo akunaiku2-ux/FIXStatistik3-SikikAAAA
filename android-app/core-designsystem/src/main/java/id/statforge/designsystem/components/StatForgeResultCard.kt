@@ -1,6 +1,5 @@
 package id.statforge.designsystem.components
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -14,7 +13,6 @@ import androidx.compose.ui.semantics.collapse
 import androidx.compose.ui.semantics.expand
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.unit.dp
 import id.statforge.core.designsystem.R
 import id.statforge.designsystem.theme.LocalStatForgeColors
 import id.statforge.designsystem.theme.LocalStatForgeShapes
@@ -55,7 +53,7 @@ fun StatForgeResultCard(
         color = colors.colorScheme.surfaceContainerLow,
         contentColor = colors.colorScheme.onSurface,
         shadowElevation = StatForgeElevationLevel.Level1.elevation,
-        border = BorderStroke(1.dp, colors.colorScheme.outlineVariant),
+        border = statForgePanelBorder(colors),
     ) {
         Column(Modifier.padding(LocalStatForgeSpacing.current.lg)) {
             Text(kicker, style = typography.kicker, softWrap = true)
@@ -68,12 +66,6 @@ fun StatForgeResultCard(
             Text(
                 interpretation,
                 style = typography.body,
-                softWrap = true,
-                modifier = Modifier.padding(top = LocalStatForgeSpacing.current.sm),
-            )
-            Text(
-                metadata,
-                style = typography.metadata,
                 softWrap = true,
                 modifier = Modifier.padding(top = LocalStatForgeSpacing.current.sm),
             )
@@ -110,6 +102,12 @@ fun StatForgeResultCard(
                     Column(Modifier.padding(top = LocalStatForgeSpacing.current.md)) { evidence() }
                 }
             }
+            Text(
+                metadata,
+                style = typography.metadata,
+                softWrap = true,
+                modifier = Modifier.padding(top = LocalStatForgeSpacing.current.sm),
+            )
             if (reference != null) {
                 StatForgeDisclosureSlot(expanded = expanded) {
                     Column(Modifier.padding(top = LocalStatForgeSpacing.current.md)) { reference() }

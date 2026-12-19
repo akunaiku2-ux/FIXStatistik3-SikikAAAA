@@ -207,6 +207,11 @@ internal fun assistChipBorder(colors: ResolvedColors, enabled: Boolean): BorderS
     color = if (enabled) colors.colorScheme.outline else colors.extensions.disabledContent,
 )
 
+internal fun statForgePanelBorder(colors: ResolvedColors): BorderStroke = BorderStroke(
+    width = 1.dp,
+    color = colors.colorScheme.outline,
+)
+
 /** A primary action and a distinct contextual action, using the pinned stable split layout. */
 @Composable
 fun StatForgeSplitButton(

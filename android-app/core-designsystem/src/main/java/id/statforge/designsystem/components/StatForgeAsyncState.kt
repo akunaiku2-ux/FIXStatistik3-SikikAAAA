@@ -1,6 +1,5 @@
 package id.statforge.designsystem.components
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -12,7 +11,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import id.statforge.designsystem.theme.LocalStatForgeColors
 import id.statforge.designsystem.theme.LocalStatForgeShapes
 import id.statforge.designsystem.theme.LocalStatForgeSpacing
@@ -56,7 +54,7 @@ fun StatForgeAsyncStatePanel(
         shape = LocalStatForgeShapes.current.medium,
         color = container,
         contentColor = content,
-        border = BorderStroke(1.dp, colors.colorScheme.outlineVariant),
+        border = statForgePanelBorder(colors),
     ) {
         Column(Modifier.padding(LocalStatForgeSpacing.current.lg)) {
             // Announce status copy, not every progress tick or action-label change.

@@ -94,8 +94,11 @@ object AcademicContrastPolicy {
         val scheme = colors.colorScheme
         val ext = colors.extensions
         return listOf(
+            graphic("outline/primaryContainer", scheme.outline, scheme.primaryContainer),
             graphic("outline/errorContainer", scheme.outline, scheme.errorContainer),
             graphic("outline/warningContainer", scheme.outline, ext.warningContainer),
+            graphic("outline/successContainer", scheme.outline, ext.successContainer),
+            graphic("outline/missingContainer", scheme.outline, ext.missingContainer),
         )
     }
 

@@ -145,6 +145,40 @@ class ComponentPolicyTest {
     }
 
     @Test
+    fun panelBoundariesUseReadableOutlineOnEveryActualGround() {
+        listOf(AcademicPalette.light, AcademicPalette.dark, AcademicPalette.amoled).forEach { colors ->
+            val border = statForgePanelBorder(colors)
+            assertEquals(1.dp, border.width)
+            assertEquals(colors.colorScheme.outline, border.color)
+            val grounds = buildList {
+                add(colors.colorScheme.surfaceContainerLow)
+                StatForgeAsyncStatus.entries.forEach { status ->
+                    add(statusColors(status, colors).first)
+                }
+            }.distinct()
+            grounds.forEach { ground ->
+                assertTrue(
+                    "Panel outline/ground must pass 3:1, actual=" +
+                        ColorContrast.ratio(border.color, ground),
+                    ColorContrast.ratio(border.color, ground) >= ColorContrast.GRAPHICAL,
+                )
+            }
+            val requiredPairs = AcademicContrastPolicy.componentBoundaryPairs(colors)
+                .associateBy { it.name }
+            listOf(
+                "outline/primaryContainer",
+                "outline/errorContainer",
+                "outline/warningContainer",
+                "outline/successContainer",
+                "outline/missingContainer",
+            ).forEach { name ->
+                assertTrue("Missing required boundary pair $name", requiredPairs.containsKey(name))
+                assertTrue("Boundary pair $name must pass", requiredPairs.getValue(name).passes)
+            }
+        }
+    }
+
+    @Test
     fun everyAsyncStateUsesAnEnumeratedReadableForegroundAndGround() {
         listOf(AcademicPalette.light, AcademicPalette.dark, AcademicPalette.amoled).forEach { colors ->
             assertTrue(AcademicContrastPolicy.failures(colors).isEmpty())

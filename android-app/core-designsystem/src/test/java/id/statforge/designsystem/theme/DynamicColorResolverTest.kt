@@ -129,6 +129,23 @@ class DynamicColorResolverTest {
     }
 
     @Test
+    fun primaryPanelBoundaryFailureRejectsAnOtherwiseCoherentDynamicScheme() {
+        val dynamic = AcademicPalette.light.colorScheme.copy(
+            outline = Color.Black,
+            primaryContainer = Color.Black,
+            onPrimaryContainer = Color.White,
+        )
+        val resolution = DynamicColorResolver.resolve(
+            ColorRequest(dynamicColor = true),
+            DynamicColorInput(supported = true, lightScheme = dynamic),
+        )
+
+        assertEquals(ColorFallbackReason.CONTRAST_REJECTED, resolution.fallbackReason)
+        assertEquals(listOf("outline/primaryContainer"), resolution.rejectedPairs.map { it.name })
+        assertSame(AcademicPalette.light, resolution.colors)
+    }
+
+    @Test
     fun dynamicAmoledAppliesExactNeutralRemapAndKeepsAcademicAmoledExtensions() {
         val resolution = DynamicColorResolver.resolve(
             ColorRequest(darkTheme = true, amoled = true, dynamicColor = true),

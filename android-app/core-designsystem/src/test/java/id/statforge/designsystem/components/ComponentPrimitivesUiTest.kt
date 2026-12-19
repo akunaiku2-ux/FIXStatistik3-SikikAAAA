@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsNodeInteraction
@@ -211,6 +212,23 @@ class ComponentPrimitivesUiTest {
         assertTrue(expanded.value)
         composeRule.onNodeWithText(EvidenceLabel).assertIsDisplayed()
         composeRule.onNodeWithText(ReferenceLabel).assertIsDisplayed()
+        val readingOrder = listOf(
+            "Method",
+            "Result",
+            "Interpretation",
+            EvidenceLabel,
+            "Metadata",
+            ReferenceLabel,
+        )
+        val verticalPositions = readingOrder.map { label ->
+            composeRule.onNodeWithText(label).fetchSemanticsNode().positionInRoot.y
+        }
+        verticalPositions.zipWithNext().forEachIndexed { index, (upper, lower) ->
+            assertTrue(
+                "${readingOrder[index]} must be above ${readingOrder[index + 1]}",
+                upper < lower,
+            )
+        }
 
         val expandedNode = composeRule.onNodeWithText(CollapseLabel).fetchSemanticsNode()
         assertEquals("Expanded", expandedNode.config[SemanticsProperties.StateDescription])
