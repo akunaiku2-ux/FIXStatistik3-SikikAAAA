@@ -409,13 +409,13 @@ fn write_explore_scenarios(dir: &Path) {
         write_ground_truth(
             &dir.join("scenario1_baseline_normal_ground_truth.json"),
             r#"{
-  "method": "general.descriptives.explore",
-  "scenario": "scenario1_baseline_normal",
-  "seed": 4097,
-  "n_rows": 800,
-  "truth": {
+"method": "general.descriptives.explore",
+"scenario": "scenario1_baseline_normal",
+"seed": 4097,
+"n_rows": 800,
+"truth": {
     "y": { "distribution": "normal", "mu": 50.0, "sigma": 10.0, "n_missing": 0, "n_valid": 800 }
-  }
+}
 }
 "#,
         );
@@ -438,13 +438,13 @@ fn write_explore_scenarios(dir: &Path) {
         write_ground_truth(
             &dir.join("scenario2_mixture_skewed_ground_truth.json"),
             r#"{
-  "method": "general.descriptives.explore",
-  "scenario": "scenario2_mixture_skewed",
-  "seed": 4098,
-  "n_rows": 600,
-  "truth": {
+"method": "general.descriptives.explore",
+"scenario": "scenario2_mixture_skewed",
+"seed": 4098,
+"n_rows": 600,
+"truth": {
     "y": { "distribution": "gaussian_mixture", "p_component_a": 0.7, "mu_a": 0.0, "sigma_a": 1.0, "mu_b": 3.0, "sigma_b": 1.5, "mean": 0.9, "variance": 3.265, "n_missing": 0, "n_valid": 600 }
-  }
+}
 }
 "#,
         );
@@ -478,13 +478,13 @@ fn write_explore_scenarios(dir: &Path) {
             &dir.join("scenario3_heavy_tail_outliers_ground_truth.json"),
             &format!(
                 r#"{{
-  "method": "general.descriptives.explore",
-  "scenario": "scenario3_heavy_tail_outliers",
-  "seed": 4099,
-  "n_rows": 500,
-  "truth": {{
+"method": "general.descriptives.explore",
+"scenario": "scenario3_heavy_tail_outliers",
+"seed": 4099,
+"n_rows": 500,
+"truth": {{
     "y": {{ "distribution": "student_t_outliers", "df": 3, "scale": {scale:.6}, "location": 0.0, "outlier_rate": 0.02, "outlier_shift": 80.0, "outlier_count": {outliers}, "n_missing": 0, "n_valid": 500 }}
-  }}
+}}
 }}
 "#,
                 scale = scale,
@@ -517,15 +517,15 @@ fn write_explore_scenarios(dir: &Path) {
             &dir.join("scenario4_edge_cases_ground_truth.json"),
             &format!(
                 r#"{{
-  "method": "general.descriptives.explore",
-  "scenario": "scenario4_edge_cases",
-  "seed": 4100,
-  "n_rows": 60,
-  "truth": {{
+"method": "general.descriptives.explore",
+"scenario": "scenario4_edge_cases",
+"seed": 4100,
+"n_rows": 60,
+"truth": {{
     "y_small_n_missing": {{ "distribution": "normal", "mu": 10.0, "sigma": 2.0, "n_missing": {missing}, "n_valid": {valid} }},
     "y_constant": {{ "distribution": "constant", "value": 7.0, "n_missing": 0, "n_valid": 60 }},
     "y_tiny": {{ "distribution": "normal", "mu": 0.0, "sigma": 1.0, "n_missing": 0, "n_valid": 8 }}
-  }}
+}}
 }}
 "#,
                 missing = missing,
@@ -544,13 +544,13 @@ fn write_frequencies_scenarios(dir: &Path) {
         write_ground_truth(
             &dir.join("scenario1_baseline_uniform_ground_truth.json"),
             r#"{
-  "method": "general.descriptives.frequencies",
-  "scenario": "scenario1_baseline_uniform",
-  "seed": 8193,
-  "n_rows": 900,
-  "truth": {
+"method": "general.descriptives.frequencies",
+"scenario": "scenario1_baseline_uniform",
+"seed": 8193,
+"n_rows": 900,
+"truth": {
     "y": { "distribution": "multinomial", "codes": [1.0, 2.0, 3.0, 4.0, 5.0], "proportions": [0.2, 0.2, 0.2, 0.2, 0.2], "n_missing": 0, "n_valid": 900 }
-  }
+}
 }
 "#,
         );
@@ -570,13 +570,13 @@ fn write_frequencies_scenarios(dir: &Path) {
         write_ground_truth(
             &dir.join("scenario2_ordinal_skewed_ground_truth.json"),
             r#"{
-  "method": "general.descriptives.frequencies",
-  "scenario": "scenario2_ordinal_skewed",
-  "seed": 8194,
-  "n_rows": 700,
-  "truth": {
+"method": "general.descriptives.frequencies",
+"scenario": "scenario2_ordinal_skewed",
+"seed": 8194,
+"n_rows": 700,
+"truth": {
     "y": { "distribution": "multinomial", "codes": [1.0, 2.0, 3.0, 4.0, 5.0], "proportions": [0.05, 0.1, 0.2, 0.3, 0.35], "cumulative": [0.05, 0.15, 0.35, 0.65, 1.0], "n_missing": 0, "n_valid": 700 }
-  }
+}
 }
 "#,
         );
@@ -596,13 +596,13 @@ fn write_frequencies_scenarios(dir: &Path) {
         write_ground_truth(
             &dir.join("scenario3_rare_imbalance_ground_truth.json"),
             r#"{
-  "method": "general.descriptives.frequencies",
-  "scenario": "scenario3_rare_imbalance",
-  "seed": 8195,
-  "n_rows": 600,
-  "truth": {
+"method": "general.descriptives.frequencies",
+"scenario": "scenario3_rare_imbalance",
+"seed": 8195,
+"n_rows": 600,
+"truth": {
     "y": { "distribution": "multinomial", "codes": [1.0, 2.0, 3.0, 4.0, 5.0, 6.0], "proportions": [0.96, 0.005, 0.005, 0.005, 0.01, 0.015], "n_missing": 0, "n_valid": 600 }
-  }
+}
 }
 "#,
         );
@@ -632,15 +632,15 @@ fn write_frequencies_scenarios(dir: &Path) {
             &dir.join("scenario4_edge_cases_ground_truth.json"),
             &format!(
                 r#"{{
-  "method": "general.descriptives.frequencies",
-  "scenario": "scenario4_edge_cases",
-  "seed": 8196,
-  "n_rows": 300,
-  "truth": {{
+"method": "general.descriptives.frequencies",
+"scenario": "scenario4_edge_cases",
+"seed": 8196,
+"n_rows": 300,
+"truth": {{
     "y_missing": {{ "distribution": "multinomial", "codes": [1.0, 2.0, 3.0], "proportions": [0.4, 0.35, 0.25], "n_missing": {missing}, "n_valid": {valid} }},
     "y_single": {{ "distribution": "constant", "value": 1.0, "n_missing": 0, "n_valid": 100 }},
     "y_all_missing": {{ "distribution": "all_missing", "n_missing": 50, "n_valid": 0 }}
-  }}
+}}
 }}
 "#,
                 missing = missing,

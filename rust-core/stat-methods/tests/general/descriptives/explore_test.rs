@@ -479,13 +479,48 @@ fn stored_datasets_match_generator() {
 }
 
 fn compare_trees(stored: &PathBuf, regenerated: &PathBuf) {
-    let stored_names = walk(stored, "");
-    let regen_names = walk(regenerated, "");
+    // The generator owns the CSV + ground_truth.json pairs; the folder
+    // READMEs are hand-maintained documentation and are not produced by
+    // `write_all`, so they are excluded from the byte comparison.
+    let is_generated = |name: &String| !name.ends_with("README.md");
+    let stored_names: Vec<String> =
+        walk(stored, "").into_iter().filter(is_generated).collect();
+    let regen_names: Vec<String> =
+        walk(regenerated, "").into_iter().filter(is_generated).collect();
+    if stored_names != regen_names {
+        let missing: Vec<&String> = stored_names
+            .iter()
+            .filter(|n| !regen_names.contains(n))
+            .collect();
+        let extra: Vec<&String> = regen_names
+            .iter()
+            .filter(|n| !stored_names.contains(n))
+            .collect();
+        println!(
+            "::error::integrity file-set mismatch; missing-in-regen={missing:?} \
+             extra-in-regen={extra:?}"
+        );
+    }
     assert_eq!(stored_names, regen_names, "file sets must match");
     for name in &stored_names {
         let a = std::fs::read(stored.join(name)).expect("read stored");
         let b = std::fs::read(regenerated.join(name)).expect("read regen");
-        assert_eq!(a, b, "content mismatch for {name}");
+        if a != b {
+            let idx = a
+                .iter()
+                .zip(b.iter())
+                .position(|(x, y)| x != y)
+                .unwrap_or(a.len().min(b.len()));
+            println!(
+                "::error::integrity content mismatch {name}: stored_len={} \
+                 regen_len={} first_diff_byte={idx} stored_snip={:?} regen_snip={:?}",
+                a.len(),
+                b.len(),
+                &a[idx.saturating_sub(16)..(idx + 16).min(a.len())],
+                &b[idx.saturating_sub(16)..(idx + 16).min(b.len())],
+            );
+            panic!("content mismatch for {name}");
+        }
     }
 }
 

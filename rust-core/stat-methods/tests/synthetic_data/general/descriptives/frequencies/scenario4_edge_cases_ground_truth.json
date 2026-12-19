@@ -1,11 +1,11 @@
 {
-  "method": "general.descriptives.frequencies",
-  "scenario": "scenario4_edge_cases",
-  "seed": 8196,
-  "n_rows": 300,
-  "truth": {
+"method": "general.descriptives.frequencies",
+"scenario": "scenario4_edge_cases",
+"seed": 8196,
+"n_rows": 300,
+"truth": {
     "y_missing": { "distribution": "multinomial", "codes": [1.0, 2.0, 3.0], "proportions": [0.4, 0.35, 0.25], "n_missing": 37, "n_valid": 263 },
     "y_single": { "distribution": "constant", "value": 1.0, "n_missing": 0, "n_valid": 100 },
     "y_all_missing": { "distribution": "all_missing", "n_missing": 50, "n_valid": 0 }
-  }
+}
 }

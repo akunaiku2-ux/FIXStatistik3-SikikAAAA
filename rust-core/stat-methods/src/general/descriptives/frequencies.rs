@@ -392,7 +392,7 @@ fn goodness_of_fit(
     let cochran_ok = min_expected >= 1.0 && pct_cells_below_5 <= 20.0;
     let footnote = format!(
         "{cells_below_5} cells ({pct_cells_below_5:.1}%) have expected frequencies \
-         less than 5. The minimum expected cell frequency is {min_expected:.1}."
+        less than 5. The minimum expected cell frequency is {min_expected:.1}."
     );
 
     Ok(ChiSquareGof {
