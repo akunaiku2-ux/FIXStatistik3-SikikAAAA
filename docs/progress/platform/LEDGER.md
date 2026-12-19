@@ -1,15 +1,18 @@
 # LEDGER AGEN-3 PLATFORM — Antrean Tugas
 
-Sumber tugas: BAGIAN B master prompt (`docs/agents/platform/MASTER_PROMPT.md`, CHARTER v2.0.0). Dikerjakan SERIAL, satu tugas `IN_PROGRESS` pada satu waktu. Kriteria selesai umum: artefak ada di `main`, terbukti berjalan (tautan run Actions hijau atau keluaran perintah), terdokumentasi, patuh A.12.
+Sumber tugas: BAGIAN B master prompt (`docs/agents/platform/MASTER_PROMPT.md`,
+CHARTER v2.0.0). Dikerjakan SERIAL, satu tugas `IN_PROGRESS` pada satu waktu.
+Kriteria selesai umum: artefak ada di `main`, terbukti berjalan (tautan run
+Actions hijau atau keluaran perintah), terdokumentasi, patuh A.12.
 
 | ID | Tugas | Kriteria selesai | Status | Bukti |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | P-001 | Audit repo, sandbox, kapabilitas GitHub | Tech stack, isi `.github/workflows/`, visibilitas repo (publik/privat), `gh` auth dan izin, strategi kuota. ADR `PLATFORM-0001`. | DONE | [PR #4](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/4), [Actions PR](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50293731728), [Actions main](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50293795910); izin yang belum dibuktikan dicatat. |
 | P-002 | PR optimasi CI/CD | B.3 penuh: cache hanya teknologi yang ada, tanpa pemicu ganda, `concurrency`, debug-di-PR/release-di-main, YAML valid, ringkasan di deskripsi PR. | DONE | [PR #12](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/12), [PR run](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50293967425), [main run](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50294051872). |
-| P-003 | Pengaturan repo, label, templat, berkas akar | B.6 + `LICENSE` (ADR 0002), `.editorconfig`, `.gitignore`, `CONTRIBUTING.md`, `SECURITY.md`. | BLOCKED_EXTERNAL | Artefak: [PR #13](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/13), [run main](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50295091155); pengaturan admin 403 dan upaya di `docs/blockers/platform.md`. |
-| P-004 | Penjaga kepemilikan jalur | B.5 + PR uji pelanggaran. | DONE | [PR #17](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/17), [run hijau](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50297056296), [PR simulasi #18](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/18) ditutup tanpa merge setelah [run negatif](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50297247575). |
-| P-005 | Workflow `dev-*` untuk rekan | `dev-rust`, `dev-oracle`, `dev-android` (workflow_dispatch). | IN_PROGRESS | [PR #19](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/19) dan [PR #21](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/21) merged; Rust, Android, dan penerusan argumen oracle smoke lulus ([PR #23](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/23)); build produk dan integrasi harness oracle belum teruji; lihat JOURNAL. |
-| P-006 | CI kualitas repo | Pemeriksa B.9 di `ci-guard`. | TODO | |
+| P-003 | Pengaturan repo, label, templat, berkas akar | B.6 + `LICENSE` (ADR 0002), `.editorconfig`, `.gitignore`, `CONTRIBUTING.md`, `SECURITY.md`. | IN_PROGRESS | Artefak: [PR #13](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/13), [run main](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50295091155); pengaturan admin 403; kecukupan lima pendekatan independen belum terbukti, lihat `docs/blockers/platform.md` dan #49. |
+| P-004 | Penjaga kepemilikan jalur | B.5 + PR uji pelanggaran. | TODO | [PR #17](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/17), [run hijau](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50297056296), [PR simulasi #18](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/18) ditutup tanpa merge setelah [run negatif](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50297247575); bypass aturan head dan uji target belum terselesaikan, #48. |
+| P-005 | Workflow `dev-*` untuk rekan | `dev-rust`, `dev-oracle`, `dev-android` (workflow_dispatch). | DONE | Workflow merged, dispatch smoke: [Rust](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50299028018), [Android](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50300257611), [argumen oracle](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50300945157); build produk dan integrasi harness belum teruji, ditindaklanjuti P-012. |
+| P-006 | CI kualitas repo | Pemeriksa B.9 di `ci-guard`. | TODO | Draft [PR #28](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/28); Markdown dan EditorConfig gagal pada jalur APP/CORE. |
 | P-007 | `docs/CHARTER.md`, README awal, `scripts/status.sh`, `docs/STATUS.md` | B.9. | TODO | |
 | P-008 | Skema kontrak `contracts/v1/` | JSON Schema A.7.3–A.7.6 + tes validasi skema itu sendiri. | TODO | |
 | P-009 | Modul `engine-bridge` | B.7; build APP tetap hijau tanpa/dengan `rust-core/`. | TODO | |
@@ -39,5 +42,12 @@ Sumber tugas: BAGIAN B master prompt (`docs/agents/platform/MASTER_PROMPT.md`, C
 
 ## Catatan lingkungan
 
-- Arena membatasi sesi ini pada satu branch tetap `arena/25d267cd-fixstatistik3-sikikaaaa` (sistem platform melarang pembuatan/push branch lain). Semua kerja PLATFORM dilakukan di branch itu; alur A.5 (branch `agent-platform/<topik>`) tidak dapat dipakai di lingkungan ini. Dicatat agar audit memahami penyimpangan mekanis, bukan substansi.
-- A.0 bootstrap: `docs/agents/platform/MASTER_PROMPT.md` disalin utuh dari lampiran pemilik (65999 byte, 493 baris, penanda `<!-- END-OF-MASTER-PROMPT PLATFORM -->` ada, 2 judul `# BAGIAN`, 14 `## A.x`, 13 `## B.x`).
+- Arena membatasi sesi ini pada satu branch tetap
+  `arena/25d267cd-fixstatistik3-sikikaaaa` (sistem platform melarang
+  pembuatan/push branch lain). Semua kerja PLATFORM dilakukan di branch itu;
+  alur A.5 (branch `agent-platform/<topik>`) tidak dapat dipakai di lingkungan
+  ini. Dicatat agar audit memahami penyimpangan mekanis, bukan substansi.
+- A.0 bootstrap: `docs/agents/platform/MASTER_PROMPT.md` disalin utuh dari
+  lampiran pemilik (65999 byte, 493 baris, penanda
+  `<!-- END-OF-MASTER-PROMPT PLATFORM -->` ada, 2 judul `# BAGIAN`, 14
+  `## A.x`, 13 `## B.x`).

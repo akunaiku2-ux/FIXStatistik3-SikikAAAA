@@ -1,17 +1,18 @@
 # TRACEABILITY PLATFORM — Persyaratan → Bukti
 
-Diperbarui di setiap batas tugas. Setiap baris: persyaratan prompt → file/modul → tes/bukti.
+Diperbarui di setiap batas tugas. Setiap baris: persyaratan prompt →
+file/modul → tes/bukti.
 
 | Persyaratan | File / modul | Tes / bukti | Status |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | A.0 simpan prompt utuh | `docs/agents/platform/MASTER_PROMPT.md` | `cmp` identik dengan lampiran; [PR #3](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/3) merged | DONE |
 | A.0 LEDGER/JOURNAL/TRACEABILITY | `docs/progress/platform/` | [PR #3](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/3) merged | DONE |
 | P-001 audit + ADR 0001 | `docs/adr/PLATFORM-0001-repository-audit.md` | [PR #4](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/4), [run PR](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50293731728), [run main](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50293795910) | DONE |
 | P-002 optimasi CI/CD (B.3) | `.github/workflows/` | [PR #12](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/12), [run PR](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50293967425), [run main](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50294051872) | DONE |
-| P-003 label/templat/berkas akar | `.github/`, `LICENSE`, `.editorconfig`, `.gitignore`, `CONTRIBUTING.md`, `SECURITY.md` | [PR #13](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/13), [run main](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50295091155); pengaturan admin 403, lihat blockers | BLOCKED_EXTERNAL |
-| P-004 penjaga kepemilikan (B.5) | `.github/ownership.yml`, `ci-guard.yml` | [PR #17](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/17); [uji simulasi #18](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/18) ditutup tanpa merge | DONE |
-| P-005 `dev-*` (B.4) | `.github/workflows/dev-*.yml` | `gh workflow run` teruji | IN_PROGRESS |
-| P-006 CI kualitas repo (B.9) | `ci-guard.yml` | run hijau | TODO |
+| P-003 label/templat/berkas akar | `.github/`, `LICENSE`, `.editorconfig`, `.gitignore`, `CONTRIBUTING.md`, `SECURITY.md` | [PR #13](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/13), [run main](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50295091155); pengaturan admin 403, lihat blockers; syarat lima pendekatan independen ditinjau di [Issue #49](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/49) | IN_PROGRESS |
+| P-004 penjaga kepemilikan (B.5) | `.github/ownership.yml`, `ci-guard.yml` | [PR #17](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/17); [uji simulasi #18](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/18) ditutup tanpa merge; ketahanan terhadap perubahan aturan oleh PR belum terbukti, [Issue #48](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/48) | TODO |
+| P-005 `dev-*` (B.4) | `.github/workflows/dev-*.yml`, `docs/ci/developer-workflows.md` | Dispatch smoke [Rust](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50299028018), [Android](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50300257611), [argumen oracle](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50300945157); integrasi produk belum diuji | DONE |
+| P-006 CI kualitas repo (B.9) | `ci-guard.yml` | [PR #28](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/28); Markdown dan EditorConfig gagal | TODO |
 | P-007 CHARTER/README/STATUS (B.9) | `docs/CHARTER.md`, `README.md`, `scripts/status.sh`, `docs/STATUS.md` | file ada, skrip jalan | TODO |
 | P-008 skema kontrak (A.7.3–A.7.6) | `contracts/v1/*.schema.json` | tes validasi skema hijau | TODO |
 | P-009 engine-bridge (B.7) | `android-app/engine-bridge/` | build hijau dengan/tanpa `rust-core/` | TODO |
