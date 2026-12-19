@@ -843,3 +843,27 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - P-009 kini `DONE`. `rust-core/Cargo.lock` tetap tidak tersedia, sehingga
   parity lockfile tidak diklaim. P-010 tetap terpisah untuk tooling APK/AAB
   yang dapat digunakan ulang dan integrasi CI.
+
+## 2026-12-19 — P-010: mulai verifikasi APK/AAB 16 KB
+
+- Batas tugas dimulai setelah P-009 `DONE`; inspeksi GitHub memastikan tidak
+  ada PR terbuka dari branch Arena saat ini meskipun metadata sesi menyebut
+  `pr_open`. PR #67 dan #68 sudah merged. Branch sesi diselaraskan dengan
+  `main` terbaru `7cdecbc` (PR CORE #69) sebelum pekerjaan baru; perubahan
+  CORE masuk melalui sync, bukan edit PLATFORM.
+- P-003 ditinjau ulang pada batas tugas: Issue #49 tetap `CLOSED`, pengaturan
+  repo masih mengizinkan tiga metode merge, `auto-merge=false`, dan tidak ada
+  Issue terbuka berlabel `blocker`. Jalur administrasi tetap tidak tersedia;
+  P-003 tetap `BLOCKED_EXTERNAL` dan tidak diubah statusnya.
+- Rencana P-010: buat skrip yang memeriksa ELF langsung dan setiap `.so` di
+  APK/AAB, memakai `readelf -lW`/`llvm-readelf` dan menolak semua segmen
+  `LOAD` dengan alignment di bawah `0x4000`. Ekstraksi ZIP memakai nama
+  sementara buatan skrip agar path arsip tidak dapat menulis di luar temp.
+- Tes ditulis lebih dulu dengan pembaca `readelf` tiruan: tepat di batas,
+  di atas/bawah batas, banyak segmen, arsip APK/AAB, arsip tanpa `.so`, ELF
+  malformed, dan kegagalan alat. Integrasi: tes verifier pada `ci-guard` dan
+  pemindaian APK/AAB hasil build produk di `dev-android`; mode Rust hadir
+  mewajibkan setidaknya satu native library, mode tanpa Rust tetap memeriksa
+  semua library yang ada.
+- Runner lokal tidak memiliki NDK/Gradle atau `llvm-readelf`; hasil produk
+  akan dianggap valid hanya setelah workflow GitHub Actions berjalan.
