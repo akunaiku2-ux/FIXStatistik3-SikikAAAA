@@ -650,3 +650,36 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - P-009 tetap `IN_PROGRESS`; perlu commit/push perubahan workflow, rerun
   Android produk dan selidiki setiap kegagalan dari check/annotasi yang tersedia.
   Belum ada bukti build bridge, test adapter, resolusi JNA, atau ELF alignment.
+
+## 2026-12-19 — P-009: Rust setup dan Android rerun
+
+- Commit `758b87e` menambahkan action Rust yang sama dengan workflow
+  `dev-rust`, bersyarat hanya pada build produk dengan `rust-core/Cargo.toml`.
+  `workflow-lint` [50490184214](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50490184214),
+  `ci-guard` [50490184192](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50490184192)
+  dan audit [50490184232](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50490184232)
+  lulus pada head `758b87e`.
+- Rerun produk debug yang sama, [50490189907](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50490189907),
+  masih gagal pada langkah Gradle setelah Rust setup sukses. GitHub check
+  annotation hanya memberi exit code generik dan unduhan log terhenti EOF pada
+  endpoint hasil Actions; tidak menebak penyebab berdasarkan waktu.
+- Workflow-lint dan pemeriksaan PR lulus. Agar akar masalah dapat dibaca tanpa
+  akses runner/log storage, `dev-android` kini akan menjalankan Gradle dengan
+  stacktrace serta menerbitkan baris error terpilih yang di-escape sebagai
+  check annotations ketika build gagal. Perlu rerun untuk memperoleh diagnosis.
+- P-009 tetap `IN_PROGRESS`: belum ada build/test bridge sukses, bukti ELF
+  nyata, resolusi Maven JNA, atau lockfile parity. Issue #26 diberi pembaruan
+  tidak menyentuh wilayah CORE terkait absennya `rust-core/Cargo.lock`.
+
+### Addendum — diagnostic failure path `dev-android`
+
+- Runner menyimpan keluaran Gradle sementara, memakai `--stacktrace`, dan saat
+  gagal menerbitkan maksimal 24 baris diagnostik terpilih sebagai anotasi
+  `::error::` setelah escaping `%`, CR dan LF. Ini membantu diagnosis ketika
+  log Actions tidak dapat diunduh.
+- Verifikasi lokal: blok shell diekstrak dari YAML dan lulus `bash -n`; mock
+  `gradlew` yang gagal mengonfirmasi status nonzero tetap dipropagasikan,
+  baris error muncul sebagai anotasi, dan `%0A` literal di teks tidak menjadi
+  perintah anotasi baru. Ini uji harness, bukan build Android produk.
+- Perlu commit/push dan rerun `dev-android` untuk memperoleh diagnostik Gradle
+  yang sesungguhnya. P-009 tetap `IN_PROGRESS`.

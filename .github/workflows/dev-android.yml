@@ -60,16 +60,50 @@ jobs:
           FILTER: ${{ inputs.test_filter }}
         shell: bash
         run: |
+          set -euo pipefail
           case "$VARIANT" in
             debug) test_task=testDebugUnitTest; assemble_task=assembleDebug ;;
             release) test_task=testReleaseUnitTest; assemble_task=assembleRelease ;;
             *) echo '::error::Unsupported variant'; exit 1 ;;
           esac
-          args=("$test_task" --no-daemon)
+          args=("$test_task" --no-daemon --stacktrace)
           if [[ -n "$FILTER" ]]; then args+=(--tests "$FILTER"); fi
           printf 'Android developer build on %s, variant %s.\n' "$GITHUB_REF_NAME" "$VARIANT" >> "$GITHUB_STEP_SUMMARY"
-          bash ./gradlew "${args[@]}"
-          bash ./gradlew "$assemble_task" --no-daemon
+          run_gradle() {
+            local task="$1"
+            shift
+            local log_file="$RUNNER_TEMP/gradle-${task}.log"
+            if bash ./gradlew "$@" 2>&1 | tee "$log_file"; then
+              return 0
+            fi
+            printf '\n## Gradle failure: `%s`\n\n' "$task" >> "$GITHUB_STEP_SUMMARY"
+            python3 - "$log_file" <<'PYTHON'
+          import pathlib
+          import re
+          import sys
+
+          text = pathlib.Path(sys.argv[1]).read_text(errors="replace")
+          text = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", text)
+          lines = text.splitlines()
+          markers = (
+              "FAILURE:", "BUILD FAILED", "* What went wrong:",
+              "* Exception is:", "Execution failed for task",
+              "Could not resolve", "Could not find", "Could not GET",
+              "Caused by:", "error:", "error[E", "e: ",
+              "No such file or directory", "FAILED",
+          )
+          selected = [line[-600:] for line in lines if any(marker in line for marker in markers)]
+          if not selected:
+              selected = lines[-12:]
+          for line in selected[-24:]:
+              message = line.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+              if message.strip():
+                  print(f"::error::{message}")
+          PYTHON
+            return 1
+          }
+          run_gradle "$test_task" "${args[@]}"
+          run_gradle "$assemble_task" "$assemble_task" --no-daemon --stacktrace
           if [[ "$WORKSPACE" == smoke ]]; then
             python3 - "$test_task" "$VARIANT" <<'PYTHON'
           import pathlib
