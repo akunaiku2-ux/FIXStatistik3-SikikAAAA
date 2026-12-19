@@ -498,7 +498,7 @@ fn compare_trees(stored: &PathBuf, regenerated: &PathBuf) {
             .collect();
         println!(
             "::error::integrity file-set mismatch; missing-in-regen={missing:?} \
-             extra-in-regen={extra:?}"
+            extra-in-regen={extra:?}"
         );
     }
     assert_eq!(stored_names, regen_names, "file sets must match");
@@ -513,7 +513,7 @@ fn compare_trees(stored: &PathBuf, regenerated: &PathBuf) {
                 .unwrap_or(a.len().min(b.len()));
             println!(
                 "::error::integrity content mismatch {name}: stored_len={} \
-                 regen_len={} first_diff_byte={idx} stored_snip={:?} regen_snip={:?}",
+                regen_len={} first_diff_byte={idx} stored_snip={:?} regen_snip={:?}",
                 a.len(),
                 b.len(),
                 &a[idx.saturating_sub(16)..(idx + 16).min(a.len())],
