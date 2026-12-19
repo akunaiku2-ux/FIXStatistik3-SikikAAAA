@@ -11,7 +11,7 @@ use crate::{DataError, Dataset};
 
 fn read_delimited(text: &str, separator: u8) -> PolarsResult<DataFrame> {
     CsvReadOptions::default()
-        .with_separator(separator)
+        .with_parse_options(CsvParseOptions::default().with_separator(separator))
         .into_reader_with_file_handle(Cursor::new(text.as_bytes()))
         .finish()
 }
@@ -60,6 +60,7 @@ pub fn save_dataset(frame: &mut DataFrame, path: &str, format: &str) -> Result<(
             ParquetWriter::new(BufWriter::new(file))
                 .finish(frame)
                 .map_err(|e| DataError::Io(format!("{path}: {e}")))
+                .map(|_| ())
         }
         other => Err(DataError::UnsupportedFormat(other.to_string())),
     }
