@@ -900,3 +900,29 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   menjalankan verifier terhadap seluruh APK/AAB.
 - P-010 belum `DONE`: PR #70 masih draft dan belum berada di `main`. Berikutnya
   selesaikan batas merge, verifikasi Actions pada `main`, lalu baru tandai DONE.
+
+## 2026-12-19 — P-010: merge dan bukti `main`
+
+- PR [#70](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/70)
+  squash-merged ke `main` pada `2026-12-19T18:43:15Z`; tautan PR menyimpan
+  metadata commit merge dan perubahan yang disetujui.
+- Pada commit `main` itu lulus `ci-guard`
+  [50525245519](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50525245519),
+  workflow-lint/actionlint
+  [50525245541](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50525245541),
+  dan audit PLATFORM
+  [50525245530](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50525245530).
+  Job hygiene menjalankan 21 kasus tes verifier dan lulus; lint/actionlint
+  mengesahkan integrasi workflow pada tree yang sudah di-merge.
+- Produk Android `debug`, `testDebugUnitTest`, `assembleDebug`, dan langkah
+  scan paket lulus di kedua mode pada tree implementasi: Rust-absent
+  [50523235795](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50523235795)
+  dan Rust-present
+  [50523516320](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50523516320).
+  Input present memakai `--require-libs`, sehingga build lulus hanya bila
+  setidaknya satu `.so` ditemukan dan seluruh library lolos alignment.
+- Dengan merge, pemeriksaan main, tes batas lokal, dan build produk pada dua
+  konfigurasi terbukti, P-010 kini `DONE`. PR #70 draft sudah diubah menjadi
+  ready sebelum merge. `pull_request_target` tetap startup-failure (tercatat
+  pada run 50522179667) dan tidak diklaim sebagai bukti; guard PR, actionlint,
+  dan audit yang relevan lulus secara terpisah.
