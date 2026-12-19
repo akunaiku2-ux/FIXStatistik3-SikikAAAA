@@ -367,7 +367,7 @@ class ComponentFocusUiTest {
 
     private fun SemanticsNodeInteraction.isFocused(): Boolean =
         fetchSemanticsNode().config
-            .getOrElseNullable(SemanticsProperties.Focused) { false }
+            .getOrElseNullable(SemanticsProperties.Focused) { false } == true
 
     private companion object {
         const val FirstLabel = "First action"
