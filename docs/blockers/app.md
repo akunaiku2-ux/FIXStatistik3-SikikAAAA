@@ -9,13 +9,24 @@
 ### Bukti
 
 1. Pemeriksaan 2026-12-19 kembali menemukan `java`, `javac`, `gradle`, `sdkmanager`, `adb`, dan `emulator` tidak tersedia di sandbox APP; `JAVA_HOME`, `ANDROID_HOME`, dan `ANDROID_SDK_ROOT` kosong. Karena itu tidak ada klaim build lokal, emulator, atau device dari sandbox.
-2. `.github/workflows/dev-android.yml` dan `ci-guard.yml` sekarang tersedia. Full unfiltered product/debug run `50434555836` (job `155615906058`) sukses pada HEAD `1e87cc6ccbfa6f5584c2af1475893f3207d66008`, termasuk `:core-designsystem:testDebugUnitTest` dan `:app:assembleDebug`; guard `50434560508` (job `155615916388`) juga sukses pada SHA yang sama. Ini menggantikan bukti lama yang menyatakan workflow belum ada, tetapi bukan bukti runtime perangkat.
+2. `.github/workflows/dev-android.yml` dan `ci-guard.yml` sekarang tersedia.
+   Full unfiltered product/debug run `50441152666` (job `155637490273`) sukses
+   pada HEAD `a9e13bba70400c1f249abf9c2f2ede192f583ef2`; raw log chunk 4
+   membuktikan `:core-designsystem:testDebugUnitTest` dan build tes berhasil,
+   sedangkan chunk 6 membuktikan `:app:assembleDebug` dan
+   `BUILD SUCCESSFUL in 21s`. Guard `50439945197` (job `155633538947`) juga
+   sukses pada SHA yang sama. Ini menggantikan bukti lama yang menyatakan
+   workflow belum ada, tetapi bukan bukti runtime perangkat, jumlah XML
+   per-case, atau warning-free seluruh log.
 3. `gh api repos/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/permissions` pada 2026-12-19 masih menghasilkan HTTP 403 `Resource not accessible by integration`. Issue #5 dan Issue #8 tetap OPEN.
 4. Autentikasi `gh`, HTTPS push, PR, dan pembacaan run tetap berfungsi. Hambatan yang tersisa adalah toolchain/device lokal serta izin endpoint administrasi Actions, bukan seluruh akses GitHub atau keberadaan workflow.
 
 ### Pendekatan yang sudah dicoba
 
 - Menjalankan workflow product/debug tanpa filter root-class dan membaca log job untuk memverifikasi task tes serta assemble pada SHA yang sama.
+- Setelah REST rate-limit dan EOF pada unduhan langsung, memakai satu dispatch
+  terjadwal setelah reset serta signed redirect yang dibaca per chunk melalui
+  `fetch_page`; tidak ada dispatch duplikat atau klaim dari exit watcher saja.
 - Memakai Robolectric hanya untuk bukti host: callback, semantik, touch bounds, font-scale/RTL, resolver warna, observer reduced-motion, dan path probe font. Hasil host tidak dinaikkan menjadi sertifikasi rendering, font, accessibility, real touch, dynamic-color, atau animator perangkat.
 - Memisahkan kegagalan antara dari checkpoint hijau: compile `fda609e` diperbaiki oleh `ff2216a`; assertion probe font `0f3f935` yang tidak valid pada stub Robolectric diperjelas batasnya oleh `1e87cc6` tanpa mengklaim `tnum` lulus.
 - Mempertahankan Issue #5 untuk PLATFORM dan tidak memakai kredensial alternatif untuk mengelilingi pembatasan administrasi.
@@ -28,9 +39,10 @@ Build, tes host, dan assemble boleh diklaim hanya untuk run/SHA yang secara eksp
 
 PLATFORM menyediakan toolchain Android dan perangkat/emulator yang dapat diaudit, serta memulihkan akses administrasi Actions yang diperlukan. APP mengulang pemeriksaan pada SHA hasil perbaikan, menautkan bukti runtime yang benar-benar tersedia, dan baru dapat mengusulkan penutupan Issue #5 serta blocker ini setelah kondisi tersebut terpenuhi. Workflow hijau saja tidak menutup blocker device/runtime.
 
-## B-APP-002 — Kebijakan Markdown lint repositori belum ditetapkan
+## B-APP-002 — Penutupan Markdown lint menunggu merge/main dan temuan APP
 
-- Status: `BLOCKED_EXTERNAL` untuk penutupan penuh A-009.1.
+- Status: `BLOCKED_EXTERNAL` hanya untuk penutupan penuh A-009.1; perbaikan
+  jalur APP tetap berjalan serial tanpa menunggu sesuai Issue #35.
 - Issue lintas-agen: [Issue #39][i39]; Issue #35 tetap terbuka.
 - Terdeteksi: 2026-12-18 pada A-009.1.
 
@@ -38,10 +50,16 @@ PLATFORM menyediakan toolchain Android dan perangkat/emulator yang dapat diaudit
 
 1. Baseline `67a6046` memakai `markdownlint-cli 0.50.1` menghasilkan 2.433
    temuan pada 26 file; 1.586 di antaranya berada pada jalur APP.
-2. Snapshot PR #28 yang diperiksa masih menerapkan aturan default pada prompt
-   verbatim dan riwayat JOURNAL append-only tanpa konfigurasi pengecualian.
+2. Issue #39 telah mengonfirmasi kebijakan: prompt verbatim dikecualikan hanya
+   dari style lint, riwayat JOURNAL dijaga append-only sementara entri baru
+   tetap diperiksa, MD013 prose 80 dengan pengecualian tabel/kode, dan
+   MD034/MD060/MD024 tetap aktif. Implementasi tersedia pada PR #28; audit
+   2026-12-19 membaca HEAD
+   `8a2364d8a1bbab8df3b991ff4c9656f87cfb179c` berstatus OPEN non-draft dengan
+   check Markdown dan EditorConfig masih FAILURE pada run `50436864152`.
 3. Empat temuan MD024 pada studi Orion ditangani melalui enam heading unik.
-   MD013, MD034, dan MD060 menunggu kebijakan gaya repositori.
+   MD013, MD034, dan MD060 kini mempunyai kebijakan eksplisit; temuan pada jalur
+   APP masih harus diperbaiki serial dan diverifikasi setelah PR PLATFORM merge.
 
 ### B-APP-002: Pendekatan yang sudah dicoba
 
@@ -56,15 +74,19 @@ PLATFORM menyediakan toolchain Android dan perangkat/emulator yang dapat diaudit
 
 ### B-APP-002: Dampak dan batas
 
-APP tidak dapat mengonfirmasi kebijakan lint repositori atau membuat job
-Markdown PR #28 hijau sendiri tanpa mengubah file terlarang. Tidak ada reformat
-massal, perubahan prompt, penulisan ulang JOURNAL lama, atau klaim lint penuh.
-A-010 tetap TODO sampai status blocker ini dicatat melalui PR serial.
+Kebijakan sudah dikonfirmasi, tetapi APP tidak dapat menggabungkan PR PLATFORM,
+membuat job Markdown hijau tanpa memperbaiki temuan lintas-pemilik, atau
+mengklaim lint penuh. Issue #35 secara eksplisit meminta perbaikan jalur APP
+dilanjutkan tanpa menunggu merge kebijakan; penanganannya harus masuk antrean
+serial pada batas tugas. Tidak ada reformat massal, perubahan prompt, penulisan
+ulang JOURNAL lama, atau klaim lint penuh. A-010 sudah DONE; A-011 sedang
+IN_PROGRESS dan A-012 s.d. A-040 TODO.
 
 ### B-APP-002: Kondisi penyelesaian
 
-PLATFORM menetapkan kebijakan untuk prompt verbatim, JOURNAL append-only,
-MD013/MD034/MD060, dan MD024; perubahan ter-merge ke `main`; APP mengulang
-pemeriksaan yang berlaku dan menautkan bukti pada Issue #35 serta A-009.1.
+PLATFORM menggabungkan kebijakan untuk prompt verbatim, JOURNAL append-only,
+MD013/MD034/MD060, dan MD024 ke `main`; APP menyelesaikan temuan jalur miliknya
+secara serial, mengulang pemeriksaan yang berlaku, dan menautkan bukti pada
+Issue #35 serta A-009.1.
 
 [i39]: https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/39

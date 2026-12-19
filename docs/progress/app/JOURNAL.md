@@ -387,3 +387,64 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
 - `2b95f80c55c248a6c777351a2aa31d836e4545f4` mengganti boundary chip dengan `outline`/`disabledContent`, mempertahankan selected border width 0, dan menambahkan `outline/errorContainer` serta `outline/warningContainer` ke required policy agar resolver menolak mixed dynamic scheme yang gagal. Tes isolasi memakai dynamic outline/errorContainer hitam dengan onErrorContainer putih dan mengharapkan tepat satu rejected pair `outline/errorContainer`; full run `50438516756` (job `155628873183`) dan guard `50438523537` (job `155628890500`) lulus pada SHA tersebut. Modul kini memuat 63 metode `@Test` tanpa `@Ignore` menurut grep source; workflow tidak mengekspor XML sehingga tidak ada klaim jumlah/result per-case terpisah.
 - Bukti baru tetap Robolectric/pure-policy dan aritmetika opaque. Belum ada emulator/device, rendering pixel, resolved-font/`tnum` atau glyph nyata, TalkBack, real-touch, dynamic-color wallpaper/runtime, animator-setting perangkat, inspeksi APK, post-merge-main CI, lint seluruh repo, atau build bridge. Ground transparan yang ditentukan caller dan border dekoratif masih memerlukan review runtime pada tugasnya; tidak semua pasangan dinamis dianggap terbukti hanya karena resolver memiliki gate. A-011 tetap IN_PROGRESS, A-009.1 tetap BLOCKED_EXTERNAL, A-012 s.d. A-040 tetap TODO; PR #46 tetap OPEN dan tidak di-merge. Issue #5/#8 tetap OPEN.
 - Prefix JOURNAL sebelum entri ini ber-SHA-256 `6043ae8ebb25dd57d35e3db425f748999972f80813d615c369d1838f8ceb4471`; TRACEABILITY sebelum pembaruan checkpoint ber-SHA-256 `a7e8c6ef7e043114caac5333775fd70b39862231f9f34ef9e9ccb171dbb91758`; LEDGER sebelum pembaruan checkpoint ber-SHA-256 `0f1da4ab3b152e9a0f4e66ab0fae9d9fd0e610a2cb8bae0e7139cf18719b4cdd`.
+
+## 2026-12-19T04:07:42Z — A-011: audit status dan boundary panel hijau
+
+- Audit baru membuktikan lampiran, `docs/agents/app/MASTER_PROMPT.md`, dan
+  `.arena/MASTER_PROMPT_APP.md` byte-identik: 58.799 byte, 28 heading, end
+  marker valid, SHA-256
+  `6d3144434fb1b4b4e1bb2dcf187e356b6bb26259f2b52bfaf60d6d524d1d5a5f`. Salinan
+  `.arena` dan `image-search/` tetap untracked serta tidak di-stage. Clone
+  di-unshallow sehingga merge-base valid; `origin/main` `775f678` hanya
+  menambah perubahan CORE/PLATFORM sejak base. Tidak ada CHARTER/prompt APP
+  baru, `engine-bridge`, `rust-core`, atau perubahan jalur APP yang perlu
+  digabung.
+- Issue #47 dan #51 ditemukan OPEN. Issue #39 ternyata sudah mengonfirmasi
+  kebijakan Markdown dan PR #28 HEAD
+  `8a2364d8a1bbab8df3b991ff4c9656f87cfb179c` OPEN non-draft, tetapi Markdown
+  dan EditorConfig masih gagal pada run `50436864152`. Catatan lama yang
+  menyebut PR Draft dan kebijakan belum ditetapkan dikoreksi. A-009.1 tetap
+  BLOCKED_EXTERNAL hanya untuk penutupan penuh menunggu merge/main; Issue #35
+  meminta perbaikan APP lanjut tanpa menunggu dan akan ditriage serial pada
+  batas tugas, bukan dengan mengaktifkan dua tugas bersamaan.
+- Audit komponen menemukan border `outlineVariant` pada async panel/result
+  card hanya 2,27–2,43:1 pada ground Light dan 1,91–1,99:1 pada beberapa
+  ground Dark/AMOLED. Commit `a9e13bba70400c1f249abf9c2f2ede192f583ef2`
+  memakai `outline`, menambah gate primary/error/warning/success/missing, dan
+  memindahkan metadata hasil setelah evidence sebelum reference. Tujuh file
+  berubah dengan 85 insertions/12 deletions; API publik, callback, threshold,
+  dan tes lama tidak dilemahkan. Inventaris menjadi 65 `@Test` dalam 15 file,
+  nol `@Ignore`/`@Disabled`; ini bukan laporan XML per-case.
+- Audit hook mengoreksi klaim urutan sebelumnya: beberapa commit terbaru
+  benar-benar menaruh co-author setelah `Agent: app`. History tidak ditulis
+  ulang. Commit baru mencantumkan co-author lebih dulu; hook dipanggil pada
+  salinan pesan dan no-op byte-for-byte, lalu commit normal tanpa
+  `--no-verify` diverifikasi memiliki `Agent: app` sebagai trailer terakhir.
+  Issue #51 telah dikomentari.
+- Dispatch pertama terhalang REST 403. Satu dispatch terjadwal setelah reset
+  diterima; list yang terlalu awal belum melihat run sehingga watcher berhenti
+  tanpa dispatch duplikat. Run `50441152666` kemudian terikat pada `a9e13bb`,
+  job `155637490273`, dan selesai Success. Guard `50439945197`, job
+  `155633538947`, juga Success pada SHA sama. Unduhan langsung EOF, sehingga
+  signed redirect dibaca melalui `fetch_page`: chunk 4 membuktikan
+  engine/design-system test task, `:core-designsystem:testDebugUnitTest`
+  tereksekusi, dan `BUILD SUCCESSFUL in 1m 46s`; chunk 6 membuktikan
+  `:app:packageDebug`, `:app:assembleDebug`, dan `BUILD SUCCESSFUL in 21s`.
+  Tidak ada klaim warning-free seluruh log atau jumlah per-case karena
+  workflow tidak mengekspor XML.
+- Body PR #46 yang masih menyebut Draft/HEAD lama dikoreksi. `gh pr edit` exit
+  0 tetapi tidak mempersistenkan body; mutation GraphQL `updatePullRequest`
+  kemudian berhasil dan pembacaan JSON byte-identik dengan body yang dimaksud.
+  Body akan disegarkan lagi pada HEAD dokumentasi agar tidak menunjuk bukti
+  pending lama.
+- A-011 tetap IN_PROGRESS: KDoc/API publik serta makna flag probe font/runtime
+  masih diaudit, dan tidak ada emulator/device, rendering pixel,
+  resolved-font/`tnum`, TalkBack, real-touch, dynamic-color runtime, animator
+  perangkat, inspeksi APK, lint seluruh repo, build bridge, merge, atau DONE
+  yang diklaim. A-009.1 tetap BLOCKED_EXTERNAL untuk closeout penuh; A-010
+  DONE; A-012 s.d. A-040 TODO. Prefix sebelum pembaruan: JOURNAL SHA-256
+  `c14c156fbd39601ff3cea4f114e4e44acd5660348dab8afd1a030d9d3c6d18d6`; LEDGER
+  `8589ab9ca17f952afce088a2e82f3ab9d81b8cbc6d30a9fc5b2e4f19b81c987d`;
+  TRACEABILITY
+  `8255b823216523775f9e1d1ca67bc342d8e5bedb5873c68442e8cced64fcca7f`; blockers
+  `a297f50349e3a172cf1af812d9b28aeaf3db93a119d31951a983dd58c69f12e3`.
