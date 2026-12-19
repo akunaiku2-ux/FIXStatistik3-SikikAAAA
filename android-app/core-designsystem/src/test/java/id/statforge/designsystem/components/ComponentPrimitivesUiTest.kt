@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -16,6 +18,7 @@ import id.statforge.designsystem.theme.DynamicColorInput
 import id.statforge.designsystem.theme.StatForgeTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -142,16 +145,28 @@ class ComponentPrimitivesUiTest {
 
         composeRule.onNodeWithText(EvidenceLabel).assertDoesNotExist()
         composeRule.onNodeWithText(ReferenceLabel).assertDoesNotExist()
-        composeRule.onNodeWithText(ExpandLabel).performClick()
+        val collapsed = composeRule.onNodeWithText(ExpandLabel).fetchSemanticsNode()
+        assertEquals("Collapsed", collapsed.config[SemanticsProperties.StateDescription])
+        assertTrue(collapsed.config.contains(SemanticsActions.Expand))
+        assertFalse(collapsed.config.contains(SemanticsActions.Collapse))
+        val expandAction = collapsed.config[SemanticsActions.Expand].action
+        assertNotNull(expandAction)
+        assertTrue(expandAction!!())
         composeRule.waitForIdle()
         assertTrue(expanded.value)
         composeRule.onNodeWithText(EvidenceLabel).assertIsDisplayed()
         composeRule.onNodeWithText(ReferenceLabel).assertIsDisplayed()
 
+        val expandedNode = composeRule.onNodeWithText(CollapseLabel).fetchSemanticsNode()
+        assertEquals("Expanded", expandedNode.config[SemanticsProperties.StateDescription])
+        assertTrue(expandedNode.config.contains(SemanticsActions.Collapse))
+        assertFalse(expandedNode.config.contains(SemanticsActions.Expand))
         composeRule.onNodeWithText(CompareLabel).performClick()
         composeRule.waitForIdle()
         assertEquals(1, compareCount)
-        composeRule.onNodeWithText(CollapseLabel).performClick()
+        val collapseAction = expandedNode.config[SemanticsActions.Collapse].action
+        assertNotNull(collapseAction)
+        assertTrue(collapseAction!!())
         composeRule.waitForIdle()
         assertFalse(expanded.value)
         composeRule.onNodeWithText(EvidenceLabel).assertDoesNotExist()

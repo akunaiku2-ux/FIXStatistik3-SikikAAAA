@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
@@ -14,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import id.statforge.designsystem.theme.ColorRequest
 import id.statforge.designsystem.theme.DynamicColorInput
 import id.statforge.designsystem.theme.StatForgeTheme
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -71,8 +73,12 @@ class ComponentLocalizationUiTest {
             }
         }
 
+        val collapsed = composeRule.onNodeWithText("Tampilkan detail").fetchSemanticsNode()
+        assertEquals("Diciutkan", collapsed.config[SemanticsProperties.StateDescription])
         composeRule.onNodeWithText("Tampilkan detail").assertIsDisplayed().performClick()
         composeRule.waitForIdle()
+        val expandedNode = composeRule.onNodeWithText("Sembunyikan detail").fetchSemanticsNode()
+        assertEquals("Diperluas", expandedNode.config[SemanticsProperties.StateDescription])
         composeRule.onNodeWithText("Sembunyikan detail").assertIsDisplayed()
     }
 

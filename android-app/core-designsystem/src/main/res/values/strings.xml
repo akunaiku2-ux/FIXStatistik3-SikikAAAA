@@ -9,6 +9,8 @@
     <string name="statforge_selected_label">Selected · %1$s</string>
     <string name="statforge_show_details">Show details</string>
     <string name="statforge_hide_details">Hide details</string>
+    <string name="statforge_expanded">Expanded</string>
+    <string name="statforge_collapsed">Collapsed</string>
     <string name="statforge_destination_data_studio">Data Studio</string>
     <string name="statforge_destination_analyze_console">Analyze Console</string>
     <string name="statforge_destination_model_canvas">Model Canvas</string>

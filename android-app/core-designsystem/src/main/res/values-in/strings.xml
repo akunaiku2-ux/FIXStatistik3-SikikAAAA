@@ -9,6 +9,8 @@
     <string name="statforge_selected_label">Dipilih · %1$s</string>
     <string name="statforge_show_details">Tampilkan detail</string>
     <string name="statforge_hide_details">Sembunyikan detail</string>
+    <string name="statforge_expanded">Diperluas</string>
+    <string name="statforge_collapsed">Diciutkan</string>
     <string name="statforge_destination_data_studio">Studio Data</string>
     <string name="statforge_destination_analyze_console">Konsol Analisis</string>
     <string name="statforge_destination_model_canvas">Kanvas Model</string>

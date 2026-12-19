@@ -10,6 +10,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.collapse
+import androidx.compose.ui.semantics.expand
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import id.statforge.core.designsystem.R
 import id.statforge.designsystem.theme.LocalStatForgeColors
@@ -42,6 +46,9 @@ fun StatForgeResultCard(
     val typography = LocalStatForgeTypography.current
     val resolvedExpandLabel = expandLabel ?: stringResource(R.string.statforge_show_details)
     val resolvedCollapseLabel = collapseLabel ?: stringResource(R.string.statforge_hide_details)
+    val disclosureStateDescription = stringResource(
+        if (expanded) R.string.statforge_expanded else R.string.statforge_collapsed,
+    )
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = LocalStatForgeShapes.current.large,
@@ -76,6 +83,26 @@ fun StatForgeResultCard(
                 tone = StatForgeButtonTone.TEXT,
                 modifier = Modifier
                     .padding(top = LocalStatForgeSpacing.current.sm)
+                    .semantics {
+                        stateDescription = disclosureStateDescription
+                        if (expanded) {
+                            collapse(
+                                label = resolvedCollapseLabel,
+                                action = {
+                                    onExpandedChange(false)
+                                    true
+                                },
+                            )
+                        } else {
+                            expand(
+                                label = resolvedExpandLabel,
+                                action = {
+                                    onExpandedChange(true)
+                                    true
+                                },
+                            )
+                        }
+                    }
                     .align(Alignment.End),
             )
             if (evidence != null) {
