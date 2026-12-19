@@ -1,6 +1,7 @@
 package id.statforge.designsystem.components
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
@@ -46,6 +47,7 @@ class OverflowUiTest {
                         StatForgeHorizontalNavigation(
                             selectedId = "data-studio",
                             onNavigate = { navigations += it },
+                            modifier = Modifier.fillMaxWidth(),
                             overflowLabel = MoreDestinations,
                         )
                     }
