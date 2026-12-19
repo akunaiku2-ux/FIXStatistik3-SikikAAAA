@@ -1461,3 +1461,45 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   TRACEABILITY
   `c8d00d75f884305e9e54b5ac927fcc05767bd5121a472e669f2754b3387fea24`;
   blockers `da942854c004c7c68d677a090b8497b17f903e980887278c559e90d62920b64a`.
+
+## 2026-12-19T18:13:39Z — A-011: third-Tab RTL host verification
+
+- Commit `c4e94d711fe1f7baea4b84513a7b3aa4c297abf5` menambah empat baris pada
+  `ComponentFocusUiTest.kt` tanpa production source atau metode `@Test` baru.
+  Raw message 642 byte. SHA-256 pesan:
+  `3dbcb6b35662fc45ecd616cf947b9a0de008ffa729a7ad9401394ffc24caa02b`.
+  Raw/hook-copy exact dengan trailer akhir `Agent: app`.
+- Product/debug `50521784192`/job `155888558804` pada exact HEAD tersebut
+  SUCCESS dalam 2m13s. Seluruh delapan raw chunk step 5 dibaca: chunk 0
+  membuktikan `WORKSPACE=product`, `VARIANT=debug`, dan FILTER kosong; chunk 2
+  membuktikan `tabOrderFollowsTaskOrderInRtl PASSED` serta geometri RTL lama;
+  chunk 4 membuktikan test `BUILD SUCCESSFUL in 1m 44s`; chunk 7 membuktikan
+  `:app:packageDebug`, `:app:assembleDebug`, dan `BUILD SUCCESSFUL in 21s`.
+  Artifact nol; warning Robolectric SDK 36/37 versus Java 17 tetap ada.
+- Tab ketiga sekarang menegaskan first focused, second not focused, dan
+  activation callbacks tetap nol pada fixture dua aksi RTL. Ini melengkapi dua
+  langkah sebelumnya hanya sebagai observasi host Robolectric; bukan
+  Direction-key edge wrap/stay, selection-on-focus, restoration, topmost/LIFO,
+  sheet/dialog, keyboard fisik/Switch Access, device, atau assertion
+  absence-of-indicator.
+- Diagnostik Direction/Escape dan focus-entry lama tetap PASSED pada run yang
+  sama; raw Escape tetap `dismissRequests=1 activations=0 menuNodes=0`,
+  sedangkan trigger focus endpoints tidak membuktikan restoration. Source
+  tetap 100 `@Test`/21 file tanpa ignored, bukan XML `100/100`.
+- Guard `50521784308` mempunyai tujuh SUCCESS: ownership `155888554497`,
+  typos `155888554740`, hygiene `155888554808`, EditorConfig `155888554871`,
+  links-local `155888554884`, trusted-ownership `155888554935`, dan
+  contract-schemas `155888554944`. Dua FAIL adalah pr-title `155888554750`
+  dan Markdown `155888554795`; startup `50521780125` mempunyai nol job.
+  Links-local, typos, dan EditorConfig mempunyai zero annotations. Markdown
+  tetap base/head mismatch dan pr-title menamai sepuluh subjek historis tanpa
+  `c4e94d7`; tidak ada full-guard-green claim.
+- A-011 tetap IN_PROGRESS; V-07 tetap PENDING_ANDROID; A-009.1 tetap
+  BLOCKED_EXTERNAL hanya untuk closeout; A-012 s.d. A-040 tetap TODO.
+  B-APP-004 tetap RESOLVED_HOST hanya untuk `ca28395`; seluruh evidence
+  lama/merah append-only tanpa merge/DONE. Prefix sebelum append: JOURNAL
+  `8e0fa289bbc4921c149467586a17d61ff5267bdcf3c11afaf5992c87330fa9da`;
+  LEDGER `47d3332f4fabcf20597a3ba093b9780374777e1078cea6c6673e42bfde685b27`;
+  TRACEABILITY
+  `c8f388176b8bb15ebae706029a19d963e306649d28d47d3e1891946f04732d4e`;
+  blockers `f5b95e5d98073ac3ac0a2013d288bd72a6a3b5dfea673cbfe5d2cb450274ad55`.
