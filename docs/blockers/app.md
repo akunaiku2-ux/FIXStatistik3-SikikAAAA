@@ -123,6 +123,10 @@ menutup blocker device/runtime.
 7. Tiga belas continuation APP-0002 dinormalisasi pada `5f1ec9b`; full lint
     lokal ADR dan changed-line delta keduanya nol temuan. Ini tidak menghapus
     22 temuan JOURNAL lama atau memperbaiki validasi base pada Issue #39.
+8. Guard `50453532957` pada checkpoint focus `b2599c7` masih gagal sebelum lint
+    dengan annotation `checkout merge does not match pull request base and head`
+    pada job Markdown `155676884612`. EditorConfig dan job mutable lain SUCCESS;
+    hasil ini tidak mengubah bukti base atau 22 temuan JOURNAL lama.
 
 ### B-APP-002: Pendekatan yang sudah dicoba
 
@@ -166,9 +170,10 @@ bukti pada Issue #35 serta A-009.1.
 2. Issue #50 comment `7861252158` memuat seluruh SHA/subjek. Loader saat ini
     hanya mengizinkan enam pengecualian PLATFORM, sehingga APP tidak dapat
     menambah pengecualian melalui jalur miliknya.
-3. Guard `50447220356` dan `50447639561` tetap memuat annotation sepuluh SHA
-    yang sama. HEAD lowercase `0620e50` dan `5f1ec9b` tidak muncul; ini bukan
-    pembuktian bahwa range historis telah memenuhi policy.
+3. Guard `50447220356`, `50447639561`, dan `50453532957` tetap memuat annotation
+    sepuluh SHA yang sama. HEAD lowercase `0620e50`, `5f1ec9b`, `c7d77da`,
+    `7691d0b`, dan `b2599c7` tidak muncul; ini bukan pembuktian bahwa range
+    historis telah memenuhi policy. Job terbaru adalah pr-title `155676884654`.
 
 ### B-APP-003: Pendekatan yang sudah dicoba
 

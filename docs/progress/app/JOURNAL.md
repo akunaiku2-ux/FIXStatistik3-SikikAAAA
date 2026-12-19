@@ -627,3 +627,67 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   `fbd3be16a133b0e237fa50203f2836feb26829fb73276ff131cb8bde460da609`;
   blockers
   `8ea45fa90c1e3cf9e43fb6675a19392e8dcb5c61a424bb7e080993502df17de3`.
+
+## 2026-12-19T06:23:30Z — A-011: focus host dan assemble terverifikasi
+
+- Increment focus pada enam file komponen menambahkan indikator dua ring dari
+  `InteractionSource` pemilik kontrol, bukan focus target/semantics/layout/key
+  handler baru. Urutan dari batas luar ke dalam adalah ring 2.dp, gap
+  transparan 1.dp, dan ring 2.dp; center inset luar/dalam 1.dp/4.dp serta lebar
+  terpakai 5.dp. Shape yang sama dengan kontrol dipakai, outline terlalu kecil
+  mengembalikan null, dan `Outline.Generic` ditolak dengan
+  `IllegalArgumentException`.
+- Audit seluruh callback interaktif design-system menemukan button, submit/
+  cancel, split button, filter/issue chip, navigation/profile visible dan menu,
+  serta overflow. Overflow dan submit/cancel mendelegasi ke `StatForgeButton`;
+  card/async state tidak menambah kontrol focusable. Tidak ada kontrol
+  interaktif tanpa wiring yang ditemukan dalam audit source ini.
+- Checkpoint merah `c7d77daf196804be7e146d7c6d58b875b8206a47`, run
+  `50452716930`/job `155674302576`, mengompilasi produksi dan test tetapi
+  melaporkan 82 tes dengan lima kegagalan focus `Focused=false`; kegagalan
+  geometri rounded sebelumnya sudah hilang. Ini bukan hasil lulus.
+- Mengikuti bagian test codelab resmi keyboard-focus Compose, `7691d0b`
+  menetapkan `LocalInputModeManager.requestInputMode(InputMode.Keyboard)` dan
+  opt-in pada wrapper tema test. Full product/debug `50452997045`/job
+  `155675186233` SUCCESS; raw log chunk 0/2/5 membuktikan `FILTER:` kosong,
+  test task design-system, `:app:assembleDebug`, dan dua build SUCCESS. Ini
+  bukti host, bukan perangkat.
+- `b2599c714a20d2a9689ef7da1ee3e0f2cad35536` menambahkan satu tes bahwa generic
+  path ber-bounds cukup besar benar-benar ditolak. Full unfiltered product/debug
+  `50453525808`/job `155676866762` SUCCESS pada SHA tersebut. Raw log chunk 0
+  membuktikan `WORKSPACE=product`, `VARIANT=debug`, dan `FILTER:` kosong;
+  chunk 2 membuktikan compile/test Kotlin serta
+  `:core-designsystem:testDebugUnitTest` dengan `BUILD SUCCESSFUL in 4m 7s`;
+  chunk 5 membuktikan `:app:packageDebug`, `:app:assembleDebug`, dan
+  `BUILD SUCCESSFUL in 30s`.
+- Guard `50453532957` pada `b2599c7`: EditorConfig `155676884659`, ownership
+  `155676884621`, trusted-ownership `155676884336`, typos `155676884641`,
+  hygiene `155676884835`, links-local `155676884679`, dan contract-schemas
+  `155676884582` SUCCESS. Markdown `155676884612` tetap gagal pada base
+  identity; pr-title `155676884654` tetap menolak sepuluh subjek historis yang
+  sama.
+  `c7d77da`, `7691d0b`, dan `b2599c7` tidak masuk annotation tersebut.
+- Inventaris source menjadi 83 metode `@Test` dalam 20 file design-system tanpa
+  `@Ignore`/`@Disabled`. Workflow tidak mengekspor XML per-case, sehingga angka
+  ini bukan hitungan eksekusi XML dan tidak ada klaim warning-free seluruh log.
+- Audit `git log` menemukan regressi ordering trailer terhadap workflow Issue
+  #51 pada enam SHA `54503cf`, `fe458c7`, `8916c80`, `c7d77da`, `7691d0b`, dan
+  `b2599c7`: hook commit-msg menambahkan `Co-authored-by` setelah baris
+  `Agent: app`, sehingga Agent bukan trailer akhir yang terparsing. Issue #51
+  tetap OPEN; defek tidak disembunyikan dan pushed history tidak di-amend/
+  rebase. Checkpoint dokumentasi mengulang workflow issue tersebut: co-author
+  sebelum Agent, hook no-op pada salinan pesan, dan Agent sebagai trailer akhir.
+- Diagnostic lokal memakai library markdownlint `0.42.2`, CLI `0.50.1`, dan
+  konfigurasi `main`: changed-line delta nol pada empat dokumen serta nol
+  temuan pada entri baru. Lint penuh masih memuat utang historis; ini bukan CI
+  Markdown hijau atau pembenaran menulis ulang JOURNAL lama.
+- A-011 tetap IN_PROGRESS; V-07 tetap PENDING_ANDROID untuk keyboard fisik/
+  Switch Access. Tidak ada pixel ring, emulator/device, TalkBack, real touch,
+  runtime dynamic-color/animator, resolved-font/`tnum`, APK inspection, merge,
+  lint repo, guard keseluruhan hijau, atau DONE yang diklaim. Prefix sebelum
+  pembaruan: JOURNAL
+  `3fac592822717072d279bba157edcec9ff65aed8da75a850ba03c4e66843000e`;
+  LEDGER `8b27931382ad0f2234de21eebfa61f636c72e437c780470dbf3022f412d3c915`;
+  TRACEABILITY
+  `bb0eb73c25dcbb379574d5af46d51262c26f98d900f7fcf25edf67835ec5588e`;
+  blockers `27581a8e76f5bddec8dab031ebd7b4c53ae62e999b47fbc640be62bddb9892da`.
