@@ -1,0 +1,19 @@
+[package]
+name = "stat-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "UniFFI surface (A.7.1): cdylib libstatforge.so exposing the StatForge engine."
+
+[lib]
+name = "statforge"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+uniffi.workspace = true
+stat-engine.workspace = true
+stat-data.workspace = true
+stat-lang.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
