@@ -100,7 +100,12 @@ impl Dataset {
                     "label": meta.label,
                     "dtype": dtype_label(col.dtype()),
                     "measure": meta.measure,
-                    "value_labels": meta.value_labels.iter().cloned().collect::<serde_json::Map<String, Value>>(),
+                    "value_labels": meta
+                        .value_labels
+                        .iter()
+                        .cloned()
+                        .map(|(k, v)| (k, Value::String(v)))
+                        .collect::<serde_json::Map<String, Value>>(),
                     "user_missing": meta.user_missing,
                     "n_missing": col.null_count(),
                 })
