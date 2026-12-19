@@ -1,7 +1,11 @@
 """Unit tests for repository hygiene checks."""
 
+import contextlib
+import io
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
@@ -72,6 +76,19 @@ class HygieneTests(unittest.TestCase):
         self.assertEqual(issues, [(2, "possible secret; investigate without posting its value")])
         self.assertNotIn(token.decode("ascii"), str(issues))
         self.assertFalse(hygiene.binary_secret_issues(b"safe\x00data\xff"))
+
+    def test_main_scans_nul_and_invalid_utf8_without_printing_secrets(self):
+        token = ("gh" + "p_" + "b" * 36).encode("ascii")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "binary.dat"
+            path.write_bytes(b"\x00\xff\n" + token)
+            output = io.StringIO()
+            with patch.object(hygiene, "tracked_files", return_value=[str(path)]), \
+                    patch.object(hygiene, "event_commit_issues", return_value=[]), \
+                    contextlib.redirect_stdout(output):
+                self.assertEqual(hygiene.main(), 1)
+            self.assertIn("line=2", output.getvalue())
+            self.assertNotIn(token.decode("ascii"), output.getvalue())
 
     def test_emoji_in_markdown(self):
         self.assertTrue(hygiene.text_issues("docs/x.md", "text " + chr(0x1F680)))

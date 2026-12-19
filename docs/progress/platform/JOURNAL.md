@@ -390,3 +390,8 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   sepenuhnya, termasuk pemeriksaan pola secret. Tambahkan tes yang membangun
   token sintetis dalam memori; perluas pemindaian pola ASCII tanpa mencetak
   nilai. Pemindaian tetap berbasis pola terbatas, bukan audit seluruh secret.
+- [Run 50436436036](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50436436036)
+  lulus tes pemindai dan hygiene terhadap merge ref PR; Markdown dan
+  EditorConfig tetap gagal pada jalur APP/CORE. Tambahkan tes integrasi fungsi
+  utama dengan file sementara ber-NUL dan non-UTF-8 untuk memeriksa pelaporan
+  tanpa membocorkan nilai sintetis, bukan hanya tes helper.
