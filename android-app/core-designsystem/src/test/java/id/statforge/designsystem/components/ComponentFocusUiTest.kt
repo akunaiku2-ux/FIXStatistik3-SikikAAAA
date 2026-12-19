@@ -12,6 +12,7 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ComposeUiTestConfig
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -227,6 +228,20 @@ class ComponentFocusUiTest {
         composeRule.waitForIdle()
         first.assertIsFocused()
 
+        assertDirectionBoundaryContainment(
+            first = first,
+            second = second,
+            start = first,
+            key = Key.DirectionLeft,
+            label = "horizontal-left-boundary",
+        )
+        assertDirectionBoundaryContainment(
+            first = first,
+            second = second,
+            start = second,
+            key = Key.DirectionRight,
+            label = "horizontal-right-boundary",
+        )
         assertEquals(0, navigations.size)
     }
 
@@ -262,6 +277,20 @@ class ComponentFocusUiTest {
         composeRule.waitForIdle()
         first.assertIsFocused()
 
+        assertDirectionBoundaryContainment(
+            first = first,
+            second = second,
+            start = first,
+            key = Key.DirectionUp,
+            label = "vertical-up-boundary",
+        )
+        assertDirectionBoundaryContainment(
+            first = first,
+            second = second,
+            start = second,
+            key = Key.DirectionDown,
+            label = "vertical-down-boundary",
+        )
         assertEquals(0, navigations.size)
     }
 
@@ -297,8 +326,48 @@ class ComponentFocusUiTest {
         composeRule.waitForIdle()
         first.assertIsFocused()
 
+        assertDirectionBoundaryContainment(
+            first = first,
+            second = second,
+            start = first,
+            key = Key.DirectionLeft,
+            label = "profile-left-boundary",
+        )
+        assertDirectionBoundaryContainment(
+            first = first,
+            second = second,
+            start = second,
+            key = Key.DirectionRight,
+            label = "profile-right-boundary",
+        )
         assertEquals(0, selections.size)
     }
+
+    private fun assertDirectionBoundaryContainment(
+        first: SemanticsNodeInteraction,
+        second: SemanticsNodeInteraction,
+        start: SemanticsNodeInteraction,
+        key: Key,
+        label: String,
+    ) {
+        start.requestFocus()
+        composeRule.waitForIdle()
+        start.assertIsFocused()
+        start.performKeyInput { pressKey(key) }
+        composeRule.waitForIdle()
+
+        val firstFocused = first.isFocused()
+        val secondFocused = second.isFocused()
+        val focusedCount = listOf(firstFocused, secondFocused).count { it }
+        val diagnostic =
+            "$label firstFocused=$firstFocused secondFocused=$secondFocused " +
+                "focusedCount=$focusedCount"
+        assertEquals(diagnostic, 1, focusedCount)
+    }
+
+    private fun SemanticsNodeInteraction.isFocused(): Boolean =
+        fetchSemanticsNode().config
+            .getOrElseNullable(SemanticsProperties.Focused) { false }
 
     private companion object {
         const val FirstLabel = "First action"
