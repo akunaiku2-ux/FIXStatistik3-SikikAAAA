@@ -41,7 +41,7 @@ fn all_embedded_samples_load_with_fixed_ids() {
 #[test]
 fn rows_window_paginates_and_encodes_nulls() {
     let frame = DataFrame::new_infer_height(vec![
-        Series::new("a".into(), &[Some(1.0f64), None, 3.0, 4.0]).into(),
+        Series::new("a".into(), &[Some(1.0f64), None, Some(3.0), Some(4.0)]).into(),
         Series::new("b".into(), &["w", "x", "y", "z"]).into(),
     ])
     .expect("frame");
@@ -62,7 +62,7 @@ fn rows_window_paginates_and_encodes_nulls() {
 fn column_profile_reports_missing_unique_and_bins() {
     let frame = DataFrame::new_infer_height(vec![Series::new(
         "x".into(),
-        &[Some(1.0f64), Some(1.0), None, 3.0, 4.0, 5.0],
+        &[Some(1.0f64), Some(1.0), None, Some(3.0), Some(4.0), Some(5.0)],
     ).into()])
     .expect("frame");
     let ds = Dataset::new("ds-2".into(), "crafted".into(), frame);
