@@ -586,3 +586,44 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   TRACEABILITY
   `36e105c4cde0b57c4c6e8ae22312388aecceb22dceb07075cc8c91d388e6f868`;
   blockers `490abe37311196c66b6ec38c38fe79572658ac1c6eb78174117949949816c201`.
+
+## 2026-12-19T05:17:36Z — A-011: EditorConfig Issue #47 terverifikasi
+
+- Checkpoint dokumentasi `0620e5033b851aabd9dd3953df353dbe480b916f` lulus
+  product/debug `50447240417` (job `155657019526`) melalui API. Guard
+  `50447220356` tetap FAILURE hanya pada Markdown base identity dan sepuluh
+  subjek history; enam job lainnya SUCCESS. Artifact kosong, raw log tidak
+  diklaim, dan body PR telah di-refresh melalui GraphQL dengan JSON readback.
+- Audit Issue #47 menemukan mengapa EditorConfig sebelumnya bisa SUCCESS:
+  workflow hanya memeriksa diff base PR...head, sedangkan ADR APP-0002 dan
+  EngineErrorMapperTest berada di luar diff itu. Annotation historis job
+  `155338995021` dan `155580517230` masing-masing memuat sepuluh temuan: lima
+  pada setiap path; job hijau sebelumnya bukan bukti path itu sudah diperiksa.
+- Commit `5f1ec9b6989f246313c80ce75c5b6b30673625af` mengubah hanya whitespace
+  pada dua file: 34 insertions/34 deletions. Tiga belas continuation ADR
+  menjadi empat spasi; 21 baris raw-string Kotlin disentuh, dengan 17 di
+  antaranya sebelumnya tidak berkelipatan empat. Parser independen membuktikan
+  kedua JSON setelah `trimIndent` setara;
+  assertion/nilai fixture tidak berubah. Full lint ADR dan delta Markdown nol.
+- Product/debug `50447638766` (job `155658283521`) SUCCESS melalui API pada
+  `5f1ec9b`, termasuk selected-tests/assemble pada level job. Artifact kosong;
+  tidak ada klaim raw task, warning-free, XML per-case, atau runtime device.
+- Guard `50447639561`: EditorConfig `155658281891` SUCCESS dengan kedua path
+  Issue #47 terbukti masuk diff input. Ownership `155658281794`, trusted-
+  ownership `155658281739`, typos `155658281552`, hygiene `155658281795`, dan
+  links `155658281819` juga SUCCESS. Markdown `155658281728` dan pr-title
+  `155658281909` tetap FAILURE pada policy yang sudah dieskalasikan.
+- Annotation pr-title tetap tepat sepuluh SHA lama; `0620e50` dan `5f1ec9b`
+  tidak ditolak. Issue #47 comment `7861451480` meminta konfirmasi/penutupan
+  untuk scope dua path; issue tidak ditutup sepihak. Tidak ada klaim EditorConfig
+  lokal atau seluruh repo karena binary lokal tidak berhasil dijalankan.
+- A-011 tetap IN_PROGRESS; A-009.1 BLOCKED_EXTERNAL hanya untuk closeout penuh,
+  A-010 DONE, A-012 s.d. A-040 TODO. Tidak ada DONE, merge, device, lint repo,
+  atau quality-gate keseluruhan yang diklaim. Prefix sebelum pembaruan:
+  JOURNAL
+  `005378be42a5858921012fd219c11b13156fcada85f9bd7cc1f213965daaf816`;
+  LEDGER `5a221106a963ad20b5d58b7d0f9ad160b0b0107a3505e7ed0a6aa8de36a8f23f`;
+  TRACEABILITY
+  `fbd3be16a133b0e237fa50203f2836feb26829fb73276ff131cb8bde460da609`;
+  blockers
+  `8ea45fa90c1e3cf9e43fb6675a19392e8dcb5c61a424bb7e080993502df17de3`.

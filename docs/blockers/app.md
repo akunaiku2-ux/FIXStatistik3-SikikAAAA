@@ -49,6 +49,11 @@
 8. Product/debug `50446628691` (job `155655052869`) SUCCESS melalui API pada
     `c7e1b49473b0cf2142868938a156452d2dd11deb`; step selected-tests/assemble
     juga SUCCESS. Artifact kosong dan raw log tidak diklaim telah dibaca.
+9. Product/debug `50447240417` (job `155657019526`) dan `50447638766` (job
+    `155658283521`) SUCCESS melalui API pada `0620e50` dan `5f1ec9b`.
+10. Issue #47: EditorConfig `155658281891` SUCCESS pada guard `50447639561`
+    setelah dua path lama masuk diff dan indentasinya diperbaiki pada `5f1ec9b`.
+    Comment `7861451480` mencatat bukti; ini bukan EditorConfig seluruh repo.
 
 ### Pendekatan yang sudah dicoba
 
@@ -115,6 +120,9 @@ menutup blocker device/runtime.
     `markdownlint 0.42.2` dengan konfigurasi `main` menemukan nol temuan pada
     `docs/blockers/app.md`. Ini diagnostic lokal, bukan CI Markdown yang masih
     terblokir pada validasi base.
+7. Tiga belas continuation APP-0002 dinormalisasi pada `5f1ec9b`; full lint
+    lokal ADR dan changed-line delta keduanya nol temuan. Ini tidak menghapus
+    22 temuan JOURNAL lama atau memperbaiki validasi base pada Issue #39.
 
 ### B-APP-002: Pendekatan yang sudah dicoba
 
@@ -158,6 +166,9 @@ bukti pada Issue #35 serta A-009.1.
 2. Issue #50 comment `7861252158` memuat seluruh SHA/subjek. Loader saat ini
     hanya mengizinkan enam pengecualian PLATFORM, sehingga APP tidak dapat
     menambah pengecualian melalui jalur miliknya.
+3. Guard `50447220356` dan `50447639561` tetap memuat annotation sepuluh SHA
+    yang sama. HEAD lowercase `0620e50` dan `5f1ec9b` tidak muncul; ini bukan
+    pembuktian bahwa range historis telah memenuhi policy.
 
 ### B-APP-003: Pendekatan yang sudah dicoba
 
