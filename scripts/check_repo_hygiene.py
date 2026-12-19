@@ -13,6 +13,8 @@ PRIVATE_KEY = re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----")
 GITHUB_TOKEN = re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9_]{30,}|github_pat_[A-Za-z0-9_]{40,})\b")
 AWS_ACCESS_KEY = re.compile(r"(?<![A-Z0-9])(?:AKIA|ASIA)[A-Z0-9]{16}(?![A-Z0-9])")
 SLACK_TOKEN = re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{20,}\b")
+SECRET_PATTERNS = (PRIVATE_KEY, GITHUB_TOKEN, AWS_ACCESS_KEY, SLACK_TOKEN)
+BINARY_SECRET_PATTERNS = tuple(re.compile(pattern.pattern.encode("ascii")) for pattern in SECRET_PATTERNS)
 TODO_COMMENT = re.compile(r"(?:#|//|/\*|<!--)\s*(?:TODO|FIXME)\b", re.IGNORECASE)
 ISSUE_REF = re.compile(r"(?:#\d+|https://github\.com/[^/\s]+/[^/\s]+/issues/\d+)")
 EMOJI = re.compile("[\U0001f300-\U0001faff\u2600-\u27bf]")
@@ -41,13 +43,21 @@ def path_issues(path, size):
 def text_issues(path, text):
     issues = []
     for number, line in enumerate(text.splitlines(), 1):
-        if any(pattern.search(line) for pattern in (PRIVATE_KEY, GITHUB_TOKEN, AWS_ACCESS_KEY, SLACK_TOKEN)):
+        if any(pattern.search(line) for pattern in SECRET_PATTERNS):
             issues.append((number, "possible secret; investigate without posting its value"))
         if TODO_COMMENT.search(line) and not ISSUE_REF.search(line):
             issues.append((number, "TODO or FIXME comment lacks an issue reference"))
         if EMOJI.search(line):
             issues.append((number, "emoji in tracked text"))
     return issues
+
+
+def binary_secret_issues(data):
+    return [
+        (number, "possible secret; investigate without posting its value")
+        for number, line in enumerate(data.split(b"\n"), 1)
+        if any(pattern.search(line) for pattern in BINARY_SECRET_PATTERNS)
+    ]
 
 
 def commit_issues(message):
@@ -90,13 +100,12 @@ def main():
         for problem in path_issues(name, len(data)):
             print(annotation(name, problem))
             count += 1
-        if b"\0" in data:
-            continue
         try:
-            text = data.decode("utf-8")
+            text = data.decode("utf-8") if b"\0" not in data else None
         except UnicodeDecodeError:
-            continue
-        for line, problem in text_issues(name, text):
+            text = None
+        findings = binary_secret_issues(data) if text is None else text_issues(name, text)
+        for line, problem in findings:
             print(annotation(name, problem, line=line))
             count += 1
     for commit in event_commit_issues():
