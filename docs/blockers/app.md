@@ -20,6 +20,15 @@
    per-case, atau warning-free seluruh log.
 3. `gh api repos/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/permissions` pada 2026-12-19 masih menghasilkan HTTP 403 `Resource not accessible by integration`. Issue #5 dan Issue #8 tetap OPEN.
 4. Autentikasi `gh`, HTTPS push, PR, dan pembacaan run tetap berfungsi. Hambatan yang tersisa adalah toolchain/device lokal serta izin endpoint administrasi Actions, bukan seluruh akses GitHub atau keberadaan workflow.
+5. Checkpoint audit berikutnya memverifikasi assertion font host, KDoc,
+   dan status warna terlokalisasi. Commit
+   `3408bb586e8fe72d1053951186e0c4757e9eb9a2`
+   gagal pada run `50442981570` karena namespace `R` salah; fix
+   `e66dd94e939e51f289f954de17b08532171694ef` mengoreksi dua import. Full
+   unfiltered product/debug `50443201348` (job `155644123531`) dan guard
+   `50443207003` (job `155644138178`) kemudian sukses. Raw log chunk 1
+   membuktikan `FILTER:` kosong, chunk 4 test task/build design-system, dan
+   chunk 6 assemble app. Ini bukti host, bukan device atau jumlah XML per-case.
 
 ### Pendekatan yang sudah dicoba
 

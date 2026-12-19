@@ -448,3 +448,51 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   TRACEABILITY
   `8255b823216523775f9e1d1ca67bc342d8e5bedb5873c68442e8cced64fcca7f`; blockers
   `a297f50349e3a172cf1af812d9b28aeaf3db93a119d31951a983dd58c69f12e3`.
+
+## 2026-12-19T04:29:48Z — A-011: audit font, KDoc, dan status warna
+
+- Dokumentasi `2feb27f7b5cb9e2d5153e3cb4d32dca06f0133af` lulus run `50441743879`
+  (job `155639429140`) dan guard `50441750786` (job `155639445634`). Body PR #46
+  pada checkpoint itu diperbarui melalui GraphQL dengan readback JSON; body akan
+  disegarkan lagi pada HEAD baru.
+- `48c5a553d5a48e33dbd29d52f44696d008787a8e` mengganti copy flag font menjadi
+  assertion langsung terhadap report Robolectric. Run `50442084138` (job
+  `155640559240`) dan guard `50442090846` (job `155640556561`) lulus. Report
+  host tidak men-set flag runtime dan tidak lolos gate; produksi font tidak
+  diubah dan tidak ada klaim `tnum` device.
+- `e8b48aaf21dadb4734238287f26439eb4d57f715` menambah 50 baris KDoc pada
+  sembilan file tanpa perubahan kode; detektor ter-scope menemukan nol deklarasi
+  top-level tanpa KDoc. Run `50442473797` (job `155641793206`) dan guard
+  `50442479282` (job `155641805556`) lulus.
+- `3408bb586e8fe72d1053951186e0c4757e9eb9a2` menambahkan request asal pada
+  `ColorResolution`, status warna English/Indonesia, dan enam tes. Run
+  `50442981570` (job `155643419375`) gagal karena unresolved `R`; raw log
+  menunjukkan namespace import salah. Fix
+  `e66dd94e939e51f289f954de17b08532171694ef` mengoreksi tepat dua import.
+- Full unfiltered product/debug `50443201348` (job `155644123531`) dan guard
+  `50443207003` (job `155644138178`) lulus pada `e66dd94`. Chunk 1 membuktikan
+  `FILTER:` kosong; chunk 4 membuktikan compile/test task design-system dan
+  `BUILD SUCCESSFUL in 2m 9s`; chunk 6 membuktikan `:app:packageDebug`,
+  `:app:assembleDebug`, dan `BUILD SUCCESSFUL in 25s`. Workflow tidak mengekspor
+  XML sehingga tidak ada hitungan per-case. Inventaris source menjadi 71 `@Test`
+  dalam 16 file design-system, nol `@Ignore`/`@Disabled`; ini bukan jumlah XML.
+- Komponen status belum dipasang pada shell atau screen. Lookup platform tetap
+  konservatif untuk high-contrast; copy host bukan bukti device.
+  `positionInRoot` ternyata dipakai pada assertion urutan kartu, bukan import
+  mati. Prompt sudah durable dan tracked pada
+  `docs/agents/app/MASTER_PROMPT.md`, byte-identik dengan lampiran dan salinan
+  `.arena`; tidak perlu membuat CHARTER atau menyalin prompt lagi.
+- Scoped `markdownlint-cli 0.50.1` pada fragmen entri/blocker baru lulus dengan
+  MD013 80 dan pengecualian tabel/kode. MD029 dinonaktifkan hanya pada fragmen
+  item 5; urutan aktual 1–5 diverifikasi terpisah. Ini bukan lint seluruh repo
+  atau JOURNAL history.
+- A-011 tetap IN_PROGRESS; A-009.1 tetap BLOCKED_EXTERNAL hanya untuk closeout
+  penuh, A-010 DONE, dan A-012 s.d. A-040 TODO. Tidak ada emulator/device,
+  rendering pixel, resolved-font/`tnum`, TalkBack, real-touch, dynamic-color
+  runtime, animator perangkat, inspeksi APK, lint seluruh repo, build bridge,
+  merge, atau DONE yang diklaim. Prefix sebelum pembaruan: JOURNAL SHA-256
+  `1e85861404173bb804c9b8bccafc109ba1f383db1e5276e75ee1fade769ca13f`; LEDGER
+  `54e354e00fcae6e8e95650a8cbabece51990f0e78bfef15e752ff3c1a3a83742`;
+  TRACEABILITY
+  `89b6f9b8bb315073102c49a559f5f68be75b9932536a4bc1c4dd6ed5def28e69`; blockers
+  `773ddc5d663aed509fc105da88e25ac41b6639e4e6a545e10b189ec00031de8c`.
