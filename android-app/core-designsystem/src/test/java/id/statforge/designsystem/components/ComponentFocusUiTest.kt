@@ -2,13 +2,16 @@ package id.statforge.designsystem.components
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ComposeUiTestConfig
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -22,11 +25,13 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import id.statforge.designsystem.theme.ColorRequest
 import id.statforge.designsystem.theme.DynamicColorInput
 import id.statforge.designsystem.theme.StatForgeTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -343,6 +348,97 @@ class ComponentFocusUiTest {
         assertEquals(0, selections.size)
     }
 
+    @Test
+    fun tabOrderFollowsTaskOrderInRtl() {
+        val activations = mutableListOf<String>()
+        composeRule.setContent {
+            ComponentFocusTheme {
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                    Row(Modifier.width(480.dp)) {
+                        StatForgeButton(
+                            label = FirstLabel,
+                            onClick = { activations += FirstLabel },
+                        )
+                        StatForgeFilterChip(
+                            label = SecondLabel,
+                            selected = false,
+                            onClick = { activations += SecondLabel },
+                        )
+                    }
+                }
+            }
+        }
+
+        val first = composeRule.onNodeWithText(FirstLabel)
+        val second = composeRule.onNodeWithText(SecondLabel)
+        assertRtlGeometry(first, second, "rtl-tab-geometry")
+        composeRule.onRoot().performKeyInput { pressKey(Key.Tab) }
+        composeRule.waitForIdle()
+        first.assertIsFocused()
+        second.assertIsNotFocused()
+        composeRule.onRoot().performKeyInput { pressKey(Key.Tab) }
+        composeRule.waitForIdle()
+        second.assertIsFocused()
+        first.assertIsNotFocused()
+        assertEquals(0, activations.size)
+    }
+
+    @Test
+    fun horizontalNavigationRtlDirectionKeysFollowVisualOrderWithoutActivation() {
+        val navigations = mutableListOf<String>()
+        val destinations = listOf(
+            StatForgeDestination("first", "First destination"),
+            StatForgeDestination("second", "Second destination"),
+        )
+        composeRule.setContent {
+            ComponentFocusTheme {
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                    Box(Modifier.width(480.dp)) {
+                        StatForgeHorizontalNavigation(
+                            selectedId = "first",
+                            onNavigate = { navigations += it },
+                            destinations = destinations,
+                            overflowLabel = "More destinations",
+                        )
+                    }
+                }
+            }
+        }
+
+        val first = composeRule.onNodeWithTag("destination-item-first")
+        val second = composeRule.onNodeWithTag("destination-item-second")
+        assertRtlInteriorDirectionKeys(first, second, "rtl-horizontal-interior")
+        assertEquals(0, navigations.size)
+    }
+
+    @Test
+    fun profileGroupRtlDirectionKeysFollowVisualOrderWithoutSelection() {
+        val selections = mutableListOf<String>()
+        val profiles = listOf(
+            StatForgeProfileOption("first", "First profile"),
+            StatForgeProfileOption("second", "Second profile"),
+        )
+        composeRule.setContent {
+            ComponentFocusTheme {
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                    Box(Modifier.width(480.dp)) {
+                        StatForgeProfileGroup(
+                            selectedId = "first",
+                            onSelected = { selections += it },
+                            options = profiles,
+                            overflowLabel = "More profiles",
+                        )
+                    }
+                }
+            }
+        }
+
+        val first = composeRule.onNodeWithTag("profile-item-first")
+        val second = composeRule.onNodeWithTag("profile-item-second")
+        assertRtlInteriorDirectionKeys(first, second, "rtl-profile-interior")
+        assertEquals(0, selections.size)
+    }
+
     private fun assertDirectionBoundaryContainment(
         first: SemanticsNodeInteraction,
         second: SemanticsNodeInteraction,
@@ -369,6 +465,53 @@ class ComponentFocusUiTest {
     private fun SemanticsNodeInteraction.isFocused(): Boolean =
         fetchSemanticsNode().config
             .getOrElseNullable(SemanticsProperties.Focused) { false } == true
+
+    private fun assertRtlGeometry(
+        first: SemanticsNodeInteraction,
+        second: SemanticsNodeInteraction,
+        label: String,
+    ): String {
+        val firstNode = first.fetchSemanticsNode()
+        val secondNode = second.fetchSemanticsNode()
+        val firstBounds = firstNode.touchBoundsInRoot
+        val secondBounds = secondNode.touchBoundsInRoot
+        val firstCenterX = (firstBounds.left + firstBounds.right) / 2f
+        val secondCenterX = (secondBounds.left + secondBounds.right) / 2f
+        val diagnostic =
+            "$label layoutDirection=${firstNode.layoutInfo.layoutDirection} " +
+                "firstBounds=$firstBounds secondBounds=$secondBounds " +
+                "firstCenterX=$firstCenterX secondCenterX=$secondCenterX"
+        println("STATFORGE_FOCUS_DIAGNOSTIC $diagnostic")
+        assertEquals(diagnostic, LayoutDirection.Rtl, firstNode.layoutInfo.layoutDirection)
+        assertEquals(diagnostic, LayoutDirection.Rtl, secondNode.layoutInfo.layoutDirection)
+        assertTrue(diagnostic, firstBounds.width > 0f && secondBounds.width > 0f)
+        assertTrue(diagnostic, firstCenterX > secondCenterX)
+        return diagnostic
+    }
+
+    private fun assertRtlInteriorDirectionKeys(
+        first: SemanticsNodeInteraction,
+        second: SemanticsNodeInteraction,
+        label: String,
+    ) {
+        val diagnostic = assertRtlGeometry(first, second, label)
+        first.requestFocus()
+        composeRule.waitForIdle()
+        assertEquals(diagnostic, true, first.isFocused())
+        first.performKeyInput { pressKey(Key.DirectionLeft) }
+        composeRule.waitForIdle()
+        assertEquals("$diagnostic afterLeft", true, second.isFocused())
+        assertEquals("$diagnostic afterLeft", false, first.isFocused())
+        second.performKeyInput { pressKey(Key.DirectionRight) }
+        composeRule.waitForIdle()
+
+        val finalDiagnostic =
+            "$diagnostic finalFirstFocused=${first.isFocused()} " +
+                "finalSecondFocused=${second.isFocused()}"
+        println("STATFORGE_FOCUS_DIAGNOSTIC $finalDiagnostic")
+        assertEquals(finalDiagnostic, true, first.isFocused())
+        assertEquals(finalDiagnostic, false, second.isFocused())
+    }
 
     private companion object {
         const val FirstLabel = "First action"
