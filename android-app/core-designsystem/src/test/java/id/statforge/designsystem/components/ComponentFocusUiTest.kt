@@ -173,6 +173,11 @@ class ComponentFocusUiTest {
 
         assertEquals(listOf("navigation:second", "profile:second"), events)
     }
+
+    private companion object {
+        const val FirstLabel = "First action"
+        const val SecondLabel = "Second action"
+    }
 }
 
 @Composable
