@@ -691,3 +691,46 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   TRACEABILITY
   `bb0eb73c25dcbb379574d5af46d51262c26f98d900f7fcf25edf67835ec5588e`;
   blockers `27581a8e76f5bddec8dab031ebd7b4c53ae62e999b47fbc640be62bddb9892da`.
+
+## 2026-12-19T12:41:28Z — A-011: recovery Git dan probe popup ditarik
+
+- Clone dangkal baru pada base `981bd101` dipulihkan tanpa menimpa karya.
+  Fetch branch yang sama menghasilkan remote `1b42a95`; index sementara
+  menunjukkan nol perbedaan konten workspace dan hanya artefak `image-search/`
+  sebagai ekstra. Setelah base dibuktikan sebagai ancestor, `reset --mixed`
+  memulihkan ref/index tanpa mengubah hash file yang diperiksa. Status kemudian
+  hanya menyisakan `image-search/` untracked. Hash prompt repo tetap 58.799
+  byte/SHA-256 `6d3144434fb1b4b4e1bb2dcf187e356b6bb26259f2b52bfaf60d6d524d1d5a5f`;
+  salinan eksternal lama tidak tersedia sehingga tidak ada `cmp` eksternal baru.
+- Commit `a12352ff3db4cc818c2ede38114487e91deb9492` menambahkan dua probe
+  keyboard untuk vertical-navigation overflow dan profile overflow. Full
+  unfiltered product/debug `50487852545`, job `155783764325`, FAIL: raw log
+  membuktikan `FILTER:` kosong, kompilasi berhasil, 85 tes dengan tepat dua
+  kegagalan pada `assertIsFocused()` item menu (`Focused=false`). Overflow
+  sendiri telah fokus dan menu terbuka, tetapi callback item serta disposal
+  sesudahnya tidak terbukti. Guard `50487858087` mengulang tujuh job SUCCESS
+  serta Markdown/pr-title FAIL pada policy base dan subjek historis yang sama.
+- Commit `5c5c6752a98f9188408b2c9b7ed9e6d4f5e8b632` mencoba mengirim Tab
+  melalui owner item sebelum `requestFocus()`. Full unfiltered run
+  `50488318339`, job `155785195861`, kembali FAIL dengan 85 tes dan dua
+  kegagalan yang sama pada item `Focused=false`. Percobaan ini tidak boleh
+  ditafsirkan sebagai bukti defek produksi maupun keterbatasan eksternal yang
+  sudah teratribusi; owner/input-mode popup Robolectric dan perilaku device
+  belum dipisahkan oleh bukti yang cukup.
+- Checkpoint ini menarik kedua probe dari suite default dan mengembalikan
+  `ComponentFocusUiTest.kt` byte-exact ke blob `1b42a95`; tidak ada `@Ignore`,
+  `@Disabled`, filter, amend, rebase, atau force-push. SHA/run merah tetap
+  tercatat di sini dan pada pushed history. Inventaris kembali 83 `@Test`
+  dalam 20 file sebagai hitungan source, bukan hasil eksekusi baru; product
+  run pada HEAD penarikan masih wajib dibaca sebelum ada klaim hijau.
+- B-APP-004 mencatat gap verifikasi keyboard popup sebagai OPEN, bukan
+  `BLOCKED_EXTERNAL`. A-011 tetap IN_PROGRESS, A-009.1 tetap
+  BLOCKED_EXTERNAL hanya untuk closeout lint, dan A-012 s.d. A-040 TODO.
+  Tidak ada keyboard fisik/Switch Access, TalkBack, device/pixel, runtime
+  animator/dynamic-color, glyph/`tnum`, merge, full-guard-green, atau DONE
+  yang diklaim. Prefix sebelum pembaruan: JOURNAL
+  `43bb6e9d022aa83dcc5969f7429d291fd6d029f4d92f55b023283e623986bd27`;
+  LEDGER `1381f5e9bc4cb768dfbfa17ee6c063ed44b1f93b6d8a881c6611cdf13e7b1b1b`;
+  TRACEABILITY
+  `039cb2a85bd221bf85c9cb7c65b9a5cff83ea263d5f13140098660262761d0ce`;
+  blockers `ef29142a7b89bbec8720ae95e1f2446af44dbe20d00be3455c6785ad05b7d78c`.

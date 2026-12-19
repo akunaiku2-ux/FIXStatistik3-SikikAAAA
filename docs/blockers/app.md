@@ -193,6 +193,55 @@ PLATFORM menetapkan mekanisme transisi untuk range SHA yang telah direview.
 APP mengulang guard pada exact HEAD setelah kebijakan tersedia dan tetap
 memakai subjek lowercase untuk setiap commit baru.
 
+## B-APP-004 — Verifikasi keyboard popup overflow belum valid
+
+- Status: OPEN pada A-011; bukan `BLOCKED_EXTERNAL` karena atribusi host
+  Robolectric versus defek produksi belum dibuktikan.
+- Terdeteksi: 2026-12-19 pada audit focus/overflow A-011.
+
+### B-APP-004: Bukti
+
+1. `a12352ff3db4cc818c2ede38114487e91deb9492` menambahkan dua probe menu.
+   Product/debug `50487852545` (job `155783764325`) menjalankan full
+   unfiltered suite dan gagal pada tepat dua dari 85 tes: item
+   `destination-menu-output-studio` dan `profile-menu-neutral` tetap
+   `Focused=false` setelah `requestFocus()`.
+2. `5c5c6752a98f9188408b2c9b7ed9e6d4f5e8b632` menambahkan injeksi Tab melalui
+   owner item sebelum request focus. Product/debug `50488318339` (job
+   `155785195861`) tetap gagal pada dua tes dan assertion yang sama. Tidak
+   ada callback item atau disposal sesudah assertion yang dapat diklaim.
+3. Kedua probe ditarik dari suite default dan file test dikembalikan
+   byte-exact ke `1b42a95`; tidak ada ignore/disable/filter. SHA, run, dan
+   kegagalan tetap tersedia pada pushed history serta JOURNAL. Inventaris 83
+   `@Test` adalah hitungan source dan membutuhkan run HEAD baru sebelum
+   diklaim sebagai hasil hijau.
+
+### B-APP-004: Pendekatan yang sudah dicoba
+
+- Memfokuskan overflow dengan Enter/Space, membuka menu, melakukan
+  `performScrollTo()`, lalu meminta focus item dan mengaktifkannya dengan key.
+- Mengulang probe dengan Tab melalui node item agar owner popup menerima key
+  sebelum `requestFocus()`; hasil assertion tetap `Focused=false`.
+- Membaca implementasi Material3 yang mendelegasikan item ke `clickable`.
+  Fakta source tersebut tidak cukup untuk menyalahkan produksi atau
+  Robolectric, sehingga tidak ada perubahan komponen produksi berdasarkan
+  spekulasi.
+
+### B-APP-004: Dampak dan batas
+
+Keyboard activation dan disposal menu overflow tetap unverified. Touch
+callback/disposal pada `OverflowUiTest` dan focus control non-popup pada
+checkpoint `b2599c7` tidak boleh dipakai sebagai pengganti bukti popup.
+Penarikan probe bukan penghapusan bukti merah dan bukan tanda A-011 selesai.
+
+### B-APP-004: Kondisi penyelesaian
+
+Menetapkan setup owner/input-mode host yang valid dengan assertion focus dan
+key event pada popup, atau menguji perilaku pada Android/device yang
+tersedia. Jika defek produksi terbukti, perbaiki komponen APP lalu ulang full
+unfiltered product/debug pada exact HEAD. Pertahankan seluruh run merah dan
+jangan menaikkan bukti host menjadi keyboard fisik/Switch Access/TalkBack.
+
 [i5]: https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/5
 [i39]: https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/39
 [i50]: https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/50
