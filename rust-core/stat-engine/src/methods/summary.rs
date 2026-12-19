@@ -208,6 +208,9 @@ pub(crate) fn run(
             .ok_or_else(|| EngineError::invalid_request("slot entries must be column names"))?;
         let (values, n_missing) = numeric_values(ds, name)?;
         let s = stats(&values, n_missing);
+        if s.n >= 2 && s.sd == Some(0.0) {
+            return Err(EngineError::zero_variance(name));
+        }
         if s.n < 3 {
             warnings.push(Warning::new(
                 "W_FEW_OBS",
