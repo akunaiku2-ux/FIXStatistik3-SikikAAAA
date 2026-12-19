@@ -4,12 +4,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -65,5 +67,25 @@ class StatForgeFocusIndicatorTest {
         )
 
         assertNull(outline.insetForStatForgeFocus(4f))
+    }
+
+    @Test
+    fun genericOutlineIsRejectedInsteadOfUsingMisleadingBounds() {
+        val path = Path().apply {
+            moveTo(0f, 0f)
+            lineTo(20f, 0f)
+            lineTo(20f, 20f)
+            close()
+        }
+        val outline = Outline.Generic(path)
+
+        val exception = assertThrows(IllegalArgumentException::class.java) {
+            outline.insetForStatForgeFocus(1f)
+        }
+
+        assertEquals(
+            "StatForge focus indicators require a rectangular or rounded outline",
+            exception.message,
+        )
     }
 }
