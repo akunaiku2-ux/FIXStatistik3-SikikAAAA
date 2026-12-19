@@ -15,7 +15,9 @@ use stat_engine::catalog;
 /// comment, not an expansion.
 fn expand_a8(block: &str) -> Vec<(String, bool)> {
     let mut out: Vec<(String, bool)> = Vec::new();
-    let mut current_prefix = String::new(); // parent prefix incl. trailing '.'
+    // Assigned from the first base cell before any read (definite assignment);
+    // an uninitialized binding keeps clippy's unused_assignments quiet.
+    let mut current_prefix: String;
     for raw in block.lines() {
         let mut line = raw.trim().to_string();
         if line.is_empty() || !line.contains('.') {

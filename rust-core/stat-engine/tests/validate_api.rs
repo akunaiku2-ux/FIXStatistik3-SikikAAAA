@@ -5,8 +5,10 @@ use stat_engine::{parse_request, validate_request_json};
 
 #[test]
 fn list_methods_shape_and_counts() {
-    let v: Value = serde_json::from_str(&stat_engine::catalog::list_methods_json()).unwrap();
-    let methods = v.as_array().unwrap();
+    // list_methods_json() = {"contract": "1.0", "methods": [...]} (A.7.3
+    // response envelope), so the array lives under "methods".
+    let v: Value = stat_engine::catalog::list_methods_json();
+    let methods = v["methods"].as_array().unwrap();
     assert_eq!(methods.len(), 292);
     let mut ids: Vec<&str> = methods.iter().map(|m| m["id"].as_str().unwrap()).collect();
     ids.sort_unstable();
@@ -26,14 +28,14 @@ fn list_methods_shape_and_counts() {
 #[test]
 fn validate_request_reports_unknown_and_planned_methods() {
     let unknown = r#"{"contract":"1.0","method_id":"bogus.id","options":{},"seed":1}"#;
-    let v: Value = serde_json::from_str(&validate_request_json(unknown, None)).unwrap();
+    let v: Value = validate_request_json(unknown, None);
     assert_eq!(v["ok"], false);
     let issues = v["issues"].as_array().unwrap();
     assert_eq!(issues[0]["code"], "E_UNKNOWN_METHOD");
     assert_eq!(issues[0]["severity"], "error");
 
     let planned = r#"{"contract":"1.0","method_id":"general.cfa","options":{},"seed":1}"#;
-    let v: Value = serde_json::from_str(&validate_request_json(planned, None)).unwrap();
+    let v: Value = validate_request_json(planned, None);
     assert_eq!(v["ok"], true, "planned is advisory, not an error: {v}");
     let issues = v["issues"].as_array().unwrap();
     assert_eq!(issues[0]["code"], "I_METHOD_PLANNED");
@@ -41,7 +43,7 @@ fn validate_request_reports_unknown_and_planned_methods() {
 
     let implemented = r#"{"contract":"1.0","method_id":"general.descriptives.summary",
         "roles":{"values":["x"]},"options":{},"seed":1}"#;
-    let v: Value = serde_json::from_str(&validate_request_json(implemented, None)).unwrap();
+    let v: Value = validate_request_json(implemented, None);
     assert_eq!(v["ok"], true);
     assert!(v["issues"].as_array().unwrap().is_empty());
 }
@@ -61,7 +63,7 @@ fn dataset_missing_issue_when_session_lacks_dataset() {
     // The test has no live Dataset, so validate treats dataset_id as missing.
     let req = r#"{"contract":"1.0","method_id":"general.descriptives.summary","dataset_id":"ds-9",
         "roles":{"values":["x"]},"options":{},"seed":1}"#;
-    let v: Value = serde_json::from_str(&validate_request_json(req, None)).unwrap();
+    let v: Value = validate_request_json(req, None);
     assert_eq!(v["ok"], false);
     let codes: Vec<&str> = v["issues"]
         .as_array()

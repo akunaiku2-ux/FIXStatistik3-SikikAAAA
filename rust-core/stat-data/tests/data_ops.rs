@@ -31,7 +31,8 @@ fn all_embedded_samples_load_with_fixed_ids() {
         let (loaded, frame) = load_sample(info.id).expect("sample loads");
         assert_eq!(loaded.id, info.id);
         assert!(frame.height() >= 16, "{} too small", info.id);
-        assert!(frame.width() >= 4, "{} too narrow", info.id);
+        // The narrowest sample is sample.timeseries_finance (3 columns).
+        assert!(frame.width() >= 3, "{} too narrow", info.id);
         assert!(!info.suitable_for.is_empty());
     }
     assert!(matches!(load_sample("sample.missing"), Err(DataError::NotFound)));

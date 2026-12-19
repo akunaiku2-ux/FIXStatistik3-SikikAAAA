@@ -13,7 +13,7 @@ use crate::job::ProgressFn;
 use crate::request::Request;
 use crate::result::{result_envelope, table_block, Warning};
 use stat_data::Dataset;
-use stat_linalg::{lstsq, QrError};
+use stat_linalg::QrError;
 
 use super::{check_cancel, ensure_numeric};
 
@@ -281,7 +281,13 @@ pub(crate) fn run(
         design.push(d);
     }
 
-    let betas = match lstsq(&design, &y) {
+    // One Householder factorization drives the solve, the residual sum of
+    // squares (orthogonal component, no cancellation), and the covariance
+    // step below (never normal equations, B.5).
+    let f = stat_linalg::qr_decompose(&design).map_err(|e| {
+        EngineError::internal(format!("QR factorization failed: {e}"))
+    })?;
+    let betas = match f.solve(&y) {
         Ok(b) => b,
         Err(QrError::RankDeficient { rank, .. }) => {
             return Err(EngineError::singular_matrix(format!(
@@ -297,20 +303,11 @@ pub(crate) fn run(
     report(60, "computing statistics");
     check_cancel(cancel)?;
 
-    // Fitted values and residuals.
-    let mut fitted = vec![0.0f64; n];
-    for row in 0..n {
-        let mut acc = 0.0;
-        for (j, b) in betas.iter().enumerate() {
-            acc += design[row][j] * b;
-        }
-        fitted[row] = acc;
-    }
-    let rss: f64 = y
-        .iter()
-        .zip(&fitted)
-        .map(|(yi, fi)| (yi - fi) * (yi - fi))
-        .sum();
+    // rss from Q^T y: accurate to full precision even when the fit is
+    // nearly exact (fitted-value differences would cancel).
+    let rss = f.residual_ss(&y).map_err(|e| {
+        EngineError::internal(format!("residual computation failed: {e}"))
+    })?;
 
     let centered = intercept;
     let tss: f64 = if centered {
@@ -341,11 +338,8 @@ pub(crate) fn run(
         f64::NAN
     };
 
-    // Var-cov: sigma^2 * (R^T R)^{-1} = sigma^2 * R^{-1} R^{-T}; R comes
-    // from a fresh QR of the design matrix (never normal equations, B.5).
-    let f = stat_linalg::qr_decompose(&design).map_err(|e| {
-        EngineError::internal(format!("re-factorization failed after solve: {e}"))
-    })?;
+    // Var-cov: sigma^2 * (R^T R)^{-1} = sigma^2 * R^{-1} R^{-T} from the
+    // same factorization (never normal equations, B.5).
     if f.rank() < k {
         return Err(EngineError::singular_matrix(format!(
             "rank {} < {k} during covariance step",

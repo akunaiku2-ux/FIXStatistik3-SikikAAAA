@@ -1,5 +1,6 @@
 //! Residual and identity tests for the Householder QR least-squares path.
 
+use proptest::prelude::*;
 use stat_linalg::{lstsq, qr_decompose, QrError};
 
 fn mat(rows: &[&[f64]]) -> Vec<Vec<f64>> {
@@ -86,39 +87,34 @@ fn lstsq_rejects_underdetermined_and_empty() {
     ));
 }
 
-#[test]
-fn proptest_lstsq_meets_normal_equations_on_well_conditioned_systems() {
-    use proptest::prelude::*;
-
-    proptest! {
-        #![proptest_config(ProptestConfig::with_cases(64))]
-        #[test]
-        fn residual_normal_equations_near_zero(
-            entries in prop::collection::vec(-5.0f64..5.0, 48),
-            noise in prop::collection::vec(-1.0f64..1.0, 12),
-        ) {
-            // 12x4 system: columns [1, t, t^2, t^3] plus a seeded perturbation
-            // keeps it well conditioned while exercising generic entries.
-            let mut a = Vec::with_capacity(12);
-            for i in 0..12 {
-                let t = (i as f64 - 5.5) / 5.5;
-                let p = &entries[i * 4..i * 4 + 4];
-                a.push(vec![
-                    1.0 + 1e-3 * p[0],
-                    t + 1e-3 * p[1],
-                    t * t + 1e-3 * p[2],
-                    t * t * t + 1e-3 * p[3],
-                ]);
-            }
-            let b: Vec<f64> = (0..12).map(|i| (i as f64) * 0.5 + noise[i]).collect();
-            let x = lstsq(&a, &b).expect("well-conditioned system solves");
-            prop_assert!(x.iter().all(|v| v.is_finite()));
-            let fitted = matvec(&a, &x);
-            let resid: Vec<f64> = b.iter().zip(&fitted).map(|(bi, fi)| bi - fi).collect();
-            for j in 0..4 {
-                let dot: f64 = a.iter().zip(&resid).map(|(row, r)| row[j] * r).sum();
-                prop_assert!(dot.abs() < 1e-9, "column {j} dot {dot}");
-            }
+proptest! {
+    #![proptest_config(ProptestConfig::with_cases(64))]
+    #[test]
+    fn proptest_lstsq_meets_normal_equations_on_well_conditioned_systems(
+        entries in prop::collection::vec(-5.0f64..5.0, 48),
+        noise in prop::collection::vec(-1.0f64..1.0, 12),
+    ) {
+        // 12x4 system: columns [1, t, t^2, t^3] plus a seeded perturbation
+        // keeps it well conditioned while exercising generic entries.
+        let mut a = Vec::with_capacity(12);
+        for i in 0..12 {
+            let t = (i as f64 - 5.5) / 5.5;
+            let p = &entries[i * 4..i * 4 + 4];
+            a.push(vec![
+                1.0 + 1e-3 * p[0],
+                t + 1e-3 * p[1],
+                t * t + 1e-3 * p[2],
+                t * t * t + 1e-3 * p[3],
+            ]);
+        }
+        let b: Vec<f64> = (0..12).map(|i| (i as f64) * 0.5 + noise[i]).collect();
+        let x = lstsq(&a, &b).expect("well-conditioned system solves");
+        prop_assert!(x.iter().all(|v| v.is_finite()));
+        let fitted = matvec(&a, &x);
+        let resid: Vec<f64> = b.iter().zip(&fitted).map(|(bi, fi)| bi - fi).collect();
+        for j in 0..4 {
+            let dot: f64 = a.iter().zip(&resid).map(|(row, r)| row[j] * r).sum();
+            prop_assert!(dot.abs() < 1e-9, "column {j} dot {dot}");
         }
     }
 }

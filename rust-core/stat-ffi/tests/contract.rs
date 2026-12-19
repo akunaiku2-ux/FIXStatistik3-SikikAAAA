@@ -46,8 +46,9 @@ fn engine_info_shape() {
 
 #[test]
 fn list_methods_shape() {
+    // A.7.3 envelope: {"contract": "1.0", "methods": [...]}.
     let v = parse(&list_methods());
-    let methods = v.as_array().unwrap();
+    let methods = v["methods"].as_array().unwrap();
     assert_eq!(methods.len(), 292);
     let mut statuses = methods
         .iter()
@@ -64,7 +65,12 @@ fn sample_datasets_reference_real_catalog_ids() {
     let samples = v.as_array().unwrap();
     assert_eq!(samples.len(), 4);
     let catalog = parse(&list_methods());
-    let ids: Vec<&str> = catalog.iter().map(|m| m["id"].as_str().unwrap()).collect();
+    let ids: Vec<&str> = catalog["methods"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|m| m["id"].as_str().unwrap())
+        .collect();
     for s in samples {
         assert!(s["id"].as_str().unwrap().starts_with("sample."));
         assert!(s["title_en"].as_str().unwrap().len() > 3);

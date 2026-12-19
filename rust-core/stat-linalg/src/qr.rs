@@ -69,6 +69,66 @@ impl QrFactor {
         (self.rows, self.cols)
     }
 
+    /// Solve `min ||A x - b||_2` from this factorization (Golub & Van Loan
+    /// §5.3): apply `Q^T`, then back-substitute through `R`.
+    ///
+    /// # Errors
+    ///
+    /// [`QrError::Underdetermined`] when `rows < cols`, [`QrError::Empty`]
+    /// when `b` length differs from `rows`, [`QrError::RankDeficient`] when
+    /// the numerical rank is below `cols`.
+    pub fn solve(&self, b: &[f64]) -> Result<Vec<f64>, QrError> {
+        let (rows, cols) = (self.rows, self.cols);
+        if rows < cols {
+            return Err(QrError::Underdetermined { rows, cols });
+        }
+        if b.len() != rows {
+            return Err(QrError::Empty);
+        }
+        if self.rank < cols {
+            return Err(QrError::RankDeficient {
+                rank: self.rank,
+                cols,
+            });
+        }
+        let mut y = b.to_vec();
+        apply_qt(self, &mut y);
+        let mut x = vec![0.0f64; cols];
+        for j in (0..cols).rev() {
+            let mut sum = y[j];
+            for k in (j + 1)..cols {
+                sum -= self.qr[j * cols + k] * x[k];
+            }
+            let diag = self.r_diag[j];
+            if diag == 0.0 {
+                return Err(QrError::RankDeficient {
+                    rank: self.rank,
+                    cols,
+                });
+            }
+            x[j] = sum / diag;
+        }
+        Ok(x)
+    }
+
+    /// Residual sum of squares `||A x - b||^2` for the least-squares solution
+    /// `x = argmin`, computed from the orthogonal component of `Q^T b`
+    /// (entries `cols..rows`). This is numerically far more accurate than
+    /// `sum (b_i - a_i x)^2`, which cancels catastrophically when `|a_i x|`
+    /// dwarfs the residual.
+    ///
+    /// # Errors
+    ///
+    /// [`QrError::Empty`] when `b` length differs from `rows`.
+    pub fn residual_ss(&self, b: &[f64]) -> Result<f64, QrError> {
+        if b.len() != self.rows {
+            return Err(QrError::Empty);
+        }
+        let mut y = b.to_vec();
+        apply_qt(self, &mut y);
+        Ok((self.cols..self.rows).map(|i| y[i] * y[i]).sum())
+    }
+
     /// The upper-triangular factor `R` as a `k x k` matrix (`k =
     /// min(rows, cols)`); entries below the diagonal are zero. The diagonal
     /// comes from [`Self::r_diag`] because packed storage keeps the reflector
@@ -92,14 +152,6 @@ impl QrFactor {
             })
             .collect()
     }
-}
-
-fn column_norm(a: &[Vec<f64>], k: usize, start_row: usize) -> f64 {
-    a.iter()
-        .skip(start_row)
-        .map(|row| row[k] * row[k])
-        .sum::<f64>()
-        .sqrt()
 }
 
 /// Factor `A = Q R` with Householder reflectors; see module docs.
@@ -216,38 +268,5 @@ fn apply_qt(f: &QrFactor, y: &mut [f64]) {
 /// `m < n`, [`QrError::RankDeficient`] when the numerical rank is below `n`.
 pub fn lstsq(a: &[Vec<f64>], b: &[f64]) -> Result<Vec<f64>, QrError> {
     let f = qr_decompose(a)?;
-    let (rows, cols) = (f.rows, f.cols);
-    if rows < cols {
-        return Err(QrError::Underdetermined { rows, cols });
-    }
-    if b.len() != rows {
-        return Err(QrError::Empty);
-    }
-    if f.rank < cols {
-        return Err(QrError::RankDeficient {
-            rank: f.rank,
-            cols,
-        });
-    }
-
-    let mut y = b.to_vec();
-    apply_qt(&f, &mut y);
-
-    // Back-substitution R x = y[0..n].
-    let mut x = vec![0.0f64; cols];
-    for j in (0..cols).rev() {
-        let mut sum = y[j];
-        for k in (j + 1)..cols {
-            sum -= f.qr[j * cols + k] * x[k];
-        }
-        let diag = f.r_diag[j];
-        if diag == 0.0 {
-            return Err(QrError::RankDeficient {
-                rank: f.rank,
-                cols,
-            });
-        }
-        x[j] = sum / diag;
-    }
-    Ok(x)
+    f.solve(b)
 }
