@@ -34,10 +34,10 @@ class EngineErrorMapperTest {
         val human = EngineErrorMapper.fromJson(
             """
             {
-              "code": "E_FUTURE",
-              "message_id": "Pesan masa depan",
-              "message_en": "Future message",
-              "technical": "hidden"
+                "code": "E_FUTURE",
+                "message_id": "Pesan masa depan",
+                "message_en": "Future message",
+                "technical": "hidden"
             }
             """.trimIndent(),
         )
@@ -52,23 +52,23 @@ class EngineErrorMapperTest {
         val human = EngineErrorMapper.fromJson(
             """
             {
-              "code": "E_INVALID_REQUEST",
-              "message_id": "Permintaan tidak valid",
-              "message_en": "Invalid request",
-              "suggested_actions": [
-                {
-                  "action_id": "valid_action",
-                  "label_id": "Aksi valid",
-                  "label_en": "Valid action",
-                  "payload": {}
-                },
-                {
-                  "action_id": "blank_action",
-                  "label_id": "Aksi kosong",
-                  "label_en": "",
-                  "payload": {}
-                }
-              ]
+                "code": "E_INVALID_REQUEST",
+                "message_id": "Permintaan tidak valid",
+                "message_en": "Invalid request",
+                "suggested_actions": [
+                    {
+                        "action_id": "valid_action",
+                        "label_id": "Aksi valid",
+                        "label_en": "Valid action",
+                        "payload": {}
+                    },
+                    {
+                        "action_id": "blank_action",
+                        "label_id": "Aksi kosong",
+                        "label_en": "",
+                        "payload": {}
+                    }
+                ]
             }
             """.trimIndent(),
         )
