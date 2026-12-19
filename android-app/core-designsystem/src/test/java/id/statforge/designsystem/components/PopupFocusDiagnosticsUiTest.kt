@@ -214,6 +214,7 @@ class PopupFocusDiagnosticsUiTest {
             "dismissRequests=$dismissRequests activations=$activations " +
                 "menuNodes=$menuNodes triggerFocusedWhileOpen=$triggerFocusedWhileOpen " +
                 "triggerFocused=$triggerFocused focusEvents=$focusEvents $ownerDiagnostic"
+        println("STATFORGE_FOCUS_DIAGNOSTIC $diagnostic")
         assertEquals(diagnostic, 1, dismissRequests)
         assertEquals(diagnostic, 0, activations)
         assertEquals(diagnostic, 0, menuNodes)
@@ -348,6 +349,9 @@ class PopupFocusDiagnosticsUiTest {
         item.requestFocus()
         composeRule.waitForIdle()
         item.assertIsFocused()
+        val menuNodesWhileOpen = destinationMenuNodeCount()
+        val triggerFocusedWhileOpen = overflow.fetchSemanticsNode().config
+            .getOrElseNullable(SemanticsProperties.Focused) { false }
         val dispatchDiagnostic = item.dispatchEscapeThroughWindowAncestor()
         composeRule.waitForIdle()
 
@@ -355,8 +359,10 @@ class PopupFocusDiagnosticsUiTest {
         val triggerFocused = overflow.fetchSemanticsNode().config
             .getOrElseNullable(SemanticsProperties.Focused) { false }
         val diagnostic =
-            "navigations=$navigations menuNodes=$menuNodes " +
+            "navigations=$navigations menuNodesWhileOpen=$menuNodesWhileOpen " +
+                "menuNodes=$menuNodes triggerFocusedWhileOpen=$triggerFocusedWhileOpen " +
                 "triggerFocused=$triggerFocused $dispatchDiagnostic"
+        println("STATFORGE_FOCUS_DIAGNOSTIC $diagnostic")
         assertEquals(diagnostic, 0, navigations.size)
         assertEquals(diagnostic, 0, menuNodes)
         assertEquals(diagnostic, true, triggerFocused)
@@ -400,6 +406,9 @@ class PopupFocusDiagnosticsUiTest {
         item.requestFocus()
         composeRule.waitForIdle()
         item.assertIsFocused()
+        val menuNodesWhileOpen = profileMenuNodeCount()
+        val triggerFocusedWhileOpen = overflow.fetchSemanticsNode().config
+            .getOrElseNullable(SemanticsProperties.Focused) { false }
         val dispatchDiagnostic = item.dispatchEscapeThroughWindowAncestor()
         composeRule.waitForIdle()
 
@@ -407,8 +416,10 @@ class PopupFocusDiagnosticsUiTest {
         val triggerFocused = overflow.fetchSemanticsNode().config
             .getOrElseNullable(SemanticsProperties.Focused) { false }
         val diagnostic =
-            "selections=$selections menuNodes=$menuNodes " +
+            "selections=$selections menuNodesWhileOpen=$menuNodesWhileOpen " +
+                "menuNodes=$menuNodes triggerFocusedWhileOpen=$triggerFocusedWhileOpen " +
                 "triggerFocused=$triggerFocused $dispatchDiagnostic"
+        println("STATFORGE_FOCUS_DIAGNOSTIC $diagnostic")
         assertEquals(diagnostic, 0, selections.size)
         assertEquals(diagnostic, 0, menuNodes)
         assertEquals(diagnostic, true, triggerFocused)

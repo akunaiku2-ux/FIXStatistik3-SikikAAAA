@@ -362,6 +362,7 @@ class ComponentFocusUiTest {
         val diagnostic =
             "$label firstFocused=$firstFocused secondFocused=$secondFocused " +
                 "focusedCount=$focusedCount"
+        println("STATFORGE_FOCUS_DIAGNOSTIC $diagnostic")
         assertEquals(diagnostic, 1, focusedCount)
     }
 
