@@ -17,6 +17,9 @@ LEGACY_SUBJECTS = {
     "74fa73a56807f94c7285b09fd9c6d6cfdc6293e4": "style(platform): align structured checks with editorconfig",
     "714525bc3663687f5f7baa00896327164af82502": "style(platform): align event fixture indentation",
     "3846e1768615aa0fc5b2f35f39350cd3644a1928": "style(platform): align trusted guard test formatting",
+    "ffe6ee213862174973aa5a56ff4d7f46141198ee": "docs(platform): link audit PR evidence",
+    "58c03712d8c0197b0578ec558e79d269ada8cb91": "ci(platform): recognize statistical and Indonesian terms",
+    "7c54d4819de285f3a98bbe5ca9cce76849c46a4d": "ci(platform): recognize Indonesian vocabulary in spelling checks",
 }
 
 
@@ -32,7 +35,7 @@ def load_exceptions(path=EXCEPTIONS_PATH):
     if not isinstance(exceptions, dict):
         raise ValueError("commit subject exceptions must be an object")
     if set(exceptions) != set(LEGACY_SUBJECTS):
-        raise ValueError("only the three Issue #50 legacy commits may be exempted")
+        raise ValueError("only the six documented Issue #50 legacy commits may be exempted")
     for commit, entry in exceptions.items():
         if not isinstance(commit, str) or not SHA.fullmatch(commit):
             raise ValueError("legacy exception must use a full commit SHA")

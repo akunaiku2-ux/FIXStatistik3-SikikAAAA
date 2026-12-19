@@ -41,7 +41,7 @@ class CommitSubjectTests(unittest.TestCase):
 
     def test_only_recorded_pre_policy_commits_are_exempt(self):
         exceptions = load_exceptions()
-        self.assertEqual(len(exceptions), 3)
+        self.assertEqual(len(exceptions), 6)
         for commit, entry in exceptions.items():
             with self.subTest(commit=commit):
                 self.assertEqual(entry["issue"], 50)
@@ -78,7 +78,7 @@ class CommitSubjectTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "exceptions.json"
             path.write_text(json.dumps(data), encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "only the three Issue #50"):
+            with self.assertRaisesRegex(ValueError, "only the six documented Issue #50"):
                 load_exceptions(path)
 
 

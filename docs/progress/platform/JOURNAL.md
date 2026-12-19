@@ -358,3 +358,23 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   menampilkan pesan commit. Ulangi suite: `qa/ownership` 9/9 dan
   `qa/repo-hygiene` 22/22 lulus; Markdown tetap 0 temuan baru dengan 1.237
   temuan baseline. CI GitHub masih menunggu push.
+
+### Addendum — temuan subjek historis pada branch aktif
+
+- Simulasi payload PR terhadap rentang aktual `origin/main..HEAD` menemukan
+  satu subjek pra-kebijakan lain dengan akronim huruf besar: commit
+  `ffe6ee213862174973aa5a56ff4d7f46141198ee`, `docs(platform): link audit PR evidence`.
+  Riwayat tugas P-003 tidak ditulis ulang; allow-list Issue #50 diperluas dengan
+  SHA dan subjek tetap itu saja. Tiga commit `style(platform)` pada PR #28
+  tetap terpisah dan tidak disentuh. Setelah koreksi lokal, 7 commit diperiksa
+  dan satu pengecualian lama cocok tepat; Actions masih menunggu push.
+
+### Addendum — audit semua subjek PR #28
+
+- Pemindaian read-only pada rentang merge-base `5e9409b` hingga head `8a2364d`
+  memeriksa 107 subjek commit non-merge. Selain tiga `style(platform)`, dua
+  subjek lama memakai kapitalisasi `Indonesian`; keduanya dicatat sebagai
+  pengecualian SHA/subjek tetap Issue #50. Pemeriksaan ulang melaporkan 107
+  commit dan lima pengecualian yang cocok pada rentang PR #28. Subjek keenam
+  adalah commit P-003 branch aktif, di luar rentang itu. Tidak ada perubahan
+  pada PR #28; seluruh subjek lain memenuhi kebijakan lokal.
