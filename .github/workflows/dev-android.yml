@@ -152,3 +152,29 @@ jobs:
           print("Android smoke unit test and APK verified")
           PYTHON
           fi
+      - name: Verify native libraries in product APK/AAB
+        if: inputs.workspace == 'product'
+        env:
+          RUST_CORE_MODE: ${{ inputs.rust_core }}
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          output_root="$GITHUB_WORKSPACE/android-app/app/build/outputs"
+          if [[ ! -d "$output_root" ]]; then
+            echo '::error::Android product output directory is missing.'
+            exit 1
+          fi
+          mapfile -d '' -t artifacts < <(
+            find "$output_root" -type f \
+              \( -iname '*.apk' -o -iname '*.aab' \) -print0
+          )
+          if (( ${#artifacts[@]} == 0 )); then
+            echo '::error::Android product build produced no APK/AAB to verify.'
+            exit 1
+          fi
+          verifier_args=()
+          if [[ "$RUST_CORE_MODE" == present ]]; then
+            verifier_args+=(--require-libs)
+          fi
+          "$GITHUB_WORKSPACE/scripts/verify_elf_alignment.sh" \
+            "${verifier_args[@]}" "${artifacts[@]}"

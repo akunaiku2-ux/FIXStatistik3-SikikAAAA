@@ -843,3 +843,60 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - P-009 kini `DONE`. `rust-core/Cargo.lock` tetap tidak tersedia, sehingga
   parity lockfile tidak diklaim. P-010 tetap terpisah untuk tooling APK/AAB
   yang dapat digunakan ulang dan integrasi CI.
+
+## 2026-12-19 — P-010: mulai verifikasi APK/AAB 16 KB
+
+- Batas tugas dimulai setelah P-009 `DONE`; inspeksi GitHub memastikan tidak
+  ada PR terbuka dari branch Arena saat ini meskipun metadata sesi menyebut
+  `pr_open`. PR #67 dan #68 sudah merged. Branch sesi diselaraskan dengan
+  `main` terbaru `7cdecbc` (PR CORE #69) sebelum pekerjaan baru; perubahan
+  CORE masuk melalui sync, bukan edit PLATFORM.
+- P-003 ditinjau ulang pada batas tugas: Issue #49 tetap `CLOSED`, pengaturan
+  repo masih mengizinkan tiga metode merge, `auto-merge=false`, dan tidak ada
+  Issue terbuka berlabel `blocker`. Jalur administrasi tetap tidak tersedia;
+  P-003 tetap `BLOCKED_EXTERNAL` dan tidak diubah statusnya.
+- Rencana P-010: buat skrip yang memeriksa ELF langsung dan setiap `.so` di
+  APK/AAB, memakai `readelf -lW`/`llvm-readelf` dan menolak semua segmen
+  `LOAD` dengan alignment di bawah `0x4000`. Ekstraksi ZIP memakai nama
+  sementara buatan skrip agar path arsip tidak dapat menulis di luar temp.
+- Tes ditulis lebih dulu dengan pembaca `readelf` tiruan: tepat di batas,
+  di atas/bawah batas, banyak segmen, arsip APK/AAB, arsip tanpa `.so`, ELF
+  malformed, dan kegagalan alat. Integrasi: tes verifier pada `ci-guard` dan
+  pemindaian APK/AAB hasil build produk di `dev-android`; mode Rust hadir
+  mewajibkan setidaknya satu native library, mode tanpa Rust tetap memeriksa
+  semua library yang ada.
+- Validasi lokal: 21 kasus tes self-test verifier lulus. Saya juga membuat
+  `.so` ELF nyata dengan linker lokal: ELF ber-`p_align=0x1000` ditolak,
+  sedangkan ELF dengan empat segmen `LOAD` ber-`p_align=0x4000` diterima baik
+  secara langsung maupun setelah dipaketkan dalam APK. Pemeriksaan lokal lain:
+  `python3 scripts/check_repo_hygiene.py --skip-commit-scan` lulus (tidak ada
+  payload event GitHub lokal), tes `qa/repo-hygiene` 36/36 dan `qa/ownership`
+  9/9 lulus, `scripts/status.sh --check` serta `git diff --check` lulus.
+- Lingkungan lokal diperiksa: `readelf` dan `unzip` tersedia; `java`, `gradle`,
+  `llvm-readelf`, serta variabel/lokasi standar Android SDK/NDK tidak tersedia.
+  Wrapper `android-app/gradlew` ada, tetapi build produk tidak dapat dijalankan
+  tanpa Java/SDK. Bukti artefak produk hanya akan diterima dari Actions.
+
+## 2026-12-19 — P-010: CI verifier dan build produk
+
+- PR #70 pada head `bb72373` menjalankan tes ELF pada job hygiene. Pemeriksaan
+  awal `ci-guard` [50522060369](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50522060369)
+  gagal hanya pada indentasi fixture dua spasi (EditorConfig) dan header
+  tabel tiruan yang tak diperlukan (typos); kedua temuan diperbaiki pada commit
+  `0d52505`. `workflow-lint`/actionlint [50522048030](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50522048030)
+  lulus pada implementasi workflow yang sama.
+- Pada head `0d52505`, `ci-guard` [50522182270](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50522182270),
+  `workflow-lint`/actionlint [50522182254](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50522182254),
+  dan audit PLATFORM [50522182243](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50522182243)
+  lulus. Run `pull_request_target`
+  [50522179667](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50522179667)
+  berakhir `startup_failure`; tidak dipakai sebagai bukti enforcement.
+- Build produk `debug`, `testDebugUnitTest`, dan pemeriksaan paket lulus dalam
+  mode Rust-absent pada [run 50523235795](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50523235795)
+  dan Rust-present pada [run 50523516320](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50523516320),
+  keduanya pada head `0d52505`. Mode present memakai `--require-libs`, sehingga
+  keberhasilan membuktikan setidaknya satu native library ditemukan dan semua
+  library hasil paket lolos. Mode absent tidak mensyaratkan library, namun
+  menjalankan verifier terhadap seluruh APK/AAB.
+- P-010 belum `DONE`: PR #70 masih draft dan belum berada di `main`. Berikutnya
+  selesaikan batas merge, verifikasi Actions pada `main`, lalu baru tandai DONE.
