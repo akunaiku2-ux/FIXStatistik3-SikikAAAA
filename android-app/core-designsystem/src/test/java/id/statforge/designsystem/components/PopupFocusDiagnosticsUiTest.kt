@@ -1,5 +1,6 @@
 package id.statforge.designsystem.components
 
+import android.view.KeyEvent
 import android.view.View
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
@@ -11,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.InputModeManager
 import androidx.compose.ui.input.key.Key
@@ -127,11 +129,13 @@ class PopupFocusDiagnosticsUiTest {
     }
 
     @Test
-    fun rawDropdownMenuEscapeDismissesAndRestoresTriggerFocus() {
+    fun rawDropdownMenuEscapeUsesWindowOwnerAndReportsFocus() {
         val expanded = mutableStateOf(false)
         var activations = 0
         var dismissRequests = 0
+        val focusEvents = mutableListOf<String>()
         composeRule.setContent {
+            parentView = LocalView.current
             StatForgeTheme(
                 request = ColorRequest(),
                 dynamicInput = DynamicColorInput(),
@@ -139,7 +143,9 @@ class PopupFocusDiagnosticsUiTest {
                 Box(Modifier.width(280.dp).height(180.dp)) {
                     Button(
                         onClick = { expanded.value = true },
-                        modifier = Modifier.testTag(RawOverflowTag),
+                        modifier = Modifier
+                            .testTag(RawOverflowTag)
+                            .onFocusChanged { focused -> focusEvents += "trigger:$focused" },
                     ) {
                         Text("Open raw menu")
                     }
@@ -150,8 +156,11 @@ class PopupFocusDiagnosticsUiTest {
                             expanded.value = false
                         },
                     ) {
+                        popupView = LocalView.current
                         DropdownMenuItem(
-                            modifier = Modifier.testTag(RawItemTag),
+                            modifier = Modifier
+                                .testTag(RawItemTag)
+                                .onFocusChanged { focused -> focusEvents += "item:$focused" },
                             text = { Text("Raw item") },
                             onClick = {
                                 activations++
@@ -177,7 +186,23 @@ class PopupFocusDiagnosticsUiTest {
         item.requestFocus()
         composeRule.waitForIdle()
         item.assertIsFocused()
-        item.performKeyInput { pressKey(Key.Escape) }
+        val triggerFocusedWhileOpen = overflow.fetchSemanticsNode().config
+            .getOrElseNullable(SemanticsProperties.Focused) { false }
+        var ownerDiagnostic = ""
+        composeRule.runOnIdle {
+            val hierarchy = generateSequence(popupView) { view -> view.parent as? View }.toList()
+            val windowView = hierarchy.last()
+            val keyState = windowView.keyDispatcherState
+            val downEvent = KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_ESCAPE)
+            val upEvent = KeyEvent(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_ESCAPE)
+            val downResult = windowView.dispatchKeyEvent(downEvent)
+            val tracking = keyState?.isTracking(upEvent)
+            val upResult = windowView.dispatchKeyEvent(upEvent)
+            ownerDiagnostic =
+                "hierarchy=${hierarchy.joinToString(">") { it.javaClass.name }} " +
+                    "keyStateNull=${keyState == null} downResult=$downResult " +
+                    "tracking=$tracking upResult=$upResult upCanceled=${upEvent.isCanceled}"
+        }
         composeRule.waitForIdle()
 
         val menuNodes = composeRule.onAllNodesWithTag(RawItemTag).fetchSemanticsNodes().size
@@ -185,7 +210,8 @@ class PopupFocusDiagnosticsUiTest {
             .getOrElseNullable(SemanticsProperties.Focused) { false }
         val diagnostic =
             "dismissRequests=$dismissRequests activations=$activations " +
-                "menuNodes=$menuNodes triggerFocused=$triggerFocused"
+                "menuNodes=$menuNodes triggerFocusedWhileOpen=$triggerFocusedWhileOpen " +
+                "triggerFocused=$triggerFocused focusEvents=$focusEvents $ownerDiagnostic"
         assertEquals(diagnostic, 1, dismissRequests)
         assertEquals(diagnostic, 0, activations)
         assertEquals(diagnostic, 0, menuNodes)

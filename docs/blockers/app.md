@@ -321,6 +321,22 @@ memakai subjek lowercase untuk setiap commit baru.
     assertion dismissal/nol callback/node menu nol/focus trigger. Inventaris
     source sementara menjadi 91 `@Test`/21 file tanpa ignored; hasil
     exact-HEAD belum diklaim dan produksi tidak berubah.
+15. Exact HEAD `8cd2fe8d519eaa1a87d369f27e1eec6853bb2065` product/debug
+    `50502277326` job `155828044987` dengan FILTER kosong gagal tepat satu dari
+    91 test pada `rawDropdownMenuEscapeDismissesAndRestoresTriggerFocus`:
+    `dismissRequests=0 activations=0 menuNodes=1 triggerFocused=true`.
+    Assertion dismissal mengharapkan satu dan menerima nol; compile test Kotlin
+    berhasil, build FAIL dalam 1m55s, assemble tidak tercapai. Unduhan log awal
+    EOF/nol byte bukan bukti penyebab; raw endpoint resmi per-step akhirnya
+    terbaca. Source ter-pin menunjukkan dispatcher memakai
+    `semanticsNode.root`, sedangkan handler Escape pada `PopupLayout`; owner
+    child/window dan keyDispatcherState Robolectric belum teratribusi. Nilai
+    trigger focused saat menu terbuka tidak membuktikan transisi restoration.
+    Refinement test-only berikutnya mengirim Escape ke view teratas dan merekam
+    hierarki/dispatch/`onFocusChanged`, tanpa perubahan produksi/input-mode
+    workaround dan tanpa menghapus hasil merah; hasilnya belum diklaim.
+    Guard `50502274974` tujuh SUCCESS/dua FAIL policy; startup `50502271828`
+    nol job. Source count tetap 91 `@Test`/21 file tanpa ignored, bukan XML.
 
 ### B-APP-004: Pendekatan yang sudah dicoba
 
@@ -345,6 +361,14 @@ mengubah batas ini. Touch callback/disposal dan focus non-popup tetap bukti
 terpisah. Penarikan/
 penggantian probe bukan penghapusan bukti merah. Tidak ada keyboard fisik/
 Switch Access/TalkBack/device, pixel ring, atau A-011 DONE yang diklaim.
+
+Pembaruan 2026-12-19T15:06:52Z: run merah `50502277326` menegaskan kontrol raw
+Escape belum lulus; refinement owner injeksi berikutnya belum mempunyai hasil
+dan tidak mengubah batas historis di atas. Kontrak V-07 juga menuntut
+restoration setelah sheet/dialog, Escape hanya pada topmost transient layer,
+dan validasi keyboard fisik/Switch Access. Audit production saat ini menemukan
+DropdownMenu tetapi belum komponen sheet/dialog StatForge, sehingga kontrol
+menu raw tidak dapat menutup acceptance tersebut.
 
 ### B-APP-004: Kondisi penyelesaian
 

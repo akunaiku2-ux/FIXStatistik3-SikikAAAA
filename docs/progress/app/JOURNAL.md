@@ -1038,3 +1038,59 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   TRACEABILITY
   `2d7adeaf588c4f248eb6e114d460627ff6df218fab813a324caac6456d9a7747`;
   blockers `eba191a6d05a3849f3c274d9dfa57725e7718ce48dc114a227d1d1fc292cf45c`.
+
+## 2026-12-19T15:06:52Z — A-011: hasil merah Escape dan isolasi owner
+
+- Exact HEAD `8cd2fe8d519eaa1a87d369f27e1eec6853bb2065` menjalankan
+  product/debug `50502277326`, job `155828044987`, dengan FILTER kosong.
+  Percobaan `gh run view --log-failed` dan unduhan langsung mengalami EOF/nol
+  byte sehingga bukan bukti penyebab. Endpoint resmi per-step kemudian
+  memberi redirect baru; chunk 0/1/2 berhasil dibaca tanpa menyimpan URL
+  signed di repository. Log membuktikan compile test Kotlin dan eksekusi
+  `:core-designsystem:testDebugUnitTest`, lalu tepat satu kegagalan dari 91
+  test: `rawDropdownMenuEscapeDismissesAndRestoresTriggerFocus` dengan
+  `dismissRequests=0 activations=0 menuNodes=1 triggerFocused=true`.
+  Assertion pertama mengharapkan satu dismissal tetapi menerima nol. Build
+  FAIL dalam 1m55s; assemble tidak tercapai. Ini adalah hasil merah yang
+  dipertahankan, bukan klaim defek produksi atau keyboard fisik.
+- Guard `50502274974` pada HEAD yang sama mempunyai tujuh SUCCESS: hygiene
+  `155828032843`, EditorConfig `155828033060`, ownership `155828033069`,
+  contract-schemas `155828033094`, typos `155828033106`, links-local
+  `155828033128`, dan trusted-ownership `155828033227`. Markdown
+  `155828033049` tetap base/head mismatch; pr-title `155828033105` tetap
+  tepat sepuluh subjek historis tanpa `8cd2fe8`. Startup `50502271828`
+  berstatus startup_failure dengan nol job.
+- Source test ter-pin menunjukkan `performKeyInput` membuat dispatcher dari
+  `semanticsNode.root`, dan dispatcher Android memanggil
+  `root.view.dispatchKeyEvent`. Handler Escape berada pada `PopupLayout`.
+  Test instrumentasi resmi Compose UI memakai
+  `UiDevice.pressKeyCode(KEYCODE_ESCAPE)`, bukan asumsi bahwa child
+  `LocalView` selalu merupakan owner window. Hierarki view dan
+  `keyDispatcherState` pada Robolectric belum direkam oleh test merah awal,
+  sehingga owner kegagalan belum teratribusi. Nilai `triggerFocused=true`
+  sementara menu masih terbuka juga membuktikan bahwa endpoint semantics saja
+  tidak cukup untuk mengklaim transisi restoration.
+- Checkpoint test-only berikutnya mempertahankan metode diagnostik dalam
+  history tetapi mengganti injeksinya: merekam hierarki dari `LocalView`,
+  mengirim down/up Escape ke view teratas, serta memuat kelas view, nullability
+  key state, hasil dispatch, tracking, cancellation, focus sebelum/sesudah,
+  dan event `onFocusChanged`. Assertion dismissal/nol callback/node menu
+  nol/final trigger focus dipertahankan. Tidak ada perubahan produksi atau
+  input-mode workaround; hasil refinement belum diklaim.
+- Kontrak V-07 secara eksplisit menamai restoration setelah sheet/dialog.
+  Audit production saat ini menemukan DropdownMenu tetapi belum komponen
+  sheet/dialog StatForge. Diagnostik menu raw hanya mengukur status focus dan
+  eventnya; ia tidak menutup acceptance restoration sheet/dialog, Escape
+  topmost berlapis, arrow-group, external keyboard, atau Switch Access.
+- Inventaris tetap 91 `@Test` dalam 21 file tanpa `@Ignore`/`@Disabled`
+  karena refinement mengganti satu metode, bukan menambah test. B-APP-004
+  tetap RESOLVED_HOST hanya untuk bukti focus/Enter/Space/callback/disposal
+  pada `ca28395`; Escape dan cakupan V-07 lain tetap terbuka. A-011 tetap
+  IN_PROGRESS, A-009.1 BLOCKED_EXTERNAL hanya untuk closeout lint, A-012
+  s.d. A-040 TODO, dan PR #46 OPEN/non-draft tanpa merge/DONE. Prefix pada
+  pushed HEAD sebelum pembaruan: JOURNAL
+  `94f0a892233b3570a5c3fc5f2bec543ac99c90b8221db6a7690504af82154980`;
+  LEDGER `d5de60351b3209b350f3e1e59812e3e296b5fb9220bd3bba3237b8a0c3a04c1f`;
+  TRACEABILITY
+  `89cea2fdecb38d9b9868c7c972e382c85c563e1e5d212372beb6ae3c0f72bde4`;
+  blockers `696ce1e145fd0e03aefe4cdb0026e3c8aa450912c43bd1a364d2a4e2d94deb9e`.
