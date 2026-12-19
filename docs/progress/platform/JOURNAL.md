@@ -359,3 +359,11 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   tetap gagal Markdown dan EditorConfig; check lain lulus. Temuan CORE baru
   dilaporkan pada #36, temuan APP EditorConfig dikonfirmasi pada #47. Deskripsi
   PR diperbarui; belum ada klaim seluruh CI lulus ataupun merge P-006.
+
+## P-006 — keamanan anotasi
+
+- [Run 50423993420](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50423993420)
+  selesai: typos lulus; Markdown dan EditorConfig tetap gagal. Audit mandiri
+  menemukan nama file tidak tepercaya dicetak langsung sebagai properti anotasi
+  GitHub Actions pada pemeriksa hygiene. Rencana: tes karakter spesial, lalu
+  escape properti dan pesan agar nama file tidak dapat menyuntik perintah log.

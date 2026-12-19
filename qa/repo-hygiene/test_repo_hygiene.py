@@ -15,6 +15,19 @@ class HygieneTests(unittest.TestCase):
                 self.assertTrue(hygiene.path_issues(path, 10))
         self.assertFalse(hygiene.path_issues("docs/temporary-design.md", 10))
 
+    def test_annotation_escapes_untrusted_path_and_message(self):
+        path = "docs/odd%,name:part\n::warning::fake.md"
+        message = "possible issue%\r\n::warning::fake"
+        annotation = hygiene.annotation(path, message, line=7)
+        self.assertEqual(
+            annotation,
+            "::error file=docs/odd%25%2Cname%3Apart%0A::warning::fake.md,line=7"
+            "::possible issue%25%0D%0A::warning::fake",
+        )
+        self.assertEqual(len(annotation.splitlines()), 1)
+        self.assertEqual(hygiene.annotation("a.bak", "bad path"),
+                         "::error file=a.bak::bad path")
+
     def test_oversize_file(self):
         self.assertTrue(hygiene.path_issues("data.txt", hygiene.MAX_FILE_SIZE + 1))
         self.assertFalse(hygiene.path_issues("data.txt", hygiene.MAX_FILE_SIZE))
