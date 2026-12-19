@@ -945,3 +945,49 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   TRACEABILITY
   `184a696bf6d06ad2385411fe66760370234890c527c1906fb4e7cd0b5a6aa8c1`;
   blockers `b20999168fd4cf110c2b31c31b7baee650716b976938c209793b20b5258887e7`.
+
+## 2026-12-19T14:53:12Z — A-011: keyboard popup host dan assemble lulus
+
+- Product/debug `50500971728`, job `155824020189`, pada exact HEAD
+  `ca28395842fe3cf112ea34ed12681785b97ac050` selesai SUCCESS. Raw chunk 0
+  membuktikan `WORKSPACE: product`, `VARIANT: debug`, dan `FILTER:` kosong.
+  Raw chunk 2 membuktikan `:core-designsystem:compileDebugUnitTestKotlin`
+  dan `:core-designsystem:testDebugUnitTest` tereksekusi dengan
+  `BUILD SUCCESSFUL in 2m 20s`; chunk 5 membuktikan `:app:packageDebug`,
+  `:app:assembleDebug`, dan `BUILD SUCCESSFUL in 32s`. Ini bukan hasil dari
+  SHA sebelumnya dan bukan klaim XML per-case.
+- Pada lingkup host Robolectric, konfigurasi Keyboard sekarang diterapkan
+  melalui `ComposeUiTestConfig`, bukan request manual selama komposisi.
+  Assertion source pada kontrol raw serta dua overflow StatForge memverifikasi
+  mode/focus overflow dan item, pembukaan dengan Enter/Space, aktivasi item
+  dengan key yang berlawanan, callback tepat satu kali, serta disposal menu
+  melalui node count nol. Vertical overflow menghasilkan `output-studio`
+  melalui Space setelah dibuka dengan Enter; profile overflow menghasilkan
+  `neutral` melalui Enter setelah dibuka dengan Space. Kontrol raw juga
+  memeriksa popup Keyboard dan callback/disposal. Task Gradle yang sukses
+  menjadi bukti eksekusi suite host; workflow tidak mengekspor XML sehingga
+  tidak ada klaim `90/90` atau hasil device/keyboard fisik.
+- B-APP-004 berubah menjadi RESOLVED_HOST karena kondisi host pada blocker
+  tersebut terpenuhi pada SHA ini. Tidak ada production input-mode workaround
+  atau perubahan file produksi/build pada checkpoint test-only tersebut.
+  Validasi emulator/device, keyboard fisik/Switch Access, TalkBack, pixel ring,
+  runtime animator/dynamic-color, dan resolved-font/`tnum` tetap terbuka di
+  bawah B-APP-001 serta tugas masing-masing. A-011 tetap IN_PROGRESS.
+- Guard `50500971040` pada SHA sama selesai FAILURE dengan tujuh job SUCCESS:
+  trusted-ownership `155824014422`, hygiene `155824014464`, ownership
+  `155824014334`, typos `155824014391`, EditorConfig `155824014419`,
+  links-local `155824014471`, dan contract-schemas `155824014401`. Markdown
+  `155824014384` masih gagal pada checkout merge/base-head mismatch; pr-title
+  `155824014161` masih memuat tepat sepuluh subjek historis dan tidak memuat
+  `ca28395`. Startup `50500967888` berstatus startup_failure dengan nol job;
+  penyebabnya tidak direka. PR #46 tetap OPEN, non-draft, UNSTABLE, dengan head
+  `ca28395`; tidak ada merge, full-guard-green, lint repo, atau DONE.
+- Readback lokal dan `ls-remote` sama-sama menunjuk `ca28395`; status hanya
+  menyisakan `image-search/` untracked yang tidak di-stage. Inventaris source
+  tetap 90 `@Test` dalam 21 file tanpa `@Ignore`/`@Disabled`, bukan hitungan
+  XML. Prefix pada pushed HEAD sebelum pembaruan: JOURNAL
+  `07cad93aaed0542d7d262c91f73c401595568ebf6eb4ca9ce030508347488235`;
+  LEDGER `623cc3e5b3d1cab8d2293d7147477f189ff09e520ab2c1cfd60a6535894f25ae`;
+  TRACEABILITY
+  `e56ab567232118bdf0c80e9610cd41eefddcd463641bf93ab85ececf1b5b9f9f`;
+  blockers `588e152c38ffaea92b530a5492cfc4c213b38030b2c569c76836ccb0802d0287`.

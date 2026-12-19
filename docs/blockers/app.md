@@ -58,6 +58,11 @@
     dan `50490112631` masing-masing berstatus `startup_failure` dengan
     `total_count=0` job. Ketiganya tidak mempunyai step/log job yang dapat
     diklaim lulus; policy Actions untuk `pull_request_target` tetap terbuka.
+12. Product/debug `50500971728` job `155824020189` pada exact HEAD `ca28395`
+    SUCCESS dengan raw FILTER kosong, test design-system build 2m 20s, serta
+    package/assemble app build 32s. Startup `50500967888` pada SHA yang sama
+    tetap `startup_failure` dengan nol job. Hasil host ini tidak menutup
+    toolchain/device lokal atau administrasi Actions dan bukan XML per-case.
 
 ### Pendekatan yang sudah dicoba
 
@@ -135,6 +140,10 @@ menutup blocker device/runtime.
     pada Markdown `155821570643` plus exit code umum. EditorConfig
     `155821570669` dan enam job lain SUCCESS; ini bukan lint penuh hijau
     dan tidak mengubah checkpoint transisi yang masih menunggu PLATFORM.
+10. Guard `50500971040` pada `ca28395` mengulang base/head mismatch pada
+    Markdown `155824014384`. EditorConfig `155824014419` dan enam job mutable
+    lain SUCCESS. Changed-line check lokal tetap diperlukan untuk memisahkan
+    temuan baru dari baseline; hasil guard ini bukan lint penuh hijau.
 
 ### B-APP-002: Pendekatan yang sudah dicoba
 
@@ -185,6 +194,10 @@ bukti pada Issue #35 serta A-009.1.
 4. Pr-title `155821570770` pada guard `50500179758` masih menolak sepuluh SHA
     historis yang sama. Subject lowercase `06ae2e9` tidak muncul dalam
     annotation; history tetap tidak di-rewrite dan quality gate belum hijau.
+5. Pr-title `155824014161` pada guard `50500971040` masih menolak sepuluh SHA
+    historis yang sama pada exact HEAD `ca28395`. Subject lowercase `ca28395`
+    tidak muncul dalam annotation; history tetap tidak di-rewrite dan quality
+    gate belum hijau.
 
 ### B-APP-003: Pendekatan yang sudah dicoba
 
@@ -204,11 +217,11 @@ PLATFORM menetapkan mekanisme transisi untuk range SHA yang telah direview.
 APP mengulang guard pada exact HEAD setelah kebijakan tersedia dan tetap
 memakai subjek lowercase untuk setiap commit baru.
 
-## B-APP-004 — Verifikasi keyboard popup overflow belum valid
+## B-APP-004 — Verifikasi keyboard popup overflow pada host Robolectric
 
-- Status: OPEN pada A-011; owner host Robolectric telah teratribusi melalui
-  kontrol A/B, tetapi verifikasi StatForge dengan konfigurasi baru belum
-  dijalankan.
+- Status: RESOLVED_HOST pada exact HEAD `ca28395`; validasi emulator/device,
+  keyboard fisik/Switch Access, dan TalkBack tetap terbuka di B-APP-001 serta
+  tugas masing-masing. A-011 tetap IN_PROGRESS.
 - Terdeteksi: 2026-12-19 pada audit focus/overflow A-011.
 
 ### B-APP-004: Bukti
@@ -286,6 +299,18 @@ memakai subjek lowercase untuk setiap commit baru.
     satu raw menu tanpa request manual dan dua overflow StatForge sampai
     aktivasi/disposal. Inventaris source menjadi 90 `@Test`/21 file tanpa
     ignored; produksi/build tidak berubah dan hasil exact-HEAD belum diklaim.
+13. Product/debug `50500971728` job `155824020189` pada exact HEAD
+    `ca28395842fe3cf112ea34ed12681785b97ac050` SUCCESS. Raw chunk 0/2/5
+    membuktikan FILTER kosong, compile/test design-system build 2m 20s, serta
+    package/assemble app build 32s. Assertion host pada vertical overflow
+    memverifikasi focus overflow/item, Enter untuk membuka, Space untuk
+    mengaktifkan `output-studio` tepat satu kali, dan node menu nol setelah
+    disposal. Profile overflow memverifikasi Space untuk membuka, Enter untuk
+    mengaktifkan `neutral` tepat satu kali, serta disposal. Kontrol raw juga
+    memverifikasi popup Keyboard, focus, aktivasi, callback, dan disposal.
+    Ini memenuhi kondisi host blocker tanpa production workaround; workflow
+    tidak mengekspor XML sehingga inventaris 90 `@Test`/21 file tetap source
+    count, bukan klaim `90/90` atau hasil keyboard fisik/device.
 
 ### B-APP-004: Pendekatan yang sudah dicoba
 
@@ -300,21 +325,22 @@ memakai subjek lowercase untuk setiap commit baru.
 
 ### B-APP-004: Dampak dan batas
 
-Keyboard activation dan disposal menu overflow StatForge tetap unverified pada
-checkpoint terbaru. Kontrol raw popup-local pada run `50500178711` lulus sampai
-Space/callback/disposal, tetapi tidak boleh dipakai sebagai pengganti komponen
-StatForge atau keyboard fisik/device. Touch callback/disposal pada
-`OverflowUiTest` dan focus control non-popup pada checkpoint `b2599c7` juga
-bukan pengganti bukti popup. Penarikan/penggantian probe bukan penghapusan
-bukti merah dan bukan tanda A-011 selesai.
+Keyboard focus, activation, callback, dan disposal menu overflow StatForge
+terverifikasi pada host Robolectric exact HEAD `ca28395` melalui run
+`50500971728`. Hasil ini menggantikan status unverified sebelumnya hanya untuk
+lingkup host; kontrol raw tidak dipakai sebagai pengganti komponen StatForge.
+Touch callback/disposal dan focus non-popup tetap bukti terpisah. Penarikan/
+penggantian probe bukan penghapusan bukti merah. Tidak ada keyboard fisik/
+Switch Access/TalkBack/device, pixel ring, atau A-011 DONE yang diklaim.
 
 ### B-APP-004: Kondisi penyelesaian
 
-Menetapkan setup owner/input-mode host yang valid dengan assertion focus dan
-key event pada popup, atau menguji perilaku pada Android/device yang
-tersedia. Jika defek produksi terbukti, perbaiki komponen APP lalu ulang full
-unfiltered product/debug pada exact HEAD. Pertahankan seluruh run merah dan
-jangan menaikkan bukti host menjadi keyboard fisik/Switch Access/TalkBack.
+Kondisi host telah terpenuhi dengan konfigurasi owner/input-mode yang valid,
+assertion focus/key event pada popup, serta full unfiltered product/debug dan
+assemble pada exact HEAD. Jika defek produksi baru terbukti, perbaiki komponen
+APP lalu ulang full unfiltered product/debug pada exact HEAD baru. Pertahankan
+seluruh run merah. Validasi Android/device yang tersedia tetap dilacak pada
+B-APP-001 dan tugas runtime/accessibility, bukan ditutup oleh status host ini.
 
 [i5]: https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/5
 [i39]: https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/39
