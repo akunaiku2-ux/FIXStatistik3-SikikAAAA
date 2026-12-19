@@ -297,3 +297,32 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   Issue #49 akan ditutup setelah bukti ini masuk ke `main`.
 - Catatan audit dikirim sebagai draft [PR #58](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/58).
   P-005 tetap `DONE` melalui PR #55/#56 dan tidak diubah oleh audit P-003.
+
+## 2026-12-19 — P-003 merged; P-006 dimulai
+
+- [PR #58](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/58)
+  squash-merged sebagai `775f67826ddec92ecf3fa78c9b6046e7ba530561`.
+  Ownership PR [50439501601](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50439501601),
+  audit PR [50439501615](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50439501615),
+  dan main audit [50439554055](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50439554055)
+  lulus. GraphQL readback sesudah merge: squash `true`, merge commit `true`,
+  rebase `true`, auto-merge `false`, auto-delete `false`; tak ada setting
+  berubah. Issue #49 ditutup setelah bukti main tersedia. P-003 tetap
+  `BLOCKED_EXTERNAL`; P-005 tetap `DONE` melalui #55/#56.
+- P-006 sekarang satu-satunya tugas `IN_PROGRESS`. Audit mencakup Issue #39
+  (Markdown: prompt verbatim dikecualikan; JOURNAL append-only; MD013 80
+  untuk prosa, tabel/kode dikecualikan; MD034/060/024 aktif), #48 (trusted
+  base guard belum terbukti pada event target nyata), dan #50 (jangan tulis
+  ulang tiga commit `style(platform)` pada PR lama; tegakkan kebijakan untuk
+  commit baru). Tidak ada perubahan pada branch milik agen lain.
+- PR #28 pada branch Arena lama tetap open/conflicting; check `markdown` dan
+  `editorconfig` gagal atas temuan yang sudah ada. Tidak pindah atau push ke
+  branch itu. Implementasi P-006 akan dibuat pada branch sesi aktif ini,
+  memakai baseline/diff-aware checks agar temuan lama milik agen lain tidak
+  menghalangi lint baru, sambil tetap menolak temuan baru dan perubahan
+  riwayat JOURNAL.
+- Rencana: tambahkan pemeriksa A.12 untuk pola objektif, ukuran/secret,
+  Conventional Commit PR title dan commit subject, typos, EditorConfig,
+  Markdown/tautan, parsing data terstruktur; tulis tes unit/regresi; verifikasi
+  alat dan checksum; jalankan CI via GitHub Actions. Jangan menyatakan semua
+  sejarah bersih atau trusted server enforcement lulus tanpa event bukti.
