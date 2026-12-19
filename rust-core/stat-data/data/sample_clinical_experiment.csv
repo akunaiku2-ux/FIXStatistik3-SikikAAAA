@@ -1,0 +1,17 @@
+patient_id,group,baseline,outcome
+1,control,12.4,13.1
+2,control,11.8,12.5
+3,control,13.2,13.0
+4,control,10.9,11.7
+5,control,12.0,12.8
+6,control,11.5,11.9
+7,control,13.6,14.0
+8,control,12.7,13.3
+9,treatment,12.2,10.4
+10,treatment,11.9,9.8
+11,treatment,13.1,11.2
+12,treatment,12.5,10.1
+13,treatment,11.7,9.5
+14,treatment,13.4,11.8
+15,treatment,12.8,10.6
+16,treatment,12.1,10.0
