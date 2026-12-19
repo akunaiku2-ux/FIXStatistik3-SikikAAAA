@@ -13,6 +13,7 @@ enum class StatForgeElevationLevel(val elevation: Dp) {
     Level4(12.dp),
 }
 
+/** Maps only custom StatForge surfaces to tonal containers; Material defaults remain untouched. */
 fun StatForgeElevationLevel.containerColor(colors: ResolvedColors): Color {
     val scheme = colors.colorScheme
     return when (this) {

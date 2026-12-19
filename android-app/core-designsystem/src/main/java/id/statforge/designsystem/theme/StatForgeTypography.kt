@@ -81,7 +81,10 @@ private fun textStyle(
 fun StatForgeTypography.numeric(large: Boolean = false): TextStyle =
     if (large) numericLarge else numeric
 
+/** Exercises digits, Latin, mathematical signs, and Greek fallback glyphs on a real runtime. */
 const val DEFAULT_FONT_PROBE_SAMPLE = "0123456789AaZz−+,.%±=≈∞βχ²"
+
+/** Allows only floating-point noise in digit advances; glyph and runtime gates remain separate. */
 const val DIGIT_ADVANCE_TOLERANCE_PX = 0.01f
 
 /** Expected probe input; the interface is implemented by the Android runtime probe, not JVM fakes. */
@@ -89,6 +92,10 @@ interface FontFeatureProbe {
     fun verify(style: TextStyle, sample: String = DEFAULT_FONT_PROBE_SAMPLE): FontFeatureReport
 }
 
+/**
+ * Combines measured advances/glyph results with an explicit runtime flag.
+ * Host tests must assert that flag directly rather than copying it to force a passing report.
+ */
 data class FontFeatureReport(
     val family: FontFamily,
     val featureSettings: String?,

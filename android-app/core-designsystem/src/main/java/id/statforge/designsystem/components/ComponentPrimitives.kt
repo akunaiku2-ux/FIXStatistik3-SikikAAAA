@@ -51,6 +51,7 @@ data class StatForgeActionPolicy(val busy: Boolean, val cancelSupported: Boolean
     val showsCancel: Boolean get() = busy && cancelSupported
 }
 
+/** Shared action semantics prevent individual button families from inventing local color roles. */
 enum class StatForgeButtonTone {
     PRIMARY,
     SECONDARY,
@@ -58,6 +59,10 @@ enum class StatForgeButtonTone {
     TEXT,
 }
 
+/**
+ * Applies StatForge tokens and effective touch bounds while the caller supplies a real action.
+ * Labels wrap instead of being truncated to preserve localized content.
+ */
 @Composable
 fun StatForgeButton(
     label: String,
@@ -135,6 +140,10 @@ fun StatForgeButton(
     }
 }
 
+/**
+ * Blocks duplicate submission while busy and exposes cancel only when a real callback exists.
+ * Busy visuals never substitute for the callback guard in the submission policy.
+ */
 @Composable
 fun StatForgeSubmitButton(
     label: String,
@@ -263,6 +272,10 @@ fun StatForgeSplitButton(
     )
 }
 
+/**
+ * Uses selected state, a leading symbol, tokens, and effective touch bounds together.
+ * The visual selected state cannot be represented by color alone.
+ */
 @Composable
 fun StatForgeFilterChip(
     label: String,

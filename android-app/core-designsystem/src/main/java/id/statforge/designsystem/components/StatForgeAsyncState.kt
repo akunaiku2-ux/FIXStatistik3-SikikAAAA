@@ -32,6 +32,10 @@ enum class StatForgeAsyncStatus(val symbol: String) {
     ENGINE_UNAVAILABLE("!"),
 }
 
+/**
+ * Presents an explicit async state without inferring meaning from color alone.
+ * Only status copy joins the polite live region, not progress ticks or action labels.
+ */
 @Composable
 fun StatForgeAsyncStatePanel(
     status: StatForgeAsyncStatus,

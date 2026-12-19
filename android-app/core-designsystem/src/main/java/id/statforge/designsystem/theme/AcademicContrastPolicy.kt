@@ -272,6 +272,7 @@ object AcademicContrastPolicy {
         )
 }
 
+/** Preserves both focus-ring ratios on one ground so neither candidate is hidden by selection. */
 data class FocusGroundReport(
     val ground: String,
     val innerRatio: Double,
@@ -280,6 +281,7 @@ data class FocusGroundReport(
     val bestRatio: Double get() = maxOf(innerRatio, outerRatio)
 }
 
+/** Similar-series ratios are diagnostics, never proof that color alone encodes statistical meaning. */
 data class SeriesContrastDiagnostic(
     val firstSeries: Int,
     val secondSeries: Int,

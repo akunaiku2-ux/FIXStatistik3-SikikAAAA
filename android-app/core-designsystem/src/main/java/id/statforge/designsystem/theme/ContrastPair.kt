@@ -14,6 +14,7 @@ data class ContrastPair(
     val passes: Boolean get() = ratio >= minimum
 }
 
+/** Groups requirements by provenance; membership never lowers the pair's explicit threshold. */
 enum class ContrastFamily {
     BASELINE,
     SUPPLEMENTAL_MATERIAL,

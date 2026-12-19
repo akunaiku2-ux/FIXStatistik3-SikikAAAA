@@ -22,12 +22,14 @@ data class DynamicColorInput(
     val isHighContrast: Boolean = false,
 )
 
+/** Distinguishes accepted sources from fallback so preference status is not inferred from color. */
 enum class ResolvedColorSource {
     ACADEMIC,
     DYNAMIC,
     ACADEMIC_FALLBACK,
 }
 
+/** Records why a requested source was not honored; NONE is reserved for an accepted source. */
 enum class ColorFallbackReason {
     NONE,
     DYNAMIC_UNSUPPORTED,

@@ -4,12 +4,14 @@ import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.snap
 import androidx.compose.material3.MotionScheme
 
+/** Selects system-following, forced-reduced, or explicitly requested full-motion behavior. */
 enum class StatForgeMotionPreference {
     SYSTEM,
     REDUCED,
     FULL,
 }
 
+/** Resolves against the current system value on every call instead of capturing it once. */
 fun StatForgeMotionPreference.isReduced(systemReduced: Boolean): Boolean = when (this) {
     StatForgeMotionPreference.SYSTEM -> systemReduced
     StatForgeMotionPreference.REDUCED -> true
