@@ -380,6 +380,10 @@ class ComponentFocusUiTest {
         composeRule.waitForIdle()
         second.assertIsFocused()
         first.assertIsNotFocused()
+        composeRule.onRoot().performKeyInput { pressKey(Key.Tab) }
+        composeRule.waitForIdle()
+        first.assertIsFocused()
+        second.assertIsNotFocused()
         assertEquals(0, activations.size)
     }
 
