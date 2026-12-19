@@ -512,3 +512,21 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   terbuka karena `pull_request_target` [run 50449443878](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50449443878)
   gagal saat startup tanpa check; ini bukan bukti enforcement. PR #28 tetap
   read-only, tanpa klaim proteksi branch sisi server.
+
+## 2026-12-19 — P-008 dimulai
+
+- P-007 telah tercatat `DONE` di `main` melalui PR #63; P-008 menjadi tugas
+  serial berikutnya. Branch aktif Arena dipertahankan dan disinkronkan dengan
+  merge commit terbaru `main`, tanpa membuka branch baru.
+- P-008 menurunkan kontrak JSON Schema dari Bagian A.7.3–A.7.6. Charter tetap
+  sumber normatif; skema harus mencakup DatasetInfo/RowsWindow, request/result,
+  katalog metode, hasil `validate_request`, dan galat manusiawi tanpa
+  mengklaim ekspor katalog produk yang belum ada.
+- Rencana uji dahulu: periksa validitas meta-schema, uji payload positif dan
+  negatif untuk bentuk inti/varian blok, lalu jalankan suite dari GitHub Actions.
+  Semua artefak dibatasi ke `contracts/v1/`, `qa/contract-tests/`, dan jalur
+  CI PLATFORM; tidak menyentuh kode CORE atau APP.
+- Audit batas awal: Issue `for:platform` #5/#8/#26/#39/#48/#50 masih terbuka;
+  tidak ada file request baru dari CORE/APP. P-003 tetap `BLOCKED_EXTERNAL`;
+  Issue #48 tetap terbuka tanpa klaim enforcement target-event atau branch
+  protection sisi server.
