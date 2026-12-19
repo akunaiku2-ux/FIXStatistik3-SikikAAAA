@@ -23,6 +23,7 @@ import id.statforge.designsystem.theme.ResolvedColors
 enum class StatForgeAsyncStatus(val symbol: String) {
     INITIAL_LOADING("…"),
     REFRESHING("↻"),
+    SUCCESS("✓"),
     EMPTY("0"),
     NO_MATCH("?"),
     ERROR("!"),
@@ -118,13 +119,15 @@ fun StatForgeStaleContent(
     }
 }
 
-private fun statusColors(
+internal fun statusColors(
     status: StatForgeAsyncStatus,
     colors: ResolvedColors,
 ): Pair<Color, Color> {
     val scheme = colors.colorScheme
     val ext = colors.extensions
     return when (status) {
+        StatForgeAsyncStatus.SUCCESS
+        -> ext.successContainer to ext.onSuccessContainer
         StatForgeAsyncStatus.INITIAL_LOADING,
         StatForgeAsyncStatus.REFRESHING
         -> scheme.primaryContainer to scheme.onPrimaryContainer

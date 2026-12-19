@@ -71,6 +71,31 @@ class ComponentSemanticsUiTest {
     }
 
     @Test
+    fun asyncSuccessHasNonColorConfirmationAndUsableNextAction() {
+        var opened = 0
+        composeRule.setContent {
+            ComponentSemanticsTheme {
+                StatForgeAsyncStatePanel(
+                    status = StatForgeAsyncStatus.SUCCESS,
+                    title = "Analysis complete",
+                    message = "Review the result and method reference",
+                    actionLabel = "Open result",
+                    onAction = { opened++ },
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("✓ Analysis complete").assertIsDisplayed()
+        composeRule.onNodeWithText("Review the result and method reference").assertIsDisplayed()
+        val action = composeRule.onNodeWithText("Open result")
+        action.assertIsDisplayed()
+        assertTouchTarget(action)
+        action.performClick()
+        composeRule.waitForIdle()
+        assertEquals(1, opened)
+    }
+
+    @Test
     fun asyncProgressStaysOutsidePoliteStatusAnnouncement() {
         composeRule.setContent {
             ComponentSemanticsTheme {

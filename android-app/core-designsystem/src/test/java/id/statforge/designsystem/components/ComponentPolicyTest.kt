@@ -1,5 +1,8 @@
 package id.statforge.designsystem.components
 
+import id.statforge.designsystem.theme.AcademicContrastPolicy
+import id.statforge.designsystem.theme.AcademicPalette
+import id.statforge.designsystem.theme.ColorContrast
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -58,9 +61,24 @@ class ComponentPolicyTest {
 
     @Test
     fun everyAsyncStateHasAnExplicitNonColorSymbol() {
-        assertEquals(10, StatForgeAsyncStatus.entries.size)
+        assertEquals(11, StatForgeAsyncStatus.entries.size)
         StatForgeAsyncStatus.entries.forEach { status ->
             assertTrue(status.symbol.isNotBlank())
+        }
+    }
+
+    @Test
+    fun everyAsyncStateUsesAnEnumeratedReadableForegroundAndGround() {
+        listOf(AcademicPalette.light, AcademicPalette.dark, AcademicPalette.amoled).forEach { colors ->
+            assertTrue(AcademicContrastPolicy.failures(colors).isEmpty())
+            StatForgeAsyncStatus.entries.forEach { status ->
+                val (ground, foreground) = statusColors(status, colors)
+                val ratio = ColorContrast.ratio(foreground, ground)
+                assertTrue(
+                    "${status.name} foreground/ground must pass 4.5:1, actual=$ratio",
+                    ratio >= ColorContrast.NORMAL_TEXT,
+                )
+            }
         }
     }
 }
