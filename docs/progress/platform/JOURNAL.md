@@ -411,3 +411,10 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - Lanjut serial pada P-003: telaah alternatif yang benar-benar berbeda dan
   dokumentasikan hasilnya, tanpa mengulangi variasi REST/CLI sebagai bukti
   independen, meminta kredensial, atau mengklaim pengaturan sudah berubah.
+- Pengaturan dibaca ulang: squash, merge, rebase diizinkan; auto-merge dan
+  penghapusan branch otomatis nonaktif; ruleset kosong dan main tidak diproteksi.
+  Dokumentasi GitHub menjelaskan alternatif merge queue, tetapi itu tidak
+  mengaktifkan pengaturan repo, membutuhkan aturan server, dan penggunaan
+  `--auto` dilarang lingkungan. Catat sebagai penelitian, bukan upaya yang
+  dibesar-besarkan. [Run 50436770913](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50436770913)
+  lulus check lain; Markdown dan EditorConfig tetap gagal pada APP/CORE.
