@@ -101,6 +101,34 @@ class ComponentFocusUiTest {
     }
 
     @Test
+    fun splitButtonKeepsIndependentKeyboardActions() {
+        val events = mutableListOf<String>()
+        composeRule.setContent {
+            ComponentFocusTheme {
+                StatForgeSplitButton(
+                    leadingLabel = FirstLabel,
+                    onLeadingClick = { events += FirstLabel },
+                    trailingLabel = SecondLabel,
+                    onTrailingClick = { events += SecondLabel },
+                )
+            }
+        }
+
+        val leading = composeRule.onNodeWithText(FirstLabel)
+        leading.requestFocus()
+        leading.assertIsFocused()
+        leading.performKeyInput { pressKey(Key.Enter) }
+        composeRule.waitForIdle()
+        val trailing = composeRule.onNodeWithText(SecondLabel)
+        trailing.requestFocus()
+        trailing.assertIsFocused()
+        trailing.performKeyInput { pressKey(Key.Spacebar) }
+        composeRule.waitForIdle()
+
+        assertEquals(listOf(FirstLabel, SecondLabel), events)
+    }
+
+    @Test
     fun navigationAndProfileActionsKeepKeyboardCallbacks() {
         val events = mutableListOf<String>()
         val destinations = listOf(

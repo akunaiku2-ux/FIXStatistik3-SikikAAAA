@@ -1,6 +1,7 @@
 package id.statforge.designsystem.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -18,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -110,13 +112,21 @@ fun StatForgeButton(
             overflow = TextOverflow.Visible,
         )
     }
-    val buttonModifier = modifier.minimumInteractiveComponentSize()
+    val interactionSource = remember { MutableInteractionSource() }
+    val buttonModifier = modifier
+        .minimumInteractiveComponentSize()
+        .statForgeFocusIndicator(
+            interactionSource = interactionSource,
+            shape = shapes.medium,
+            enabled = enabled,
+        )
     when (tone) {
         StatForgeButtonTone.TEXT -> TextButton(
             onClick = onClick,
             modifier = buttonModifier,
             enabled = enabled,
             shape = shapes.medium,
+            interactionSource = interactionSource,
             colors = buttonColors,
             contentPadding = PaddingValues(
                 horizontal = LocalStatForgeSpacing.current.lg,
@@ -130,6 +140,7 @@ fun StatForgeButton(
                 modifier = buttonModifier,
                 enabled = enabled,
                 shape = shapes.medium,
+                interactionSource = interactionSource,
                 colors = buttonColors,
                 contentPadding = PaddingValues(
                     horizontal = LocalStatForgeSpacing.current.lg,
@@ -236,12 +247,20 @@ fun StatForgeSplitButton(
     val shapes = LocalStatForgeShapes.current
     val leadingShape = shapes.connected(index = 0, count = 2)
     val trailingShape = shapes.connected(index = 1, count = 2)
+    val leadingInteractionSource = remember { MutableInteractionSource() }
+    val trailingInteractionSource = remember { MutableInteractionSource() }
     SplitButtonLayout(
         leadingButton = {
             SplitButtonDefaults.LeadingButton(
                 onClick = onLeadingClick,
+                modifier = Modifier.statForgeFocusIndicator(
+                    interactionSource = leadingInteractionSource,
+                    shape = leadingShape,
+                    enabled = enabled,
+                ),
                 enabled = enabled,
                 shapes = SplitButtonShapes(leadingShape, leadingShape, null),
+                interactionSource = leadingInteractionSource,
                 colors = splitButtonLeadingColors(resolvedColors),
                 contentPadding = PaddingValues(
                     horizontal = LocalStatForgeSpacing.current.md,
@@ -254,8 +273,14 @@ fun StatForgeSplitButton(
         trailingButton = {
             SplitButtonDefaults.TrailingButton(
                 onClick = onTrailingClick,
+                modifier = Modifier.statForgeFocusIndicator(
+                    interactionSource = trailingInteractionSource,
+                    shape = trailingShape,
+                    enabled = enabled,
+                ),
                 enabled = enabled,
                 shapes = SplitButtonShapes(trailingShape, trailingShape, null),
+                interactionSource = trailingInteractionSource,
                 colors = splitButtonTrailingColors(resolvedColors),
                 elevation = null,
                 border = splitButtonBorder(resolvedColors, enabled),
@@ -288,18 +313,27 @@ fun StatForgeFilterChip(
     val scheme = colors.colorScheme
     val ext = colors.extensions
     val typography = LocalStatForgeTypography.current
+    val shape = LocalStatForgeShapes.current.small
+    val interactionSource = remember { MutableInteractionSource() }
     FilterChip(
         selected = selected,
         onClick = onClick,
         label = {
             Text(label, style = typography.labelSmall, softWrap = true, overflow = TextOverflow.Visible)
         },
-        modifier = modifier.minimumInteractiveComponentSize(),
+        modifier = modifier
+            .minimumInteractiveComponentSize()
+            .statForgeFocusIndicator(
+                interactionSource = interactionSource,
+                shape = shape,
+                enabled = enabled,
+            ),
         enabled = enabled,
+        interactionSource = interactionSource,
         leadingIcon = {
             StatForgeSelectionIndicator(selected = selected)
         },
-        shape = LocalStatForgeShapes.current.small,
+        shape = shape,
         border = filterChipBorder(colors, enabled, selected),
         colors = FilterChipDefaults.filterChipColors(
             containerColor = scheme.surfaceContainer,
@@ -333,13 +367,22 @@ fun StatForgeIssueChip(
     val ext = colors.extensions
     val container = if (isError) scheme.errorContainer else ext.warningContainer
     val content = if (isError) scheme.onErrorContainer else ext.onWarningContainer
+    val shape = LocalStatForgeShapes.current.small
+    val interactionSource = remember { MutableInteractionSource() }
     AssistChip(
         onClick = onClick,
         label = { Text(label, style = LocalStatForgeTypography.current.labelSmall, softWrap = true) },
-        modifier = modifier.minimumInteractiveComponentSize(),
+        modifier = modifier
+            .minimumInteractiveComponentSize()
+            .statForgeFocusIndicator(
+                interactionSource = interactionSource,
+                shape = shape,
+                enabled = enabled,
+            ),
         enabled = enabled,
+        interactionSource = interactionSource,
         leadingIcon = { Text(symbol, style = LocalStatForgeTypography.current.labelSmall) },
-        shape = LocalStatForgeShapes.current.small,
+        shape = shape,
         border = assistChipBorder(colors, enabled),
         colors = AssistChipDefaults.assistChipColors(
             containerColor = container,

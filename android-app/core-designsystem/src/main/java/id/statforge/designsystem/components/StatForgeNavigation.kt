@@ -1,6 +1,7 @@
 package id.statforge.designsystem.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -17,6 +18,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalFloatingToolbar
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -166,8 +168,15 @@ private fun AppBarScope.addDestinationItems(
                 )
             },
             menuContent = { menuState ->
+                val interactionSource = remember { MutableInteractionSource() }
                 DropdownMenuItem(
-                    modifier = Modifier.testTag("destination-menu-${destination.id}"),
+                    modifier = Modifier
+                        .testTag("destination-menu-${destination.id}")
+                        .statForgeFocusIndicator(
+                            interactionSource = interactionSource,
+                            shape = LocalStatForgeShapes.current.square,
+                        ),
+                    interactionSource = interactionSource,
                     text = {
                         Text(
                             text = navigationLabel(destination, selected),
@@ -193,12 +202,23 @@ private fun NavigationItem(
     onClick: () -> Unit,
 ) {
     val colors = LocalStatForgeColors.current.colorScheme
+    val shape = LocalStatForgeShapes.current.pill
+    val interactionSource = remember { MutableInteractionSource() }
     Row(
         modifier = Modifier
             .minimumInteractiveComponentSize()
-            .clip(LocalStatForgeShapes.current.pill)
+            .clip(shape)
             .background(if (selected) colors.primaryContainer else colors.surfaceContainer)
-            .selectable(selected = selected, onClick = onClick, role = Role.Tab)
+            .selectable(
+                selected = selected,
+                onClick = onClick,
+                role = Role.Tab,
+                interactionSource = interactionSource,
+            )
+            .statForgeFocusIndicator(
+                interactionSource = interactionSource,
+                shape = shape,
+            )
             .testTag("destination-item-${destination.id}")
             .padding(
                 horizontal = LocalStatForgeSpacing.current.sm,

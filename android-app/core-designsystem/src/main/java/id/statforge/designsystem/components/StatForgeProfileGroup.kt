@@ -1,6 +1,7 @@
 package id.statforge.designsystem.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -10,6 +11,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -94,8 +96,15 @@ fun StatForgeProfileGroup(
                     )
                 },
                 menuContent = { menuState ->
+                    val interactionSource = remember { MutableInteractionSource() }
                     DropdownMenuItem(
-                        modifier = Modifier.testTag("profile-menu-${option.id}"),
+                        modifier = Modifier
+                            .testTag("profile-menu-${option.id}")
+                            .statForgeFocusIndicator(
+                                interactionSource = interactionSource,
+                                shape = LocalStatForgeShapes.current.square,
+                            ),
+                        interactionSource = interactionSource,
                         text = {
                             Text(
                                 profileLabel(option, selected),
@@ -131,6 +140,7 @@ private fun ProfileChoice(
 ) {
     val colors = LocalStatForgeColors.current.colorScheme
     val typography = LocalStatForgeTypography.current
+    val interactionSource = remember { MutableInteractionSource() }
     Row(
         modifier = Modifier
             .minimumInteractiveComponentSize()
@@ -140,6 +150,11 @@ private fun ProfileChoice(
                 selected = selected,
                 onClick = onClick,
                 role = Role.RadioButton,
+                interactionSource = interactionSource,
+            )
+            .statForgeFocusIndicator(
+                interactionSource = interactionSource,
+                shape = shape,
             )
             .testTag("profile-item-$id")
             .padding(
