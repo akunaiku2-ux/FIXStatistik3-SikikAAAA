@@ -496,3 +496,49 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   TRACEABILITY
   `89b6f9b8bb315073102c49a559f5f68be75b9932536a4bc1c4dd6ed5def28e69`; blockers
   `773ddc5d663aed509fc105da88e25ac41b6639e4e6a545e10b189ec00031de8c`.
+
+## 2026-12-19T04:41:13Z — A-011: chart theme dan audit kompatibilitas warna
+
+- Checkpoint dokumentasi `da16efa0f8fd1f14d8993fe6fce43381d570cfa1` memuat empat
+  dokumen, 60 insertions/3 deletions, hook no-op, dan trailer akhir
+  `Agent: app`. Product/debug run `50443785955` (job `155646008532`)
+  serta guard `50443790809` (job `155646018256`) berstatus SUCCESS melalui API
+  pada SHA persis tersebut.
+  Raw log checkpoint ini tidak diklaim telah dibaca.
+- `ace82ef3182556307d7bdbd12f35f01f9d0d2b34` menambah
+  `StatForgeChartThemeUiTest.kt`: satu tes Robolectric membandingkan chrome
+  dynamic dengan background/text/axis/series Academic di dalam subtree yang
+  benar-benar dikomposisikan. Product/debug run `50444170174` (job
+  `155647229569`) dan guard `50444176061` (job `155647243951`) SUCCESS melalui
+  API; step `Run selected tests and assemble` juga SUCCESS pada job product.
+- Query artifact run `50444170174` kosong. Pengambilan raw log berakhir EOF dan
+  halaman job hanya menampilkan truncated/loading. Karena itu run ini tidak
+  dipakai untuk mengklaim `FILTER:` kosong, task Gradle tertentu, atau hasil XML
+  per-case. Inventaris source menjadi 72 `@Test` dalam 17 file design-system,
+  nol `@Ignore`/`@Disabled`; itu bukan jumlah kasus yang tereksekusi.
+- Audit `ColorResolution` menemukan 12 referensi tracked di luar history/prompt,
+  tiga constructor di resolver dengan argument bernama, dan tidak ada copy atau
+  destructuring eksternal. Penambahan `request` wajib pada public constructor
+  tetap berpotensi memutus source/binary compatibility konsumen luar. PR/modul
+  belum memberi bukti konsumen rilis; tidak ada klaim compatibility eksternal
+  atau regressi konsumen nyata.
+- Audit motion tidak mengubah kode: Section 7.1 memang menetapkan pilihan in-app
+  `System / Reduced / Full`, dan tes yang ada sengaja membuktikan `FULL` dapat
+  mengalahkan sistem. Loading indicator juga membaca owner warna/tipografi yang
+  gagal tanpa root, sehingga default reduced-motion tidak berdiri sendiri untuk
+  mengaktifkan animasi di luar theme. Ini bukan bukti animator perangkat.
+- `git fetch origin main` menjaga `origin/main` pada
+  `775f67826ddec92ecf3fa78c9b6046e7ba530561`; path baru tetap CORE/PLATFORM dan
+  tidak ada overlap APP. Issue APP #51/#47/#35/#8/#5 tetap OPEN; PR #28 OPEN
+  non-draft dengan Markdown/EditorConfig FAILURE. A-011 tetap IN_PROGRESS,
+  A-009.1 BLOCKED_EXTERNAL hanya untuk closeout penuh, A-010 DONE, dan A-012
+  s.d. A-040 TODO. Tidak ada device, merge, lint repo, atau DONE yang diklaim.
+- Delta lint `markdownlint 0.42.2` dengan konfigurasi PR #28 pada seluruh baris
+  berubah menemukan nol temuan baru. Pemeriksaan membandingkan versi HEAD dan
+  kerja; ini bukan lint seluruh repo atau pembersihan temuan historis.
+- Prefix sebelum pembaruan: JOURNAL SHA-256
+  `8df4dae80564966dd077f6f9cf5b6ad1476157835a2cbbc3370ef06027ccc053`;
+  LEDGER `450e9893b2e8378468170d0ed8992ab2a8f5687ed61d3be5a52acab05110da36`;
+  TRACEABILITY
+  `52eb6cf8bfe9eba222fe6cb8c26c24c3913dc11ee1d8a4c87a1eccd6924dfbeb`;
+  blockers `858c63b1e24e678d3063b84a83136978bf1594659534ce2de58585a80d5b4d06`.

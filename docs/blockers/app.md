@@ -29,6 +29,11 @@
    `50443207003` (job `155644138178`) kemudian sukses. Raw log chunk 1
    membuktikan `FILTER:` kosong, chunk 4 test task/build design-system, dan
    chunk 6 assemble app. Ini bukti host, bukan device atau jumlah XML per-case.
+6. Checkpoint `da16efa0f8fd1f14d8993fe6fce43381d570cfa1` dan
+   `ace82ef3182556307d7bdbd12f35f01f9d0d2b34` mempunyai run/job SUCCESS melalui
+   API. Pada run chart `50444170174`, artifact kosong, unduhan raw log EOF, dan
+   halaman job truncated/loading. Status API tetap dicatat apa adanya, tetapi
+   tidak dinaikkan menjadi bukti raw task, FILTER kosong, atau XML per-case.
 
 ### Pendekatan yang sudah dicoba
 
