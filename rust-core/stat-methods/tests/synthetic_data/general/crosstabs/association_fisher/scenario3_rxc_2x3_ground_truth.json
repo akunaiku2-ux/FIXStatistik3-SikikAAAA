@@ -1,0 +1,16 @@
+{
+"method": "general.crosstabs.association_fisher",
+"scenario": "scenario3_rxc_2x3",
+"seed": 16387,
+"n_rows": 600,
+"truth": {
+    "row_codes": [1.0, 2.0],
+    "col_codes": [1.0, 2.0, 3.0],
+    "p_row": [0.5, 0.5],
+    "col_given_row": [[0.6, 0.3, 0.1], [0.2, 0.3, 0.5]],
+    "independent": false,
+    "missing_rate": 0.0,
+    "n_missing": 0,
+    "n_valid": 600
+}
+}

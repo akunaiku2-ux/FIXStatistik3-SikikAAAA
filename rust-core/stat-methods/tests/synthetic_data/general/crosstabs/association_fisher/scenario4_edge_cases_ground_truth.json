@@ -1,0 +1,11 @@
+{
+"method": "general.crosstabs.association_fisher",
+"scenario": "scenario4_edge_cases",
+"seed": 16388,
+"n_rows": 60,
+"truth": {
+    "small_3x3": { "p_row": [0.4, 0.35, 0.25], "col_given_row": [[0.5, 0.3, 0.2], [0.2, 0.5, 0.3], [0.2, 0.3, 0.5]], "missing_rate": 0.05, "n_missing": 5, "n_valid": 55 },
+    "constant_col": { "row_proportions": [0.4, 0.6], "col_value": 1.0, "n_missing": 0, "n_valid": 150 },
+    "all_missing": { "n_missing": 40, "n_valid": 0 }
+}
+}

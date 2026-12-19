@@ -1,4 +1,5 @@
-//! Deterministic multi-DGP test data for the descriptives methods.
+//! Deterministic multi-DGP test data for the descriptives and crosstabs
+//! methods.
 //!
 //! The module is the single source of truth for the synthetic datasets
 //! stored under `tests/synthetic_data/`: the scenario generators write
@@ -377,6 +378,70 @@ pub fn categorical_column(
         .collect()
 }
 
+/// Draw one index from `proportions` (same convention as
+/// [`categorical_column`]: one open-uniform draw, cumulative sum,
+/// last index as the rounding fallback).
+fn draw_index(rng: &mut SplitMix64, proportions: &[f64]) -> usize {
+    let u = rng.uniform_open();
+    let mut acc = 0.0;
+    for (idx, &p) in proportions.iter().enumerate() {
+        acc += p;
+        if u < acc {
+            return idx;
+        }
+    }
+    proportions.len() - 1
+}
+
+/// Draw `n` paired categorical observations with a controlled
+/// association: the row variable follows `p_row`, then the column
+/// variable follows `col_given_row[row_index]`. Codes are
+/// `first_code + index` for each variable. Each cell is independently
+/// missing with probability `missing_rate`, so some cases are missing
+/// on exactly one variable and exercise pairwise deletion downstream.
+pub fn bivariate_categorical(
+    rng: &mut SplitMix64,
+    n: usize,
+    first_row_code: f64,
+    p_row: &[f64],
+    first_col_code: f64,
+    col_given_row: &[Vec<f64>],
+    missing_rate: f64,
+) -> (Vec<Option<f64>>, Vec<Option<f64>>) {
+    assert_eq!(
+        p_row.len(),
+        col_given_row.len(),
+        "one conditional distribution per row category"
+    );
+    let mut rows = Vec::with_capacity(n);
+    let mut cols = Vec::with_capacity(n);
+    for _ in 0..n {
+        let row_idx = draw_index(rng, p_row);
+        let col_idx = draw_index(rng, &col_given_row[row_idx]);
+        let row = if missing_rate > 0.0 && rng.bernoulli(missing_rate) {
+            None
+        } else {
+            Some(first_row_code + row_idx as f64)
+        };
+        let col = if missing_rate > 0.0 && rng.bernoulli(missing_rate) {
+            None
+        } else {
+            Some(first_col_code + col_idx as f64)
+        };
+        rows.push(row);
+        cols.push(col);
+    }
+    (rows, cols)
+}
+
+/// Count cases excluded by pairwise deletion (either variable missing).
+pub fn count_excluded(rows: &[Option<f64>], cols: &[Option<f64>]) -> usize {
+    rows.iter()
+        .zip(cols)
+        .filter(|(r, c)| r.is_none() || c.is_none())
+        .count()
+}
+
 // ---------------------------------------------------------------------------
 // Scenario catalogue
 // ---------------------------------------------------------------------------
@@ -391,6 +456,14 @@ pub mod seeds {
     pub const FREQ_ORDINAL: u64 = 0x2002;
     pub const FREQ_RARE: u64 = 0x2003;
     pub const FREQ_EDGE: u64 = 0x2004;
+    pub const CHI_INDEPENDENT: u64 = 0x3001;
+    pub const CHI_ASSOCIATED: u64 = 0x3002;
+    pub const CHI_SPARSE: u64 = 0x3003;
+    pub const CHI_EDGE: u64 = 0x3004;
+    pub const FISHER_INDEPENDENT: u64 = 0x4001;
+    pub const FISHER_ASSOCIATED: u64 = 0x4002;
+    pub const FISHER_R_X_C: u64 = 0x4003;
+    pub const FISHER_EDGE: u64 = 0x4004;
 }
 
 /// Generate every stored dataset under `base` (the
@@ -398,6 +471,10 @@ pub mod seeds {
 pub fn write_all(base: &Path) {
     write_explore_scenarios(&base.join("general/descriptives/explore"));
     write_frequencies_scenarios(&base.join("general/descriptives/frequencies"));
+    write_chi_square_scenarios(
+        &base.join("general/crosstabs/association_chi_square"),
+    );
+    write_fisher_scenarios(&base.join("general/crosstabs/association_fisher"));
 }
 
 fn write_explore_scenarios(dir: &Path) {
@@ -645,6 +722,395 @@ fn write_frequencies_scenarios(dir: &Path) {
 "#,
                 missing = missing,
                 valid = 300 - missing
+            ),
+        );
+    }
+}
+
+fn write_chi_square_scenarios(dir: &Path) {
+    // Scenario 1 — baseline: independent 2 x 2, no missing values.
+    {
+        let mut rng = SplitMix64::new(seeds::CHI_INDEPENDENT);
+        let (rows, cols) = bivariate_categorical(
+            &mut rng,
+            800,
+            1.0,
+            &[0.5, 0.5],
+            1.0,
+            &[vec![0.55, 0.45], vec![0.55, 0.45]],
+            0.0,
+        );
+        let excluded = count_excluded(&rows, &cols);
+        write_csv(
+            &dir.join("scenario1_independent_2x2.csv"),
+            &[("row_var", rows), ("col_var", cols)],
+        );
+        write_ground_truth(
+            &dir.join("scenario1_independent_2x2_ground_truth.json"),
+            &format!(
+                r#"{{
+"method": "general.crosstabs.association_chi_square",
+"scenario": "scenario1_independent_2x2",
+"seed": 12289,
+"n_rows": 800,
+"truth": {{
+    "row_codes": [1.0, 2.0],
+    "col_codes": [1.0, 2.0],
+    "p_row": [0.5, 0.5],
+    "col_given_row": [[0.55, 0.45], [0.55, 0.45]],
+    "independent": true,
+    "missing_rate": 0.0,
+    "n_missing": {excluded},
+    "n_valid": {valid}
+}}
+}}
+"#,
+                excluded = excluded,
+                valid = 800 - excluded
+            ),
+        );
+    }
+
+    // Scenario 2 — heterogeneous/non-linear: 3 x 3 with strong diagonal
+    // association, column codes 10/11/12 (value-based categories), and
+    // 3% independent per-cell missingness (pairwise deletion).
+    {
+        let mut rng = SplitMix64::new(seeds::CHI_ASSOCIATED);
+        let (rows, cols) = bivariate_categorical(
+            &mut rng,
+            900,
+            1.0,
+            &[0.4, 0.35, 0.25],
+            10.0,
+            &[
+                vec![0.7, 0.2, 0.1],
+                vec![0.15, 0.65, 0.2],
+                vec![0.1, 0.3, 0.6],
+            ],
+            0.03,
+        );
+        let excluded = count_excluded(&rows, &cols);
+        write_csv(
+            &dir.join("scenario2_associated_3x3.csv"),
+            &[("row_var", rows), ("col_var", cols)],
+        );
+        write_ground_truth(
+            &dir.join("scenario2_associated_3x3_ground_truth.json"),
+            &format!(
+                r#"{{
+"method": "general.crosstabs.association_chi_square",
+"scenario": "scenario2_associated_3x3",
+"seed": 12290,
+"n_rows": 900,
+"truth": {{
+    "row_codes": [1.0, 2.0, 3.0],
+    "col_codes": [10.0, 11.0, 12.0],
+    "p_row": [0.4, 0.35, 0.25],
+    "col_given_row": [[0.7, 0.2, 0.1], [0.15, 0.65, 0.2], [0.1, 0.3, 0.6]],
+    "independent": false,
+    "missing_rate": 0.03,
+    "n_missing": {excluded},
+    "n_valid": {valid}
+}}
+}}
+"#,
+                excluded = excluded,
+                valid = 900 - excluded
+            ),
+        );
+    }
+
+    // Scenario 3 — high noise / sparse cells: a rare row category
+    // (1.5%) against a 90/10 column, so expected counts fall below 5
+    // and at least one falls below 1 (Cochran violation both ways).
+    {
+        let mut rng = SplitMix64::new(seeds::CHI_SPARSE);
+        let (rows, cols) = bivariate_categorical(
+            &mut rng,
+            600,
+            1.0,
+            &[0.985, 0.015],
+            1.0,
+            &[vec![0.9, 0.1], vec![0.5, 0.5]],
+            0.0,
+        );
+        let excluded = count_excluded(&rows, &cols);
+        write_csv(
+            &dir.join("scenario3_sparse_rare_2x2.csv"),
+            &[("row_var", rows), ("col_var", cols)],
+        );
+        write_ground_truth(
+            &dir.join("scenario3_sparse_rare_2x2_ground_truth.json"),
+            &format!(
+                r#"{{
+"method": "general.crosstabs.association_chi_square",
+"scenario": "scenario3_sparse_rare_2x2",
+"seed": 12291,
+"n_rows": 600,
+"truth": {{
+    "row_codes": [1.0, 2.0],
+    "col_codes": [1.0, 2.0],
+    "p_row": [0.985, 0.015],
+    "col_given_row": [[0.9, 0.1], [0.5, 0.5]],
+    "independent": false,
+    "missing_rate": 0.0,
+    "n_missing": {excluded},
+    "n_valid": {valid}
+}}
+}}
+"#,
+                excluded = excluded,
+                valid = 600 - excluded
+            ),
+        );
+    }
+
+    // Scenario 4 — edge cases: small n with missing values, a constant
+    // row variable (df = 0, test omitted), and an all-missing pair
+    // (hard error).
+    {
+        let mut rng = SplitMix64::new(seeds::CHI_EDGE);
+        let (small_rows, small_cols) = bivariate_categorical(
+            &mut rng,
+            80,
+            1.0,
+            &[0.5, 0.5],
+            1.0,
+            &[vec![0.6, 0.4], vec![0.4, 0.6]],
+            0.15,
+        );
+        let excluded_small = count_excluded(&small_rows, &small_cols);
+        let const_rows: Vec<Option<f64>> = vec![Some(1.0); 200];
+        let const_cols = categorical_column(&mut rng, 200, 1.0, &[0.3, 0.4, 0.3]);
+        let all_missing_rows: Vec<Option<f64>> = vec![None; 50];
+        let all_missing_cols: Vec<Option<f64>> = vec![None; 50];
+        // One file per edge case: the columns have different lengths.
+        write_csv(
+            &dir.join("scenario4a_small_missing.csv"),
+            &[("row_var", small_rows), ("col_var", small_cols)],
+        );
+        write_csv(
+            &dir.join("scenario4b_constant_row.csv"),
+            &[("row_var", const_rows), ("col_var", const_cols)],
+        );
+        write_csv(
+            &dir.join("scenario4c_all_missing.csv"),
+            &[
+                ("row_var", all_missing_rows),
+                ("col_var", all_missing_cols),
+            ],
+        );
+        write_ground_truth(
+            &dir.join("scenario4_edge_cases_ground_truth.json"),
+            &format!(
+                r#"{{
+"method": "general.crosstabs.association_chi_square",
+"scenario": "scenario4_edge_cases",
+"seed": 12292,
+"n_rows": 80,
+"truth": {{
+    "small_missing": {{ "p_row": [0.5, 0.5], "col_given_row": [[0.6, 0.4], [0.4, 0.6]], "missing_rate": 0.15, "n_missing": {excluded_small}, "n_valid": {valid_small} }},
+    "constant_row": {{ "row_value": 1.0, "col_proportions": [0.3, 0.4, 0.3], "n_missing": 0, "n_valid": 200 }},
+    "all_missing": {{ "n_missing": 50, "n_valid": 0 }}
+}}
+}}
+"#,
+                excluded_small = excluded_small,
+                valid_small = 80 - excluded_small
+            ),
+        );
+    }
+}
+
+fn write_fisher_scenarios(dir: &Path) {
+    // Scenario 1 — baseline: independent 2 x 2, no missing values.
+    {
+        let mut rng = SplitMix64::new(seeds::FISHER_INDEPENDENT);
+        let (rows, cols) = bivariate_categorical(
+            &mut rng,
+            600,
+            1.0,
+            &[0.5, 0.5],
+            1.0,
+            &[vec![0.52, 0.48], vec![0.52, 0.48]],
+            0.0,
+        );
+        let excluded = count_excluded(&rows, &cols);
+        write_csv(
+            &dir.join("scenario1_independent_2x2.csv"),
+            &[("row_var", rows), ("col_var", cols)],
+        );
+        write_ground_truth(
+            &dir.join("scenario1_independent_2x2_ground_truth.json"),
+            &format!(
+                r#"{{
+"method": "general.crosstabs.association_fisher",
+"scenario": "scenario1_independent_2x2",
+"seed": 16385,
+"n_rows": 600,
+"truth": {{
+    "row_codes": [1.0, 2.0],
+    "col_codes": [1.0, 2.0],
+    "p_row": [0.5, 0.5],
+    "col_given_row": [[0.52, 0.48], [0.52, 0.48]],
+    "independent": true,
+    "missing_rate": 0.0,
+    "n_missing": {excluded},
+    "n_valid": {valid}
+}}
+}}
+"#,
+                excluded = excluded,
+                valid = 600 - excluded
+            ),
+        );
+    }
+
+    // Scenario 2 — associated 2 x 2 with population odds ratio 7.0:
+    // exact one-sided and two-sided tails are all exercised.
+    {
+        let mut rng = SplitMix64::new(seeds::FISHER_ASSOCIATED);
+        let (rows, cols) = bivariate_categorical(
+            &mut rng,
+            500,
+            1.0,
+            &[0.5, 0.5],
+            1.0,
+            &[vec![0.75, 0.25], vec![0.3, 0.7]],
+            0.0,
+        );
+        let excluded = count_excluded(&rows, &cols);
+        write_csv(
+            &dir.join("scenario2_associated_2x2.csv"),
+            &[("row_var", rows), ("col_var", cols)],
+        );
+        write_ground_truth(
+            &dir.join("scenario2_associated_2x2_ground_truth.json"),
+            &format!(
+                r#"{{
+"method": "general.crosstabs.association_fisher",
+"scenario": "scenario2_associated_2x2",
+"seed": 16386,
+"n_rows": 500,
+"truth": {{
+    "row_codes": [1.0, 2.0],
+    "col_codes": [1.0, 2.0],
+    "p_row": [0.5, 0.5],
+    "col_given_row": [[0.75, 0.25], [0.3, 0.7]],
+    "population_odds_ratio": 7.0,
+    "independent": false,
+    "missing_rate": 0.0,
+    "n_missing": {excluded},
+    "n_valid": {valid}
+}}
+}}
+"#,
+                excluded = excluded,
+                valid = 500 - excluded
+            ),
+        );
+    }
+
+    // Scenario 3 — Fisher-Freeman-Halton on a 2 x 3 table with a
+    // monotone shift across columns.
+    {
+        let mut rng = SplitMix64::new(seeds::FISHER_R_X_C);
+        let (rows, cols) = bivariate_categorical(
+            &mut rng,
+            600,
+            1.0,
+            &[0.5, 0.5],
+            1.0,
+            &[vec![0.6, 0.3, 0.1], vec![0.2, 0.3, 0.5]],
+            0.0,
+        );
+        let excluded = count_excluded(&rows, &cols);
+        write_csv(
+            &dir.join("scenario3_rxc_2x3.csv"),
+            &[("row_var", rows), ("col_var", cols)],
+        );
+        write_ground_truth(
+            &dir.join("scenario3_rxc_2x3_ground_truth.json"),
+            &format!(
+                r#"{{
+"method": "general.crosstabs.association_fisher",
+"scenario": "scenario3_rxc_2x3",
+"seed": 16387,
+"n_rows": 600,
+"truth": {{
+    "row_codes": [1.0, 2.0],
+    "col_codes": [1.0, 2.0, 3.0],
+    "p_row": [0.5, 0.5],
+    "col_given_row": [[0.6, 0.3, 0.1], [0.2, 0.3, 0.5]],
+    "independent": false,
+    "missing_rate": 0.0,
+    "n_missing": {excluded},
+    "n_valid": {valid}
+}}
+}}
+"#,
+                excluded = excluded,
+                valid = 600 - excluded
+            ),
+        );
+    }
+
+    // Scenario 4 — edge cases: small n = 60 3 x 3 with missingness
+    // (enumeration still exact), a constant column variable, and an
+    // all-missing pair (hard error).
+    {
+        let mut rng = SplitMix64::new(seeds::FISHER_EDGE);
+        let (small_rows, small_cols) = bivariate_categorical(
+            &mut rng,
+            60,
+            1.0,
+            &[0.4, 0.35, 0.25],
+            1.0,
+            &[
+                vec![0.5, 0.3, 0.2],
+                vec![0.2, 0.5, 0.3],
+                vec![0.2, 0.3, 0.5],
+            ],
+            0.05,
+        );
+        let excluded_small = count_excluded(&small_rows, &small_cols);
+        let const_rows = categorical_column(&mut rng, 150, 1.0, &[0.4, 0.6]);
+        let const_cols: Vec<Option<f64>> = vec![Some(1.0); 150];
+        let all_missing_rows: Vec<Option<f64>> = vec![None; 40];
+        let all_missing_cols: Vec<Option<f64>> = vec![None; 40];
+        // One file per edge case: the columns have different lengths.
+        write_csv(
+            &dir.join("scenario4a_small_3x3.csv"),
+            &[("row_var", small_rows), ("col_var", small_cols)],
+        );
+        write_csv(
+            &dir.join("scenario4b_constant_col.csv"),
+            &[("row_var", const_rows), ("col_var", const_cols)],
+        );
+        write_csv(
+            &dir.join("scenario4c_all_missing.csv"),
+            &[
+                ("row_var", all_missing_rows),
+                ("col_var", all_missing_cols),
+            ],
+        );
+        write_ground_truth(
+            &dir.join("scenario4_edge_cases_ground_truth.json"),
+            &format!(
+                r#"{{
+"method": "general.crosstabs.association_fisher",
+"scenario": "scenario4_edge_cases",
+"seed": 16388,
+"n_rows": 60,
+"truth": {{
+    "small_3x3": {{ "p_row": [0.4, 0.35, 0.25], "col_given_row": [[0.5, 0.3, 0.2], [0.2, 0.5, 0.3], [0.2, 0.3, 0.5]], "missing_rate": 0.05, "n_missing": {excluded_small}, "n_valid": {valid_small} }},
+    "constant_col": {{ "row_proportions": [0.4, 0.6], "col_value": 1.0, "n_missing": 0, "n_valid": 150 }},
+    "all_missing": {{ "n_missing": 40, "n_valid": 0 }}
+}}
+}}
+"#,
+                excluded_small = excluded_small,
+                valid_small = 60 - excluded_small
             ),
         );
     }
