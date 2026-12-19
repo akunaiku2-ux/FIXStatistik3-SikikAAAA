@@ -223,7 +223,7 @@ class ComponentSemanticsUiTest {
     private fun SemanticsNode.liveRegionFromAncestor(): LiveRegionMode? {
         var ancestor: SemanticsNode? = this
         while (ancestor != null) {
-            val node = ancestor ?: break
+            val node = ancestor
             if (node.config.contains(SemanticsProperties.LiveRegion)) {
                 return node.config[SemanticsProperties.LiveRegion]
             }
