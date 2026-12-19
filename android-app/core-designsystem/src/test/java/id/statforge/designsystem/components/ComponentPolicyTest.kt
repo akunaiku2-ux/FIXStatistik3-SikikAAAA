@@ -1,6 +1,8 @@
 package id.statforge.designsystem.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import id.statforge.designsystem.theme.AcademicContrastPolicy
 import id.statforge.designsystem.theme.AcademicPalette
 import id.statforge.designsystem.theme.ColorContrast
@@ -11,6 +13,9 @@ import org.junit.Assert.assertThrows
 import org.junit.Test
 
 class ComponentPolicyTest {
+    private val BorderStroke.color: Color
+        get() = (brush as SolidColor).value
+
     @Test
     fun normalizedProgressAcceptsOnlyRealFiniteFractions() {
         assertEquals(0f, NormalizedProgress.of(0f).value)
