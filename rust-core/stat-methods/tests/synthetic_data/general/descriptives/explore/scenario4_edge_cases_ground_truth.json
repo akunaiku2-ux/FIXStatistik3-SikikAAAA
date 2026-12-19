@@ -1,0 +1,11 @@
+{
+  "method": "general.descriptives.explore",
+  "scenario": "scenario4_edge_cases",
+  "seed": 4100,
+  "n_rows": 60,
+  "truth": {
+    "y_small_n_missing": { "distribution": "normal", "mu": 10.0, "sigma": 2.0, "n_missing": 7, "n_valid": 53 },
+    "y_constant": { "distribution": "constant", "value": 7.0, "n_missing": 0, "n_valid": 60 },
+    "y_tiny": { "distribution": "normal", "mu": 0.0, "sigma": 1.0, "n_missing": 0, "n_valid": 8 }
+  }
+}

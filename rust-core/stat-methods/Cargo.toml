@@ -1,0 +1,19 @@
+[package]
+name = "stat-methods"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Statistical method engines for StatForge: one module per registry method id, verified against Scopus-indexed literature."
+
+# Zero runtime dependencies by design: every estimator is implemented from
+# the published literature so the crate builds and tests anywhere.
+[dependencies]
+
+[[test]]
+name = "explore_test"
+path = "tests/general/descriptives/explore_test.rs"
+
+[[test]]
+name = "frequencies_test"
+path = "tests/general/descriptives/frequencies_test.rs"

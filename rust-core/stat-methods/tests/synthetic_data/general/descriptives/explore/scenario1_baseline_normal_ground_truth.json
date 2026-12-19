@@ -1,0 +1,9 @@
+{
+  "method": "general.descriptives.explore",
+  "scenario": "scenario1_baseline_normal",
+  "seed": 4097,
+  "n_rows": 800,
+  "truth": {
+    "y": { "distribution": "normal", "mu": 50.0, "sigma": 10.0, "n_missing": 0, "n_valid": 800 }
+  }
+}
