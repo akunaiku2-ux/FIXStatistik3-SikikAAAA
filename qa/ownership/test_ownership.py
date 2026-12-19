@@ -43,6 +43,12 @@ class OwnershipTests(unittest.TestCase):
         self.assertFalse(guard.valid_trailer("fix(core): test\n\nAgent: app\n", "core"))
         self.assertFalse(guard.valid_trailer("fix(core): test\n\nAgent: core\nnot a trailer\n", "core"))
 
+    def test_untrusted_path_cannot_inject_log_commands(self):
+        path = "android-app/unsafe\n::warning::injected"
+        shown = guard.display_path(path)
+        self.assertNotIn("\n", shown)
+        self.assertIn("\\n", shown)
+
     def test_invalid_paths_do_not_bypass_boundaries(self):
         for path in ("../rust-core/a", "/rust-core/a", "android-app/../rust-core/a"):
             self.assertFalse(guard.allowed("app", path, self.rules))
