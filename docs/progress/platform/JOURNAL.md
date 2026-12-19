@@ -326,3 +326,35 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   Markdown/tautan, parsing data terstruktur; tulis tes unit/regresi; verifikasi
   alat dan checksum; jalankan CI via GitHub Actions. Jangan menyatakan semua
   sejarah bersih atau trusted server enforcement lulus tanpa event bukti.
+
+## 2026-12-19 — P-006 implementasi lokal
+
+- `ci-guard` kini memuat hygiene, validasi judul dan subjek Conventional
+  Commit, typos, EditorConfig untuk file berubah, Markdown/link, serta parser
+  YAML/JSON. Prompt verbatim dikecualikan hanya dari lint gaya; JOURNAL tetap
+  append-only; MD013 memakai 80 kolom untuk prosa dan mengecualikan tabel/kode;
+  MD034, MD060, dan MD024 tetap aktif.
+- Tiga subjek `style(platform)` pada PR #28 dicatat memakai SHA dan Issue #50.
+  Checker mengizinkan hanya tiga SHA/subjek tetap tersebut, hanya pada identitas
+  PLATFORM; tidak ada commit PR #28 yang ditulis ulang atau diubah.
+- Uji lokal: `qa/ownership` 9 tes; `qa/repo-hygiene` 21 tes; Node 10 tes;
+  parser terstruktur membaca 18 file tanpa gagal. Pemeriksaan Markdown lokal
+  melaporkan 0 temuan baru dan 1.237 temuan baseline yang tetap tercatat.
+  Scanner hygiene melaporkan 0 pelanggaran; mode lokal melewati scan commit,
+  yang hanya dapat dibuktikan dengan payload event GitHub.
+- API GitHub Releases mengonfirmasi digest arsip typos, EditorConfig, dan
+  lychee sesuai nilai yang diverifikasi workflow. PR [#59](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/59)
+  kini berlabel `for:platform`; perubahan ini belum dipush, sehingga Actions
+  untuk implementasi P-006 belum berjalan.
+- Issue #48 tetap terbuka: uji lokal membedakan guard/base dari head berbahaya,
+  tetapi event `pull_request_target` nyata belum memiliki bukti pasca-merge.
+  PR #28 tidak disentuh. P-006 tetap `IN_PROGRESS` sampai pemeriksaan Actions
+  dan bukti merge tersedia; tidak ada klaim gate hijau atau kesiapan rilis.
+
+### Addendum — uji rentang commit hygiene
+
+- Ditambahkan tes integrasi yang membangun repo sementara dan memastikan
+  pemindai memeriksa hanya rentang commit event serta menemukan emoji tanpa
+  menampilkan pesan commit. Ulangi suite: `qa/ownership` 9/9 dan
+  `qa/repo-hygiene` 22/22 lulus; Markdown tetap 0 temuan baru dengan 1.237
+  temuan baseline. CI GitHub masih menunggu push.

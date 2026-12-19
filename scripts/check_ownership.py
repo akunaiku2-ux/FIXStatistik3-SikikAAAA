@@ -49,13 +49,25 @@ def valid_trailer(message, agent):
     return bool(lines) and lines[-1] == f"Agent: {agent}"
 
 
+def display_path(path):
+    """Render an untrusted path so newlines cannot forge a log entry."""
+    return repr(path)
+
+
 def git(*args):
     return subprocess.check_output(["git", *args])
 
 
 def main():
     rules = load_rules(Path(".github/ownership.yml"))
-    event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+    event_path = os.environ.get("GITHUB_EVENT_PATH")
+    if not event_path:
+        print("::error::GITHUB_EVENT_PATH is required")
+        return 1
+    event = json.loads(Path(event_path).read_text(encoding="utf-8"))
+    if "pull_request" not in event:
+        print("Ownership guard requires a pull request event.")
+        return 1
     pr = event["pull_request"]
     branch = pr["head"]["ref"]
     agent = identify_agent(branch, rules)
@@ -73,9 +85,9 @@ def main():
     )]
     if violations or invalid:
         for path in violations:
-            print(f"ERROR: {agent} cannot change {path}; open an issue for the owning agent.")
+            print(f"::error::{agent} cannot change {display_path(path)}; open an issue for the owning agent.")
         for commit in invalid:
-            print(f"ERROR: commit {commit} must end with Agent: {agent}.")
+            print(f"::error::commit {commit} must end with Agent: {agent}.")
         return 1
     print(f"Ownership OK: {agent}, {len(paths)} paths and {len(commits)} commits checked.")
     return 0

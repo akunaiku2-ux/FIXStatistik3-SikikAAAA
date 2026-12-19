@@ -1,0 +1,19 @@
+{
+  "exceptions": {
+    "74fa73a56807f94c7285b09fd9c6d6cfdc6293e4": {
+      "subject": "style(platform): align structured checks with editorconfig",
+      "issue": 50,
+      "reason": "Pre-policy Arena history; retain without rewriting."
+    },
+    "714525bc3663687f5f7baa00896327164af82502": {
+      "subject": "style(platform): align event fixture indentation",
+      "issue": 50,
+      "reason": "Pre-policy Arena history; retain without rewriting."
+    },
+    "3846e1768615aa0fc5b2f35f39350cd3644a1928": {
+      "subject": "style(platform): align trusted guard test formatting",
+      "issue": 50,
+      "reason": "Pre-policy Arena history; retain without rewriting."
+    }
+  }
+}

@@ -44,7 +44,10 @@ jobs:
 
           content = pathlib.Path(sys.argv[1]).read_text().strip()
           for error in json.loads(content or "[]"):
-              message = error["message"].replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
-              print(f"::error file={error['filepath']},line={error['line']},col={error['column']}::{message}")
+              filepath = str(error["filepath"])
+              filepath = filepath.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+              filepath = filepath.replace(":", "%3A").replace(",", "%2C")
+              message = str(error["message"]).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+              print(f"::error file={filepath},line={int(error['line'])},col={int(error['column'])}::{message}")
           PYTHON
           exit "$status"
