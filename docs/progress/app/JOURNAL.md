@@ -1313,3 +1313,68 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   TRACEABILITY
   `ea28b8e0aa14d719ec64a55d6284576b7876991b65b90288edf88166dcd7807c`;
   blockers `2f383d2bcdf55da35a1c10716b95710d8be820bd929654d358f48103f88f2ffa`.
+
+## 2026-12-19T16:29:25Z — A-011: diagnostik sukses dan state aktual
+
+- Commit `e76636e63cdb1e9aeecb0bb9da5f9beb365f1868` mengubah tiga path APP
+  dengan 16 insertion/3 deletion: logging test menambahkan event passed dan
+  standard streams, sedangkan empat print site mengekspos diagnostik yang sudah
+  ada saat sukses. Dua diagnostik Escape StatForge kini juga mencatat node tag
+  dan focus trigger sebelum dispatch. Tidak ada `@Test` baru atau perubahan
+  assertion containment, production source, target popup, filter, maupun
+  workflow. Raw message 590 byte mempunyai SHA-256
+  `7704ad693bdb817eb071fb170d4de36ea16b8e66bf381d52b89491b8eb5fc0b8`;
+  raw commit dan hook-copy exact dengan `Agent: app` sebagai trailer akhir.
+- Exact HEAD tersebut product/debug `50510793546`, job `155854423199`, SUCCESS
+  dalam 2m58s. Seluruh delapan raw chunk step 5 (indeks 0 s.d. 7) dibaca.
+  Chunk 0 membuktikan `WORKSPACE=product`, `VARIANT=debug`, dan FILTER kosong;
+  chunk 2/3 membuktikan enam metode Direction-key/Escape `PASSED` serta sembilan
+  baris `STATFORGE_FOCUS_DIAGNOSTIC`. Chunk 4 membuktikan test build SUCCESS
+  dalam 2m22s; chunk 7 membuktikan `:app:packageDebug`/`:app:assembleDebug`
+  dan build SUCCESS dalam 30s. Artifact nol; ini bukan XML `96/96` atau
+  inspeksi APK. Chunk 2 juga memuat warning Robolectric bahwa SDK 36/37
+  memerlukan Java 21 sedangkan runner memakai Java 17, sehingga output tidak
+  diklaim warning-free.
+- Enam diagnostik Direction-key memperlihatkan item awal tetap fokus pada kedua
+  tepi fixture dua item: left/up `first=true second=false`, sedangkan
+  right/down `first=false second=true`, semua `focusedCount=1`. Ini observasi
+  aktual host untuk fixture tersebut, bukan assertion atau kebijakan wrap/stay
+  umum. Assertion tetap hanya containment dan callback navigasi/seleksi nol;
+  selection-on-focus, keyboard fisik/Switch Access, dan device tidak dibuktikan.
+- Kontrol raw Escape `PASSED` dengan `dismissRequests=1`, `activations=0`,
+  `menuNodes=0`, target hierarki `AndroidComposeView>PopupLayout`, serta
+  down/tracking/up `true/true/true`. Urutan event yang tercatat adalah trigger
+  inactive/active, lalu item inactive/active/inactive. Dua diagnostik StatForge
+  juga `PASSED`: vertical mempunyai navigations kosong dan profile selections
+  kosong; keduanya mencatat node tag `2` sebelum dan `0` setelah Escape, target
+  `PopupLayout`, serta down/tracking/up `true/true/true`. Hitungan tersebut
+  adalah node tag, bukan jumlah popup atau bukti topmost.
+- Ketiga diagnostik Escape mencatat `triggerFocusedWhileOpen=true` dan
+  `triggerFocused=true`. Karena trigger sudah fokus pada sampel saat menu
+  terbuka, endpoint ini tidak membuktikan focus loss atau transisi restoration.
+  Tidak ada dispatch langsung ke popup kedua, forced window focus, Escape-LIFO,
+  topmost acceptance, sheet/dialog restoration, keyboard fisik/Switch Access,
+  atau device claim yang diturunkan dari hasil ini.
+- Guard `50510784348` mempunyai enam SUCCESS: EditorConfig `155854390003`,
+  typos `155854390356`, ownership `155854390397`, contract-schemas
+  `155854390414`, hygiene `155854390473`, dan trusted-ownership
+  `155854390502`. Tiga FAIL adalah links-local `155854390474`, Markdown
+  `155854390503`, dan pr-title `155854390532`. Local-link step SUCCESS, tetapi
+  external step FAIL exit 2 pada tiga URL ADR lama dengan connection failed:
+  release-notes Gradle 9.6.0 serta module/POM Gradle 9.5.3; ringkasan 916 total,
+  913 OK, tiga error. Commit kode tidak mengubah dokumen/link dan penyebab
+  jaringan tidak disebut transient tanpa rerun. Markdown tetap base/head
+  mismatch; pr-title menamai sepuluh subjek historis tanpa `e76636e`.
+  Startup `50510781345` mempunyai nol job tanpa inferensi penyebab.
+- Inventaris source tetap 96 `@Test` dalam 21 file tanpa `@Ignore`/`@Disabled`,
+  sebagai source count bukan XML. Topmost, restoration, sheet/dialog, actual
+  acceptance wrap/stay lintas fixture, keyboard fisik/Switch Access, V-07,
+  runtime/device, lint repo, dan full-guard-green tetap terbuka. A-011
+  IN_PROGRESS, A-009.1 BLOCKED_EXTERNAL hanya untuk closeout lint, A-012 s.d.
+  A-040 TODO, dan PR #46 OPEN/non-draft tanpa merge/DONE. Prefix pada pushed
+  HEAD sebelum pembaruan: JOURNAL
+  `727507336db885acb8c60f9dd6a208b6dd61123014fa5bc388e7b1857c04e419`;
+  LEDGER `ad275ccfdbc82f1f8845da02a45cbcaccced42169956febb49e1a5169e72d946`;
+  TRACEABILITY
+  `548f0dad8406bea9f6457bfdf2a5191001257f3013b2241fda8c61c1868d2978`;
+  blockers `af8337759534d20f95e38d3d54a7f85842dfbb79cdfbcc03025bf2d9e30d831e`.
