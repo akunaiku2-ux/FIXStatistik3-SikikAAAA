@@ -9,7 +9,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import id.statforge.designsystem.R
+import id.statforge.core.designsystem.R
 import id.statforge.designsystem.theme.ColorFallbackReason
 import id.statforge.designsystem.theme.ColorResolution
 import id.statforge.designsystem.theme.LocalStatForgeColorResolution
