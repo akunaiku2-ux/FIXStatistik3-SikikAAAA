@@ -62,12 +62,12 @@ private fun DrawScope.drawStatForgeFocusIndicator(
     innerColor: Color,
 ) {
     val outline = shape.createOutline(size, layoutDirection, this)
-    val outerInset = StatForgeFocusRingSpec.outerRingCenterInset.toPx()
-    val innerInset = StatForgeFocusRingSpec.innerRingCenterInset.toPx()
+    val outerInset = with(density) { StatForgeFocusRingSpec.outerRingCenterInset.toPx() }
+    val innerInset = with(density) { StatForgeFocusRingSpec.innerRingCenterInset.toPx() }
     val outerOutline = outline.insetForStatForgeFocus(outerInset) ?: return
     val innerOutline = outline.insetForStatForgeFocus(innerInset) ?: return
-    val outerWidth = StatForgeFocusRingSpec.outerRingWidth.toPx()
-    val innerWidth = StatForgeFocusRingSpec.innerRingWidth.toPx()
+    val outerWidth = with(density) { StatForgeFocusRingSpec.outerRingWidth.toPx() }
+    val innerWidth = with(density) { StatForgeFocusRingSpec.innerRingWidth.toPx() }
     drawOutline(outerOutline, outerColor, style = Stroke(outerWidth))
     drawOutline(innerOutline, innerColor, style = Stroke(innerWidth))
 }
