@@ -162,3 +162,80 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 
 - Tiga workflow `workflow_dispatch` telah terdaftar di `main` dan masing-masing diuji dengan run nyata pada proyek smoke; kegagalan saat produk belum ada juga tercatat. Tambahkan `docs/ci/developer-workflows.md` agar rekan mengetahui input, batasan dan CLI harness P-012 yang perlu diintegrasikan.
 - Tinjauan kriteria P-005 membedakan ketersediaan dan pengujian dispatch dari implementasi CORE/APP dan oracle pada tugas berikutnya. Keberhasilan smoke tidak diklaim sebagai build produk atau verifikasi numerik; kesesuaian CLI harness wajib diuji pada P-012.
+
+## 2026-12-19 — Audit sesi dan P-005
+
+- `git fetch origin main` menempatkan `HEAD` dan `origin/main` pada
+  `4266394069bf9bcc0abb270b61b34314f5349184`; riwayat git diperdalam untuk
+  audit dan memperlihatkan PR bootstrap sampai PR #52. Working tree awal bersih.
+- Lampiran dan `docs/agents/platform/MASTER_PROMPT.md` identik byte demi byte:
+  65.999 byte, SHA-256 `8aca92bf7362b543c7d09e9389831e4488e0fc5a44afe67956acf8e5e8edf69a`.
+  Salinan workspace `/tmp/MASTER_PROMPT_PLATFORM.md` juga cocok; marker akhir,
+  2 judul `# BAGIAN`, 14 judul `## A.x` dan 13 `## B.x` terverifikasi.
+- `gh auth status` berhasil sebagai `akunaiku2-ux` melalui HTTPS. `gh repo view`
+  menunjukkan repo publik, default `main`, Issues aktif, peran akun `ADMIN`;
+  Actions workflow dispatch, pembacaan run, label dan Issue terbukti tersedia.
+  Pengaturan administratif tetap harus dibedakan dari peran akun dan ditinjau
+  kembali pada batas tugas karena riwayat API settings berisi 403.
+- Audit ledger terhadap GitHub: P-001 (`#4`), P-002 (`#12`) dan P-004 (`#17`)
+  memiliki PR merge; P-003 artefaknya merged (`#13`, `#15`) tetapi status
+  `BLOCKED_EXTERNAL` dipertahankan untuk pengaturan repo. Issue #49 meminta
+  audit ulang blocker. P-005 tetap menjadi satu-satunya tugas berjalan.
+- `gh workflow list --all` menampilkan `dev-rust`, `dev-oracle`, `dev-android`,
+  `platform-audit`, `ci-guard` dan `workflow-lint`. PR #19, #21, #22 dan #23
+  untuk dispatch telah merged. Run smoke positif/negatif yang tercatat pada
+  run 50299028018/50299171151 (Rust), 50300257611/50300427953 (Android),
+  serta run 50300945157 dan 50301057895 (oracle) diverifikasi ulang melalui
+  `gh run view`; hasilnya sesuai ledger. Smoke oracle bukan perbandingan angka.
+- Build produk Android debug pada `main` SHA tersebut lulus di [run
+  50437335393](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50437335393):
+  langkah `Run selected tests and assemble` selesai sukses.
+- Dispatch produk Rust [run 50437594932](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50437594932)
+  gagal pada `Select workspace`; `rust-core/Cargo.toml` tidak ada di `main`.
+  Dispatch produk oracle [run 50437669430](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50437669430)
+  gagal pada `Select oracle workspace`; `qa/oracle-harness/Cargo.toml` tidak
+  ada di `main`. Kedua run tidak menjalankan tes atau perbandingan dan log
+  gagal diunduh (`EOF`); tidak diklaim sebagai hasil produk. Harness Rust ada
+  di PR draft CORE #53, bukan di `main`.
+- P-005 acceptance dipersempit sesuai antrean B.12: workflow dispatch harus ada,
+  teruji dan jujur ketika komponen belum tersedia; integrasi CLI dengan harness
+  tetap diverifikasi pada P-012. Uji Android produk kini tersedia. P-005 akan
+  tetap `IN_PROGRESS` sampai PR sesi ini digabung; belum diklaim `DONE`.
+- Arena menetapkan sesi ini pada branch
+  `arena/80508784-fixstatistik3-sikikaaaa`, berbasis commit yang sama dengan
+  `main`; prefix branch A.5 tidak bisa dipilih ulang. Identitas git lokal
+  `StatForge PLATFORM Agent`. Branch override Platform ditambahkan agar guard
+  mengenali identitas branch sesi, tanpa mengubah jalur agen lain.
+- Issue #5 (Android CI + Actions admin) dan #26 (ci-rust/dev-rust) tetap
+  terbuka. P-005 menyediakan dispatch workflows; kebutuhan `ci-android` dan
+  `ci-rust` adalah pekerjaan terpisah yang belum diklaim selesai. Issue #39,
+  #48, #49 dan #50 juga tetap terbuka untuk kebijakan lint, hardening guard,
+  eskalasi pengaturan, dan validasi subjek commit.
+
+## 2026-12-19 — P-005: komunikasi antar-agen
+
+- Issue [#5](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/5#issuecomment-7860099301)
+  mendapat bukti build Android produk `debug` pada main; `ci-android` dan
+  akses settings tetap terbuka.
+- Issue [#26](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/issues/26#issuecomment-7860099496)
+  mendapat status `dev-rust`/`dev-oracle`, bukti smoke dan hasil guard produk.
+  `ci-rust` tetap menjadi kebutuhan terpisah; Issue tidak ditutup.
+
+## 2026-12-19 — P-005: acceptance clarification
+
+- B.12 meminta workflow `dev-rust`, `dev-oracle` dan `dev-android` dengan
+  `workflow_dispatch`; acceptance tidak diubah. Smoke positif/negatif
+  membuktikan penerusan input, dan `dev-android` juga membangun produk pada
+  `main`. Produk Rust dan oracle tidak tersedia di `main`, sehingga kedua
+  product dispatch berhenti eksplisit di pemeriksaan workspace, tanpa
+  mengklaim tes lulus. Integrasi CLI numerik dengan harness tetap menjadi
+  acceptance P-012, sebagaimana sudah didokumentasikan sebelum sesi ini.
+
+## 2026-12-19 — P-005: koreksi audit
+
+- Koreksi redaksi: frasa `acceptance dipersempit` pada entri audit sesi tidak
+  tepat. Kriteria B.12 tidak diubah; bukti tambahan membedakan alur produk
+  yang tersedia dari alur yang masih menunggu komponen inti.
+- Koreksi fakta: daftar file PR draft CORE #53 memuat `rust-core/**`, tetapi
+  tidak memuat `qa/oracle-harness/**`. Harness tidak ada di `main` maupun PR
+  tersebut; P-012 harus membangunnya sendiri.
