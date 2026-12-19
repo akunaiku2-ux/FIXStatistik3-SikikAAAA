@@ -1,0 +1,16 @@
+{
+"method": "general.crosstabs.association_contingency",
+"scenario": "scenario3_moderate_2x3",
+"seed": 24579,
+"n_rows": 600,
+"truth": {
+    "row_codes": [1.0, 2.0],
+    "col_codes": [1.0, 2.0, 3.0],
+    "p_row": [0.5, 0.5],
+    "col_given_row": [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3]],
+    "independent": false,
+    "missing_rate": 0.0,
+    "n_missing": 0,
+    "n_valid": 600
+}
+}

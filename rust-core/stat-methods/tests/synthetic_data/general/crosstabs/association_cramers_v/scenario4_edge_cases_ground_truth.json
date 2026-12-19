@@ -1,0 +1,12 @@
+{
+"method": "general.crosstabs.association_cramers_v",
+"scenario": "scenario4_edge_cases",
+"seed": 20484,
+"n_rows": 50,
+"truth": {
+    "small_3x3": { "p_row": [0.4, 0.35, 0.25], "col_given_row": [[0.5, 0.3, 0.2], [0.3, 0.4, 0.3], [0.2, 0.3, 0.5]], "missing_rate": 0.1, "n_missing": 8, "n_valid": 42 },
+    "constant_row": { "row_value": 1.0, "col_proportions": [0.3, 0.4, 0.3], "n_missing": 0, "n_valid": 200 },
+    "all_missing": { "n_missing": 40, "n_valid": 0 },
+    "all_distinct_rows": { "row_codes": "1..=30", "col_proportions": [0.5, 0.5], "n_missing": 0, "n_valid": 30 }
+}
+}

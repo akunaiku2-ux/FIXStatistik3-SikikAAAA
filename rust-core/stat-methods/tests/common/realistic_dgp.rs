@@ -464,6 +464,14 @@ pub mod seeds {
     pub const FISHER_ASSOCIATED: u64 = 0x4002;
     pub const FISHER_R_X_C: u64 = 0x4003;
     pub const FISHER_EDGE: u64 = 0x4004;
+    pub const CRAMER_INDEPENDENT: u64 = 0x5001;
+    pub const CRAMER_ASSOCIATED: u64 = 0x5002;
+    pub const CRAMER_WEAK: u64 = 0x5003;
+    pub const CRAMER_EDGE: u64 = 0x5004;
+    pub const CONTING_INDEPENDENT: u64 = 0x6001;
+    pub const CONTING_ASSOCIATED: u64 = 0x6002;
+    pub const CONTING_MODERATE: u64 = 0x6003;
+    pub const CONTING_EDGE: u64 = 0x6004;
 }
 
 /// Generate every stored dataset under `base` (the
@@ -475,6 +483,12 @@ pub fn write_all(base: &Path) {
         &base.join("general/crosstabs/association_chi_square"),
     );
     write_fisher_scenarios(&base.join("general/crosstabs/association_fisher"));
+    write_cramers_v_scenarios(
+        &base.join("general/crosstabs/association_cramers_v"),
+    );
+    write_contingency_scenarios(
+        &base.join("general/crosstabs/association_contingency"),
+    );
 }
 
 fn write_explore_scenarios(dir: &Path) {
@@ -1111,6 +1125,408 @@ fn write_fisher_scenarios(dir: &Path) {
 "#,
                 excluded_small = excluded_small,
                 valid_small = 60 - excluded_small
+            ),
+        );
+    }
+}
+
+fn write_cramers_v_scenarios(dir: &Path) {
+    // Scenario 1 — baseline: near-independent 2 x 2 (phi equals V).
+    {
+        let mut rng = SplitMix64::new(seeds::CRAMER_INDEPENDENT);
+        let (rows, cols) = bivariate_categorical(
+            &mut rng,
+            700,
+            1.0,
+            &[0.55, 0.45],
+            1.0,
+            &[vec![0.52, 0.48], vec![0.52, 0.48]],
+            0.0,
+        );
+        let excluded = count_excluded(&rows, &cols);
+        write_csv(
+            &dir.join("scenario1_independent_2x2.csv"),
+            &[("row_var", rows), ("col_var", cols)],
+        );
+        write_ground_truth(
+            &dir.join("scenario1_independent_2x2_ground_truth.json"),
+            &format!(
+                r#"{{
+"method": "general.crosstabs.association_cramers_v",
+"scenario": "scenario1_independent_2x2",
+"seed": 20481,
+"n_rows": 700,
+"truth": {{
+    "row_codes": [1.0, 2.0],
+    "col_codes": [1.0, 2.0],
+    "p_row": [0.55, 0.45],
+    "col_given_row": [[0.52, 0.48], [0.52, 0.48]],
+    "independent": true,
+    "missing_rate": 0.0,
+    "n_missing": {excluded},
+    "n_valid": {valid}
+}}
+}}
+"#,
+                excluded = excluded,
+                valid = 700 - excluded
+            ),
+        );
+    }
+
+    // Scenario 2 — heterogeneous: 3 x 3 diagonal association with
+    // value-based column codes 10/11/12 and 3% missingness.
+    {
+        let mut rng = SplitMix64::new(seeds::CRAMER_ASSOCIATED);
+        let (rows, cols) = bivariate_categorical(
+            &mut rng,
+            900,
+            1.0,
+            &[0.4, 0.35, 0.25],
+            10.0,
+            &[
+                vec![0.7, 0.2, 0.1],
+                vec![0.15, 0.65, 0.2],
+                vec![0.1, 0.3, 0.6],
+            ],
+            0.03,
+        );
+        let excluded = count_excluded(&rows, &cols);
+        write_csv(
+            &dir.join("scenario2_associated_3x3.csv"),
+            &[("row_var", rows), ("col_var", cols)],
+        );
+        write_ground_truth(
+            &dir.join("scenario2_associated_3x3_ground_truth.json"),
+            &format!(
+                r#"{{
+"method": "general.crosstabs.association_cramers_v",
+"scenario": "scenario2_associated_3x3",
+"seed": 20482,
+"n_rows": 900,
+"truth": {{
+    "row_codes": [1.0, 2.0, 3.0],
+    "col_codes": [10.0, 11.0, 12.0],
+    "p_row": [0.4, 0.35, 0.25],
+    "col_given_row": [[0.7, 0.2, 0.1], [0.15, 0.65, 0.2], [0.1, 0.3, 0.6]],
+    "independent": false,
+    "missing_rate": 0.03,
+    "n_missing": {excluded},
+    "n_valid": {valid}
+}}
+}}
+"#,
+                excluded = excluded,
+                valid = 900 - excluded
+            ),
+        );
+    }
+
+    // Scenario 3 — high noise: weak 2 x 3 association where sampling
+    // noise dominates the effect (small V, small correction).
+    {
+        let mut rng = SplitMix64::new(seeds::CRAMER_WEAK);
+        let (rows, cols) = bivariate_categorical(
+            &mut rng,
+            600,
+            1.0,
+            &[0.5, 0.5],
+            1.0,
+            &[vec![0.53, 0.32, 0.15], vec![0.48, 0.33, 0.19]],
+            0.02,
+        );
+        let excluded = count_excluded(&rows, &cols);
+        write_csv(
+            &dir.join("scenario3_weak_2x3.csv"),
+            &[("row_var", rows), ("col_var", cols)],
+        );
+        write_ground_truth(
+            &dir.join("scenario3_weak_2x3_ground_truth.json"),
+            &format!(
+                r#"{{
+"method": "general.crosstabs.association_cramers_v",
+"scenario": "scenario3_weak_2x3",
+"seed": 20483,
+"n_rows": 600,
+"truth": {{
+    "row_codes": [1.0, 2.0],
+    "col_codes": [1.0, 2.0, 3.0],
+    "p_row": [0.5, 0.5],
+    "col_given_row": [[0.53, 0.32, 0.15], [0.48, 0.33, 0.19]],
+    "independent": false,
+    "missing_rate": 0.02,
+    "n_missing": {excluded},
+    "n_valid": {valid}
+}}
+}}
+"#,
+                excluded = excluded,
+                valid = 600 - excluded
+            ),
+        );
+    }
+
+    // Scenario 4 — edge cases: small n with missingness, a constant
+    // row variable (df = 0), an all-missing pair (hard error) and a
+    // table with one row category per case (Bergsma's shrunk
+    // dimension is not positive there).
+    {
+        let mut rng = SplitMix64::new(seeds::CRAMER_EDGE);
+        let (small_rows, small_cols) = bivariate_categorical(
+            &mut rng,
+            50,
+            1.0,
+            &[0.4, 0.35, 0.25],
+            1.0,
+            &[
+                vec![0.5, 0.3, 0.2],
+                vec![0.3, 0.4, 0.3],
+                vec![0.2, 0.3, 0.5],
+            ],
+            0.1,
+        );
+        let excluded_small = count_excluded(&small_rows, &small_cols);
+        let const_rows: Vec<Option<f64>> = vec![Some(1.0); 200];
+        let const_cols =
+            categorical_column(&mut rng, 200, 1.0, &[0.3, 0.4, 0.3]);
+        let all_missing_rows: Vec<Option<f64>> = vec![None; 40];
+        let all_missing_cols: Vec<Option<f64>> = vec![None; 40];
+        let distinct_rows: Vec<Option<f64>> =
+            (1..=30).map(|i| Some(i as f64)).collect();
+        let distinct_cols = categorical_column(&mut rng, 30, 1.0, &[0.5, 0.5]);
+        // One file per edge case: the columns have different lengths.
+        write_csv(
+            &dir.join("scenario4a_small_3x3.csv"),
+            &[("row_var", small_rows), ("col_var", small_cols)],
+        );
+        write_csv(
+            &dir.join("scenario4b_constant_row.csv"),
+            &[("row_var", const_rows), ("col_var", const_cols)],
+        );
+        write_csv(
+            &dir.join("scenario4c_all_missing.csv"),
+            &[
+                ("row_var", all_missing_rows),
+                ("col_var", all_missing_cols),
+            ],
+        );
+        write_csv(
+            &dir.join("scenario4d_all_distinct_rows.csv"),
+            &[("row_var", distinct_rows), ("col_var", distinct_cols)],
+        );
+        write_ground_truth(
+            &dir.join("scenario4_edge_cases_ground_truth.json"),
+            &format!(
+                r#"{{
+"method": "general.crosstabs.association_cramers_v",
+"scenario": "scenario4_edge_cases",
+"seed": 20484,
+"n_rows": 50,
+"truth": {{
+    "small_3x3": {{ "p_row": [0.4, 0.35, 0.25], "col_given_row": [[0.5, 0.3, 0.2], [0.3, 0.4, 0.3], [0.2, 0.3, 0.5]], "missing_rate": 0.1, "n_missing": {excluded_small}, "n_valid": {valid_small} }},
+    "constant_row": {{ "row_value": 1.0, "col_proportions": [0.3, 0.4, 0.3], "n_missing": 0, "n_valid": 200 }},
+    "all_missing": {{ "n_missing": 40, "n_valid": 0 }},
+    "all_distinct_rows": {{ "row_codes": "1..=30", "col_proportions": [0.5, 0.5], "n_missing": 0, "n_valid": 30 }}
+}}
+}}
+"#,
+                excluded_small = excluded_small,
+                valid_small = 50 - excluded_small
+            ),
+        );
+    }
+}
+
+fn write_contingency_scenarios(dir: &Path) {
+    // Scenario 1 — baseline: near-independent 2 x 2 (C well below
+    // the sqrt(1/2) ceiling).
+    {
+        let mut rng = SplitMix64::new(seeds::CONTING_INDEPENDENT);
+        let (rows, cols) = bivariate_categorical(
+            &mut rng,
+            700,
+            1.0,
+            &[0.55, 0.45],
+            1.0,
+            &[vec![0.55, 0.45], vec![0.55, 0.45]],
+            0.0,
+        );
+        let excluded = count_excluded(&rows, &cols);
+        write_csv(
+            &dir.join("scenario1_independent_2x2.csv"),
+            &[("row_var", rows), ("col_var", cols)],
+        );
+        write_ground_truth(
+            &dir.join("scenario1_independent_2x2_ground_truth.json"),
+            &format!(
+                r#"{{
+"method": "general.crosstabs.association_contingency",
+"scenario": "scenario1_independent_2x2",
+"seed": 24577,
+"n_rows": 700,
+"truth": {{
+    "row_codes": [1.0, 2.0],
+    "col_codes": [1.0, 2.0],
+    "p_row": [0.55, 0.45],
+    "col_given_row": [[0.55, 0.45], [0.55, 0.45]],
+    "independent": true,
+    "missing_rate": 0.0,
+    "n_missing": {excluded},
+    "n_valid": {valid}
+}}
+}}
+"#,
+                excluded = excluded,
+                valid = 700 - excluded
+            ),
+        );
+    }
+
+    // Scenario 2 — heterogeneous: 4 x 4 diagonal association, so the
+    // ceiling sits at sqrt(3/4) instead of sqrt(1/2).
+    {
+        let mut rng = SplitMix64::new(seeds::CONTING_ASSOCIATED);
+        let (rows, cols) = bivariate_categorical(
+            &mut rng,
+            1000,
+            1.0,
+            &[0.25, 0.25, 0.25, 0.25],
+            1.0,
+            &[
+                vec![0.7, 0.15, 0.1, 0.05],
+                vec![0.15, 0.6, 0.15, 0.1],
+                vec![0.1, 0.2, 0.55, 0.15],
+                vec![0.05, 0.1, 0.2, 0.65],
+            ],
+            0.02,
+        );
+        let excluded = count_excluded(&rows, &cols);
+        write_csv(
+            &dir.join("scenario2_associated_4x4.csv"),
+            &[("row_var", rows), ("col_var", cols)],
+        );
+        write_ground_truth(
+            &dir.join("scenario2_associated_4x4_ground_truth.json"),
+            &format!(
+                r#"{{
+"method": "general.crosstabs.association_contingency",
+"scenario": "scenario2_associated_4x4",
+"seed": 24578,
+"n_rows": 1000,
+"truth": {{
+    "row_codes": [1.0, 2.0, 3.0, 4.0],
+    "col_codes": [1.0, 2.0, 3.0, 4.0],
+    "p_row": [0.25, 0.25, 0.25, 0.25],
+    "col_given_row": [[0.7, 0.15, 0.1, 0.05], [0.15, 0.6, 0.15, 0.1], [0.1, 0.2, 0.55, 0.15], [0.05, 0.1, 0.2, 0.65]],
+    "independent": false,
+    "missing_rate": 0.02,
+    "n_missing": {excluded},
+    "n_valid": {valid}
+}}
+}}
+"#,
+                excluded = excluded,
+                valid = 1000 - excluded
+            ),
+        );
+    }
+
+    // Scenario 3 — moderate 2 x 3 association (mid-range C with the
+    // sqrt(1/2) ceiling; exercises the V <-> C identity).
+    {
+        let mut rng = SplitMix64::new(seeds::CONTING_MODERATE);
+        let (rows, cols) = bivariate_categorical(
+            &mut rng,
+            600,
+            1.0,
+            &[0.5, 0.5],
+            1.0,
+            &[vec![0.6, 0.3, 0.1], vec![0.3, 0.4, 0.3]],
+            0.0,
+        );
+        let excluded = count_excluded(&rows, &cols);
+        write_csv(
+            &dir.join("scenario3_moderate_2x3.csv"),
+            &[("row_var", rows), ("col_var", cols)],
+        );
+        write_ground_truth(
+            &dir.join("scenario3_moderate_2x3_ground_truth.json"),
+            &format!(
+                r#"{{
+"method": "general.crosstabs.association_contingency",
+"scenario": "scenario3_moderate_2x3",
+"seed": 24579,
+"n_rows": 600,
+"truth": {{
+    "row_codes": [1.0, 2.0],
+    "col_codes": [1.0, 2.0, 3.0],
+    "p_row": [0.5, 0.5],
+    "col_given_row": [[0.6, 0.3, 0.1], [0.3, 0.4, 0.3]],
+    "independent": false,
+    "missing_rate": 0.0,
+    "n_missing": {excluded},
+    "n_valid": {valid}
+}}
+}}
+"#,
+                excluded = excluded,
+                valid = 600 - excluded
+            ),
+        );
+    }
+
+    // Scenario 4 — edge cases: small n with missingness, a constant
+    // column variable (df = 0) and an all-missing pair (hard error).
+    {
+        let mut rng = SplitMix64::new(seeds::CONTING_EDGE);
+        let (small_rows, small_cols) = bivariate_categorical(
+            &mut rng,
+            30,
+            1.0,
+            &[0.5, 0.5],
+            1.0,
+            &[vec![0.6, 0.4], vec![0.4, 0.6]],
+            0.1,
+        );
+        let excluded_small = count_excluded(&small_rows, &small_cols);
+        let const_rows =
+            categorical_column(&mut rng, 150, 1.0, &[0.4, 0.6]);
+        let const_cols: Vec<Option<f64>> = vec![Some(1.0); 150];
+        let all_missing_rows: Vec<Option<f64>> = vec![None; 40];
+        let all_missing_cols: Vec<Option<f64>> = vec![None; 40];
+        // One file per edge case: the columns have different lengths.
+        write_csv(
+            &dir.join("scenario4a_small_2x2.csv"),
+            &[("row_var", small_rows), ("col_var", small_cols)],
+        );
+        write_csv(
+            &dir.join("scenario4b_constant_col.csv"),
+            &[("row_var", const_rows), ("col_var", const_cols)],
+        );
+        write_csv(
+            &dir.join("scenario4c_all_missing.csv"),
+            &[
+                ("row_var", all_missing_rows),
+                ("col_var", all_missing_cols),
+            ],
+        );
+        write_ground_truth(
+            &dir.join("scenario4_edge_cases_ground_truth.json"),
+            &format!(
+                r#"{{
+"method": "general.crosstabs.association_contingency",
+"scenario": "scenario4_edge_cases",
+"seed": 24580,
+"n_rows": 30,
+"truth": {{
+    "small_2x2": {{ "p_row": [0.5, 0.5], "col_given_row": [[0.6, 0.4], [0.4, 0.6]], "missing_rate": 0.1, "n_missing": {excluded_small}, "n_valid": {valid_small} }},
+    "constant_col": {{ "row_proportions": [0.4, 0.6], "col_value": 1.0, "n_missing": 0, "n_valid": 150 }},
+    "all_missing": {{ "n_missing": 40, "n_valid": 0 }}
+}}
+}}
+"#,
+                excluded_small = excluded_small,
+                valid_small = 30 - excluded_small
             ),
         );
     }
