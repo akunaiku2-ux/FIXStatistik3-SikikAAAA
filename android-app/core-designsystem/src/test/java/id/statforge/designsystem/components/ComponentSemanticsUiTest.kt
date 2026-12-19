@@ -85,7 +85,7 @@ class ComponentSemanticsUiTest {
             }
         }
 
-        composeRule.onNodeWithText("✓ Analysis complete").assertIsDisplayed()
+        composeRule.onNodeWithText("OK Analysis complete").assertIsDisplayed()
         composeRule.onNodeWithText("Review the result and method reference").assertIsDisplayed()
         val action = composeRule.onNodeWithText("Open result")
         action.assertIsDisplayed()

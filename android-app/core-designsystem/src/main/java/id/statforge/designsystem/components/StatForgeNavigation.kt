@@ -175,7 +175,7 @@ private fun AppBarScope.addDestinationItems(
                             softWrap = true,
                         )
                     },
-                    leadingIcon = { Text(if (selected) "✓" else "○") },
+                    leadingIcon = { StatForgeSelectionIndicator(selected = selected) },
                     onClick = {
                         onNavigate(destination.id)
                         menuState.dismiss()

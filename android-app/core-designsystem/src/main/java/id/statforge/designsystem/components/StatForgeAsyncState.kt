@@ -21,7 +21,7 @@ import id.statforge.designsystem.theme.ResolvedColors
 enum class StatForgeAsyncStatus(val symbol: String) {
     INITIAL_LOADING("…"),
     REFRESHING("↻"),
-    SUCCESS("✓"),
+    SUCCESS("OK"),
     EMPTY("0"),
     NO_MATCH("?"),
     ERROR("!"),

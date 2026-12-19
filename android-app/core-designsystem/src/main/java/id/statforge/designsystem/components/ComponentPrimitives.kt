@@ -273,7 +273,7 @@ fun StatForgeSplitButton(
 }
 
 /**
- * Uses selected state, a leading symbol, tokens, and effective touch bounds together.
+ * Uses selected state, a leading vector indicator, tokens, and effective touch bounds together.
  * The visual selected state cannot be represented by color alone.
  */
 @Composable
@@ -297,7 +297,7 @@ fun StatForgeFilterChip(
         modifier = modifier.minimumInteractiveComponentSize(),
         enabled = enabled,
         leadingIcon = {
-            Text(if (selected) "✓" else "○", style = typography.labelSmall)
+            StatForgeSelectionIndicator(selected = selected)
         },
         shape = LocalStatForgeShapes.current.small,
         border = filterChipBorder(colors, enabled, selected),

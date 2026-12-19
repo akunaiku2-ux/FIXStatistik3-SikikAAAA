@@ -103,7 +103,7 @@ fun StatForgeProfileGroup(
                                 softWrap = true,
                             )
                         },
-                        leadingIcon = { Text(if (selected) "✓" else "○") },
+                        leadingIcon = { StatForgeSelectionIndicator(selected = selected) },
                         onClick = {
                             onSelected(option.id)
                             menuState.dismiss()
