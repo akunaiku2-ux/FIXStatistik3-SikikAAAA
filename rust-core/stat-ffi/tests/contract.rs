@@ -111,7 +111,8 @@ fn lifecycle_open_profile_apply_undo_save_reopen() {
     assert_eq!(info["columns"][0]["name"], "patient");
 
     let undone = parse(&session.dataset_undo(id.clone()).unwrap());
-    assert_eq!(undone["revision"], rev_after - 1);
+    // A.7.1: `revision` is monotonic — undo bumps it like any other change.
+    assert_eq!(undone["revision"], rev_after + 1);
     assert_eq!(undone["columns"][0]["name"], "patient_id");
 
     let path = std::env::temp_dir().join("statforge_contract_cars.csv");
