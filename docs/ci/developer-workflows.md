@@ -26,8 +26,11 @@ gh workflow run dev-android.yml --ref BRANCH -f variant=debug -f test_filter=TES
 `variant` adalah `debug` atau `release`; `test_filter` opsional. Default
 `workspace=product` memerlukan `android-app/gradlew` di ref terpilih.
 `workspace=smoke` membangun aplikasi QA kecil, memeriksa hasil test dan APK
-smoke, tetapi bukan build StatForge. Versi SDK dan kompatibilitas aplikasi
-produk tetap perlu dibuktikan pada ref APP yang sebenarnya.
+smoke, tetapi bukan build StatForge. Pada `main` commit
+`4266394069bf9bcc0abb270b61b34314f5349184`, build produk `debug` lulus pada
+[run Actions 50437335393](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50437335393).
+Run tersebut membuktikan `testDebugUnitTest` dan `assembleDebug` pada ref itu,
+bukan integrasi `engine-bridge` atau build rilis.
 
 ## Oracle
 
