@@ -1,0 +1,11 @@
+{
+"method": "general.crosstabs.association_contingency",
+"scenario": "scenario4_edge_cases",
+"seed": 24580,
+"n_rows": 30,
+"truth": {
+    "small_2x2": { "p_row": [0.5, 0.5], "col_given_row": [[0.6, 0.4], [0.4, 0.6]], "missing_rate": 0.1, "n_missing": 3, "n_valid": 27 },
+    "constant_col": { "row_proportions": [0.4, 0.6], "col_value": 1.0, "n_missing": 0, "n_valid": 150 },
+    "all_missing": { "n_missing": 40, "n_valid": 0 }
+}
+}

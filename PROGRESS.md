@@ -7,7 +7,7 @@ metode yang sudah beres tetapi belum di-wire ke FFI ditandai terpisah.
 
 ## Ringkasan
 
-Total: **6 / 292 Metode Selesai — 2,1% (target 100%)**
+Total: **8 / 292 Metode Selesai — 2,7% (target 100%)**
 
 - Registry parsed dari `rust-core/stat-engine/src/catalog.rs`
   = **292 = 131 P1 + 161 P2**
@@ -16,9 +16,10 @@ Total: **6 / 292 Metode Selesai — 2,1% (target 100%)**
   diparse; angka registry (292/131) dipakai karena terverifikasi test,
   estimasi pemilik dicatat apa adanya.
 - Status FFI di `catalog.rs` masih 2 (`IMPLEMENTED` = summary + ols);
-  explore, frequencies, association_chi_square + association_fisher
-  sudah beres di crate `stat-methods` tetapi wiring FFI-nya di luar
-  lingkup batch ini (lihat catatan per metode).
+  explore, frequencies, association_chi_square, association_fisher,
+  association_cramers_v + association_contingency sudah beres di crate
+  `stat-methods` tetapi wiring FFI-nya di luar lingkup batch ini
+  (lihat catatan per metode).
 
 ## Part 1 — Selesai sebelum batch ini (4)
 
@@ -52,7 +53,7 @@ Total: **6 / 292 Metode Selesai — 2,1% (target 100%)**
   Cochran (1954) DOI `10.1093/biomet/41.3-4.227`;
   log pencarian: `docs/literature/descriptives-frequencies.md`.
 
-## Part 2 — Selesai batch ini (2)
+## Part 2 — Selesai batch ini (4)
 
 - [x] `general.crosstabs.association_chi_square` —
   Rust:
@@ -77,13 +78,35 @@ Total: **6 / 292 Metode Selesai — 2,1% (target 100%)**
   DOI `10.1080/01621459.1983.10477989`; Yates (1934)
   DOI `10.2307/2983604`;
   log pencarian: `docs/literature/crosstabs-association-fisher.md`.
+- [x] `general.crosstabs.association_cramers_v` —
+  Rust:
+  `rust-core/stat-methods/src/general/crosstabs/association_cramers_v.rs` —
+  dataset: `rust-core/stat-methods/tests/synthetic_data/general/crosstabs/association_cramers_v/`
+  (4 skenario, 7 file CSV + `ground_truth.json`, README) —
+  tests:
+  `rust-core/stat-methods/tests/general/crosstabs/association_cramers_v_test.rs`
+  (10 test) —
+  referensi Scopus-indexed: Bergsma (2013)
+  DOI `10.1016/j.jkss.2012.10.002`; Cramér (1946) p. 282 (tanpa DOI);
+  log pencarian: `docs/literature/crosstabs-association-cramers-v.md`.
+- [x] `general.crosstabs.association_contingency` —
+  Rust:
+  `rust-core/stat-methods/src/general/crosstabs/association_contingency.rs` —
+  dataset: `rust-core/stat-methods/tests/synthetic_data/general/crosstabs/association_contingency/`
+  (4 skenario, 6 file CSV + `ground_truth.json`, README) —
+  tests:
+  `rust-core/stat-methods/tests/general/crosstabs/association_contingency_test.rs`
+  (9 test) —
+  referensi: Pearson (1904) *Drapers' Company Research Memoirs*
+  Biometric Series I (tanpa DOI); Sakoda (1977) ASA Proceedings
+  777–780 (tanpa DOI); Liebetrau (2011)
+  DOI `10.4135/9781412984942`;
+  log pencarian: `docs/literature/crosstabs-association-contingency.md`.
 
-## Part 3 — Antrian (286 berikutnya)
+## Part 3 — Antrian (284 berikutnya)
 
-- [ ] `general.crosstabs.association_cramers_v` ← **NEXT**
-- [ ] `general.crosstabs.association_contingency` ← **NEXT**
-- [ ] `general.crosstabs.association_gamma`
-- [ ] `general.crosstabs.association_somers_d`
+- [ ] `general.crosstabs.association_gamma` ← **NEXT**
+- [ ] `general.crosstabs.association_somers_d` ← **NEXT**
 - [ ] `general.crosstabs.mcnemar`
 - [ ] `general.crosstabs.cochran_q`
 - [ ] `general.crosstabs.mantel_haenszel`

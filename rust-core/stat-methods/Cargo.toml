@@ -25,3 +25,11 @@ path = "tests/general/crosstabs/association_chi_square_test.rs"
 [[test]]
 name = "association_fisher_test"
 path = "tests/general/crosstabs/association_fisher_test.rs"
+
+[[test]]
+name = "association_cramers_v_test"
+path = "tests/general/crosstabs/association_cramers_v_test.rs"
+
+[[test]]
+name = "association_contingency_test"
+path = "tests/general/crosstabs/association_contingency_test.rs"
