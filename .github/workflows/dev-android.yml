@@ -16,6 +16,11 @@ on:
       test_filter:
         description: Gradle test class or method filter (optional)
         type: string
+      rust_core:
+        description: Include Rust core for the product compatibility build
+        type: choice
+        options: [present, absent]
+        default: present
 
 permissions:
   contents: read
@@ -46,8 +51,19 @@ jobs:
             exit 1
           fi
           echo "path=$path" >> "$GITHUB_OUTPUT"
+      - name: Exclude Rust core for the conditional APP build
+        if: inputs.workspace == 'product' && inputs.rust_core == 'absent'
+        shell: bash
+        run: |
+          if [[ -e rust-core ]]; then
+            mv -- rust-core "$RUNNER_TEMP/rust-core-disabled"
+          fi
+          if [[ -e rust-core ]]; then
+            echo '::error::Rust core could not be excluded for this build.'
+            exit 1
+          fi
       - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable branch, verified 2026-12-18
-        if: inputs.workspace == 'product' && hashFiles('rust-core/Cargo.toml') != ''
+        if: inputs.workspace == 'product' && inputs.rust_core != 'absent' && hashFiles('rust-core/Cargo.toml') != ''
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
@@ -58,6 +74,7 @@ jobs:
           WORKSPACE: ${{ inputs.workspace }}
           VARIANT: ${{ inputs.variant }}
           FILTER: ${{ inputs.test_filter }}
+          RUST_CORE_MODE: ${{ inputs.rust_core }}
         shell: bash
         run: |
           set -euo pipefail
@@ -66,9 +83,14 @@ jobs:
             release) test_task=testReleaseUnitTest; assemble_task=assembleRelease ;;
             *) echo '::error::Unsupported variant'; exit 1 ;;
           esac
-          args=("$test_task" --no-daemon --stacktrace)
+          test_task_path="$test_task"
+          if [[ "$WORKSPACE" == product && "$FILTER" == id.statforge.bridge.* ]]; then
+            # Keep a bridge-only filter off unrelated Android modules.
+            test_task_path=":engine-bridge:$test_task"
+          fi
+          args=("$test_task_path" --no-daemon --stacktrace)
           if [[ -n "$FILTER" ]]; then args+=(--tests "$FILTER"); fi
-          printf 'Android developer build on %s, variant %s.\n' "$GITHUB_REF_NAME" "$VARIANT" >> "$GITHUB_STEP_SUMMARY"
+          printf 'Android developer build on %s, variant %s, Rust core %s.\n' "$GITHUB_REF_NAME" "$VARIANT" "$RUST_CORE_MODE" >> "$GITHUB_STEP_SUMMARY"
           run_gradle() {
             local task="$1"
             shift

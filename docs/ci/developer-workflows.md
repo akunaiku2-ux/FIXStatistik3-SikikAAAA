@@ -21,12 +21,19 @@ QA terpisah dan tidak menguji mesin statistik.
 
 ```sh
 gh workflow run dev-android.yml --ref BRANCH -f variant=debug -f test_filter=TEST_CLASS
+gh workflow run dev-android.yml --ref BRANCH -f workspace=product -f variant=debug -f rust_core=absent
 ```
 
 `variant` adalah `debug` atau `release`; `test_filter` opsional. Default
-`workspace=product` memerlukan `android-app/gradlew` di ref terpilih.
-`workspace=smoke` membangun aplikasi QA kecil, memeriksa hasil test dan APK
-smoke, tetapi bukan build StatForge. Pada `main` commit
+`workspace=product` memerlukan `android-app/gradlew` di ref terpilih. Input
+`rust_core` bernilai `present` (default) atau `absent`; pilihan kedua
+memindahkan `rust-core/` keluar dari checkout sementara agar konfigurasi/build
+APP dengan bridge kondisional dapat diuji tanpa toolchain Rust. Mode ini tidak
+menguji adapter/native bridge. Di product mode, filter `id.statforge.bridge.*`
+dijalankan hanya pada `:engine-bridge`, bukan pada modul Android lain. `workspace=smoke`
+membangun aplikasi QA kecil,
+memeriksa hasil test dan APK smoke, tetapi bukan build StatForge. Pada `main`
+commit
 `4266394069bf9bcc0abb270b61b34314f5349184`, build produk `debug` lulus pada
 [run Actions 50437335393](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50437335393).
 Run tersebut membuktikan `testDebugUnitTest` dan `assembleDebug` pada ref itu,

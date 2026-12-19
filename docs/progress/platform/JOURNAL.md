@@ -766,3 +766,25 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - Build, tes adapter, JNA resolution, dan alignment ELF belum dijalankan
   setelah perubahan ini. P-009 tetap `IN_PROGRESS` sampai Android CI memberi
   bukti sukses dan acceptance lainnya terverifikasi.
+
+## 2026-12-19 — P-009: hasil Android CI dengan Variant Sources API
+
+- Run debug terfilter [50500620849](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50500620849)
+  pada head `e342177` melewati konfigurasi source Variant API, tetapi gagal
+  karena `--tests id.statforge.bridge.NativeEngineGatewayTest` diterapkan ke
+  semua subproject; `:engine-api:testDebugUnitTest` tidak memiliki kelas itu.
+  Ini kegagalan cakupan filter workflow, bukan hasil tes adapter.
+- Rerun tanpa filter [50500836664](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50500836664)
+  lulus `testDebugUnitTest` dan `assembleDebug` pada 9m41s. Dengan `rust-core`
+  hadir, task produk membangun native library, menjalankan gate ELF, membuat
+  bindings UniFFI, meresolusi JNA, dan menyelesaikan build debug. Log run
+  berhasil tetap tidak dapat diunduh (EOF), dan artifact JUnit tidak diunggah;
+  hasil teramati adalah keberhasilan kedua task Gradle tersebut.
+- Check PR pada head itu lulus: `ci-guard` 50500609449,
+  `workflow-lint`/actionlint 50500609468, dan audit PLATFORM 50500609519.
+  `pull_request_target` 50500607326 gagal saat startup seperti sebelumnya dan
+  tidak dianggap sebagai check enforcement.
+- Workflow Android kini menyediakan mode `rust_core=absent` untuk menguji
+  konfigurasi/build APP tanpa direktori Rust, serta mengarahkan filter
+  `id.statforge.bridge.*` hanya ke modul bridge. Kedua mode masih menunggu
+  dispatch verifikasi. P-009 tetap `IN_PROGRESS`.
