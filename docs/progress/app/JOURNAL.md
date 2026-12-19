@@ -1378,3 +1378,86 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   TRACEABILITY
   `548f0dad8406bea9f6457bfdf2a5191001257f3013b2241fda8c61c1868d2978`;
   blockers `af8337759534d20f95e38d3d54a7f85842dfbb79cdfbcc03025bf2d9e30d831e`.
+
+## 2026-12-19T17:13:11Z — A-011: RTL keyboard dan focus-entry popup
+
+- Evidence post-sync `a9656b2` yang sebelumnya hanya ada pada PR/Issue kini
+  di-append. Guard `50511694705` final completed/failure pada
+  `2026-12-19T16:41:31Z`: enam SUCCESS dan tiga FAIL. Links-local
+  `155857193649` mencatat 916 total/909 OK/tujuh HTTP 429/tiga redirect;
+  Markdown `155857193759` tetap base/head mismatch dan pr-title
+  `155857193699` menamai sepuluh subjek historis. Startup `50511694927`
+  mempunyai nol job. Sebelum append ini, PR body 15.159 byte dan Issue
+  comment `7870770699` 1.502 byte telah ter-readback exact dengan delapan
+  komentar. Tidak ada product run untuk docs-only `a9656b2`.
+- Commit `7a03ce7c145df26714a1bda86c1c68018c204f73`
+  menambah 143 baris pada satu file test dan tiga `@Test` RTL tanpa
+  produksi. Raw message 692 byte mempunyai SHA-256
+  `1a9ad55fcbaadf8fefadc511fa208a8ced42578f24a03fa0c90fe804457f5d20`;
+  raw/hook-copy exact dan trailer akhir `Agent: app`. Audit fixture/source
+  menemukan overflow dirancang ketika konten melebihi constraints; test RTL
+  memakai dua item dan geometri interior, tanpa assertion absence indicator.
+  AppBarRow mendokumentasikan right-to-left pada RTL; ButtonGroup
+  meneruskan `measureScope.layoutDirection` ke `arrange`.
+  Compose UI pin `baec1a2224f4776c726619546fdf561d8ea17fa0` mengekspos
+  publik `SemanticsNode.layoutInfo` dan `LayoutInfo.layoutDirection`.
+- Product/debug `50514813491`, job `155866833016`, SUCCESS dalam 2m39s pada
+  exact `7a03ce7`. Seluruh delapan raw chunk step 5 dibaca: FILTER kosong,
+  test build SUCCESS 2m7s, `:app:packageDebug`/`:app:assembleDebug`, dan
+  assemble SUCCESS 25s. Artifact nol; bukan XML `99/99` atau inspeksi APK.
+  Warning Java 17 versus Robolectric SDK 36/37 tetap ada.
+- Ketiga metode RTL `PASSED`: `tabOrderFollowsTaskOrderInRtl`,
+  `horizontalNavigationRtlDirectionKeysFollowVisualOrderWithoutActivation`,
+  dan `profileGroupRtlDirectionKeysFollowVisualOrderWithoutSelection`.
+  Tab membuktikan dua langkah task order tanpa third-Tab/wrap dan callback
+  aktivasi nol. Direction-key memakai `requestFocus()` hanya pada item awal,
+  lalu Left/Right interior bolak-balik; navigasi/seleksi tetap nol.
+- Geometri Tab aktual: first `Rect.fromLTRB(262.0, 0.0, 320.0, 51.0)`,
+  second `Rect.fromLTRB(198.0, 0.5, 262.0, 48.5)`, center X `291.0/230.0`.
+  Profile: first `Rect.fromLTRB(272.0, 0.5, 320.0, 48.5)`, second
+  `Rect.fromLTRB(220.0, 0.5, 268.0, 48.5)`, center X `296.0/244.0`.
+  Horizontal: first `Rect.fromLTRB(264.5, 12.5, 312.5, 60.5)`, second
+  `Rect.fromLTRB(216.5, 12.5, 264.5, 60.5)`, center X `288.5/240.5`.
+  Semua melaporkan `layoutDirection=Rtl`; final Direction interior pada
+  profile/horizontal adalah `finalFirstFocused=true` dan
+  `finalSecondFocused=false`. Ini bukan kebijakan edge wrap/stay atau bukti
+  keyboard fisik, Switch Access, selection-on-focus, dan device.
+- Guard `50514794864` pada `7a03ce7`: tujuh SUCCESS/dua FAIL. Links-local
+  `155866769793` SUCCESS; Markdown `155866769765` mempunyai dua annotation
+  base/head mismatch dan pr-title `155866769834` sepuluh annotation historis
+  tanpa SHA baru. Startup `50514789974` mempunyai nol job.
+- Commit `fd2c97024ad63eeb9c5931cfe5f813b426ea515f`
+  menambah 49 baris insertion-only pada satu file test dan satu probe
+  focus-entry; raw Escape control serta diagnostik lama tidak
+  berubah. Raw message 668 byte mempunyai SHA-256
+  `b48892ed2247a0a73e8e539fe62486cf80e6567456231415a5e4693fb65e0452`;
+  raw/hook-copy exact dan trailer akhir `Agent: app`. Inventaris menjadi
+  100 `@Test`/21 file tanpa ignored.
+- Product/debug `50515368743`, job `155868541809`, SUCCESS dalam 2m19s pada
+  exact `fd2c970`. Seluruh delapan raw chunk step 5 dibaca: FILTER kosong,
+  ketiga RTL tetap PASSED, test build SUCCESS 1m46s, package/assemble app,
+  dan assemble SUCCESS 23s. Artifact nol; bukan XML `100/100` atau inspeksi
+  APK. Warning Java 17 versus SDK 36/37 tetap ada.
+- Probe `verticalOverflowReportsFocusEntryBeforeExplicitItemRequest` PASSED
+  dengan `triggerFocusedBeforeOpen=true`, `triggerFocusedAfterOpen=true`,
+  `itemFocusedAfterOpen=false`, `menuNodes=2`, dan `navigations=[]`.
+  Item tidak di-`requestFocus()` sebelum sampel; hanya trigger sebelum Enter.
+  Pada fixture Robolectric ini focus tidak otomatis masuk ke item menu,
+  sedangkan test aktivasi sebelumnya memang memakai explicit item focus.
+  Ini bukan generalisasi defek produksi/device dan bukan bukti restoration,
+  topmost/LIFO, sheet/dialog, keyboard fisik, atau Switch Access.
+- Guard `50515374485` pada `fd2c970`: tujuh SUCCESS/dua FAIL. Links-local
+  `155868556091` SUCCESS; Markdown `155868556222` mempunyai dua annotation
+  base/head mismatch dan pr-title `155868555924` sepuluh annotation historis
+  tanpa SHA baru. Startup `50515371747` mempunyai nol job.
+- Enam boundary call lama, raw Escape control, dua diagnostik Escape
+  StatForge, tiga diagnostik Direction interior, dan seluruh evidence merah
+  tetap append-only. A-011 tetap IN_PROGRESS; V-07 tetap PENDING_ANDROID;
+  A-009.1 BLOCKED_EXTERNAL hanya untuk closeout; A-012 s.d. A-040 TODO.
+  B-APP-004 tetap RESOLVED_HOST hanya untuk lingkup `ca28395`. PR #46 tetap
+  OPEN/non-draft tanpa merge/DONE. Prefix sebelum append: JOURNAL
+  `dc289cd3323e18a65b891223391ee1b64e98e1bd43149457d9be6b9d1a4408bb`;
+  LEDGER `827f50a135547fbc2fd3c50f9ffc18ea7eedab7454fc4b688ce149be1fb3fb74`;
+  TRACEABILITY
+  `c8d00d75f884305e9e54b5ac927fcc05767bd5121a472e669f2754b3387fea24`;
+  blockers `da942854c004c7c68d677a090b8497b17f903e980887278c559e90d62920b64a`.

@@ -439,6 +439,39 @@ memakai subjek lowercase untuk setiap commit baru.
     keyboard fisik/Switch Access, V-07, runtime/device, lint repo,
     full-guard-green, dan A-011 tetap terbuka/IN_PROGRESS tanpa merge/DONE.
 
+22. Evidence post-sync `a9656b2` dilengkapi: guard `50511694705` final
+    enam SUCCESS/tiga FAIL pada 2026-12-19T16:41:31Z; links-local mencatat
+    916 total/909 OK/tujuh HTTP 429/tiga redirect, Markdown base/head
+    mismatch, pr-title sepuluh historis, dan startup `50511694927` nol job.
+    PR body 15.159 byte serta Issue comment `7870770699` 1.502 byte/delapan
+    komentar sudah exact sebelum append; tidak ada product docs-only.
+    Commit `7a03ce7c145df26714a1bda86c1c68018c204f73` menambah tiga test
+    RTL tanpa produksi. Product `50514813491`/job `155866833016` SUCCESS
+    2m39s; seluruh delapan raw chunk dibaca, FILTER kosong, test 2m7s dan
+    assemble 25s. Tab dua langkah serta Direction interior horizontal/
+    profile PASSED dengan layoutDirection=Rtl dan bounds aktual. Center X
+    Tab 291.0/230.0, profile 296.0/244.0, horizontal 288.5/240.5; final
+    Direction first=true/second=false dan callback nol. Tidak ada third-Tab,
+    edge wrap/stay, selection-on-focus, keyboard fisik/Switch Access, atau
+    device claim. Guard `50514794864` tujuh SUCCESS/dua FAIL; startup
+    `50514789974` nol job.
+    Commit `fd2c97024ad63eeb9c5931cfe5f813b426ea515f` menambah satu probe
+    focus-entry insertion-only tanpa mengubah raw Escape/diagnostik lama.
+    Product `50515368743`/job `155868541809` SUCCESS 2m19s; seluruh delapan
+    raw chunk dibaca, FILTER kosong, test 1m46s dan assemble 23s. Probe
+    PASSED dengan triggerFocusedBeforeOpen=true,
+    triggerFocusedAfterOpen=true, itemFocusedAfterOpen=false, menuNodes=2,
+    navigations=[]. Item tidak di-requestFocus sebelum sampel;
+    focus entry otomatis tidak teramati pada fixture host, sedangkan
+    aktivasi lama memakai explicit item focus. Ini bukan generalisasi defek
+    produksi/device atau bukti restoration/topmost/LIFO/sheet/dialog. Guard
+    `50515374485` tujuh SUCCESS/dua FAIL; startup `50515371747` nol job.
+    Artifact kedua product nol dan warning Java 17 versus SDK 36/37 tetap
+    ada. Source menjadi 100 `@Test`/21 file tanpa ignored, bukan XML 100/100.
+    A-011 IN_PROGRESS, V-07 PENDING_ANDROID, B-APP-004 tetap RESOLVED_HOST
+    hanya untuk `ca28395`; seluruh bukti lama/merah append-only tanpa
+    merge/DONE.
+
 ### B-APP-004: Pendekatan yang sudah dicoba
 
 - Memfokuskan overflow dengan Enter/Space, membuka menu, melakukan
