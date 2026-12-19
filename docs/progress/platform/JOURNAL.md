@@ -629,3 +629,24 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   `IN_PROGRESS` sampai hasil CI diverifikasi. Skrip lintas artefak
   `scripts/verify_elf_alignment.sh` belum ada; pemeriksaan Gradle P-009 saat ini
   menilai `.so` hasil build, sementara gate APK/AAB reusable tetap di P-010.
+
+## 2026-12-19 — P-009: workflow Android dan verifikasi pertama
+
+- Implementasi dicatat dalam PR [#67](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/67)
+  pada head `bbd132f`. CI lokal GitHub untuk ownership, PR title, hygiene,
+  Markdown/structured data, kontrak dan audit PLATFORM lulus setelah judul PR
+  dinormalisasi ke Conventional Commit huruf kecil.
+- Dispatch `dev-android` produk `debug`, filter
+  `id.statforge.bridge.NativeEngineGatewayTest`, run
+  [50489736727](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50489736727),
+  gagal di langkah `Run selected tests and assemble`. Setup runner, checkout,
+  pemilihan workspace dan Java sukses. Detail log tidak dapat diambil melalui
+  endpoint log Actions (EOF); penyebab Gradle tidak diklaim telah diketahui.
+- Inspeksi workflow menunjukkan jalur produk belum memasang Rust toolchain,
+  sementara `engine-bridge` kini memanggil `rustup`/Cargo saat `rust-core/`
+  tersedia. Tambahkan action Rust yang sama-sama dipin SHA seperti workflow
+  `dev-rust`/`dev-oracle`, bersyarat pada dispatch produk dan manifest Rust.
+  Perubahan belum dipush; dispatch 50489736727 mendahului perbaikan ini.
+- P-009 tetap `IN_PROGRESS`; perlu commit/push perubahan workflow, rerun
+  Android produk dan selidiki setiap kegagalan dari check/annotasi yang tersedia.
+  Belum ada bukti build bridge, test adapter, resolusi JNA, atau ELF alignment.
