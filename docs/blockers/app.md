@@ -228,6 +228,13 @@ memakai subjek lowercase untuk setiap commit baru.
     inventaris source menjadi 87 `@Test`/20 file tanpa ignored. Test tersebut
     tidak mengubah `ComponentFocusUiTest.kt`, produksi, atau status blocker ini;
     hasil exact-HEAD mereka belum diklaim pada saat checkpoint dibuat.
+6. Product/debug `50489685961` job `155789376226` pada
+    `5a99491610617907e3f0606a170f1674a6bf01ba` kemudian SUCCESS. Raw chunk 0/2/5
+    membuktikan FILTER kosong, compile/test design-system build 2m 21s, serta
+    package/assemble app build 32s; ini bukan hitungan XML per-case. Guard
+    `50489685357` membuktikan EditorConfig plus enam job lain SUCCESS, sedangkan
+    Markdown base-identity dan sepuluh subjek historis tetap FAIL. Empat test
+    non-popup tidak menutup atribusi host/produksi atau keyboard blocker ini.
 
 ### B-APP-004: Pendekatan yang sudah dicoba
 

@@ -801,3 +801,36 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   TRACEABILITY
   `9ada88989159e11ed127287fea9cd128faf09db2482e12c95ec90b5adc2ee199`;
   blockers `29d0ed99d8a654ddd031c50b1c2d4e239fb6e1f066239ae367909eb3d368c662`.
+
+## 2026-12-19T12:56:35Z — A-011: product exact-HEAD dan guard parsial
+
+- `5a99491610617907e3f0606a170f1674a6bf01ba` memuat empat test host/pure
+  geometry dan dokumen checkpoint tanpa perubahan produksi atau probe popup.
+  Product/debug `50489685961`, job `155789376226`, selesai SUCCESS pada SHA
+  tersebut. Raw chunk 0 membuktikan `WORKSPACE: product`, `VARIANT: debug`,
+  dan `FILTER:` kosong. Raw chunk 2 membuktikan
+  `:core-designsystem:compileDebugUnitTestKotlin`,
+  `:core-designsystem:testDebugUnitTest`, serta `BUILD SUCCESSFUL in 2m 21s`.
+  Raw chunk 5 membuktikan `:app:packageDebug`, `:app:assembleDebug`, dan
+  `BUILD SUCCESSFUL in 32s`. Log resmi diambil melalui endpoint step setelah
+  results-receiver EOF dan curl SSL pada redirect blob.
+- Inventaris tetap 87 `@Test` dalam 20 file tanpa ignored sebagai hitungan
+  source. Workflow tidak mengekspor XML per-case, sehingga tidak ada klaim
+  `87/87`, empat-test-per-case, warning-free, pixel dual-ring, keyboard popup,
+  device, TalkBack, atau runtime animator/dynamic-color.
+- Guard `50489685357` pada SHA yang sama selesai FAILURE dengan tujuh job
+  SUCCESS: trusted-ownership, ownership, hygiene, contract-schemas,
+  links-local, typos, dan EditorConfig `155789370632` dengan nol annotation.
+  Markdown `155789370606` masih mempunyai annotation base/head mismatch plus
+  exit code umum. Pr-title `155789370649` masih tepat sepuluh subjek historis;
+  `5a99491` dan empat SHA checkpoint sebelumnya tidak muncul di antaranya.
+- B-APP-004 tetap OPEN karena test non-popup tidak menyelesaikan atribusi
+  host/produksi atau activation/disposal keyboard menu. A-011 tetap
+  IN_PROGRESS, A-009.1 tetap BLOCKED_EXTERNAL hanya untuk closeout lint,
+  A-012 s.d. A-040 TODO, dan PR #46 tidak di-merge. Prefix pada pushed HEAD
+  sebelum pembaruan: JOURNAL
+  `277c65b15079db12660c87488f39543b76a3f88e82d98b17d64dda4f751ef3e9`;
+  LEDGER `73641fa0a409e20e342535b671f7254dd888909fc6ed03a2b1d351ffab3d53df`;
+  TRACEABILITY
+  `0b0af9a252d03a64a6601370f613f57ecbdcb908b32889d350ca5001df074819`;
+  blockers `87703b31e3a746f2516fff897e0912313befb8c7486276b43cc279c09def250e`.
