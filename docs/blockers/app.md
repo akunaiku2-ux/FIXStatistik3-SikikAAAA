@@ -337,6 +337,19 @@ memakai subjek lowercase untuk setiap commit baru.
     workaround dan tanpa menghapus hasil merah; hasilnya belum diklaim.
     Guard `50502274974` tujuh SUCCESS/dua FAIL policy; startup `50502271828`
     nol job. Source count tetap 91 `@Test`/21 file tanpa ignored, bukan XML.
+16. Exact HEAD `28028be19ffc17183c4b00ee8b0e1268314fedbf` product/debug
+    `50503086824` job `155830544557` SUCCESS dengan FILTER kosong. Raw chunk
+    0/2/5 membuktikan compile/test design-system build 2m26s serta
+    package/assemble app build 33s. Metode raw Escape yang direfinement lulus
+    pada host untuk satu dismissal, nol aktivasi, node menu nol, dan final
+    trigger focus. Log sukses tidak mengekspor XML atau mencetak diagnostic
+    string sehingga tidak ada klaim `91/91`, urutan dispatch/focus restoration,
+    atau inspeksi APK. Guard `50503088751` tujuh SUCCESS/dua FAIL policy;
+    pr-title tetap sepuluh subjek historis tanpa SHA baru; startup
+    `50503085815` nol job. Source count tetap 91 `@Test`/21 file tanpa ignored.
+    Kontrol raw ini tidak menggantikan Escape StatForge, Escape topmost
+    berlapis, Direction-key grouped-choice, restoration sheet/dialog, atau
+    validasi keyboard fisik/Switch Access/device; semuanya tetap terbuka.
 
 ### B-APP-004: Pendekatan yang sudah dicoba
 

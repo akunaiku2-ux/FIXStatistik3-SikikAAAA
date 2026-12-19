@@ -1094,3 +1094,48 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   TRACEABILITY
   `89cea2fdecb38d9b9868c7c972e382c85c563e1e5d212372beb6ae3c0f72bde4`;
   blockers `696ce1e145fd0e03aefe4cdb0026e3c8aa450912c43bd1a364d2a4e2d94deb9e`.
+
+## 2026-12-19T15:14:07Z — A-011: diagnostik Escape host hijau
+
+- Exact HEAD `28028be19ffc17183c4b00ee8b0e1268314fedbf` lulus full unfiltered
+  product/debug `50503086824`, job `155830544557`. Raw official chunk 0
+  membuktikan `WORKSPACE=product`, `VARIANT=debug`, dan FILTER kosong; chunk 2
+  membuktikan `:core-designsystem:compileDebugUnitTestKotlin`,
+  `:core-designsystem:testDebugUnitTest`, dan `BUILD SUCCESSFUL in 2m 26s`;
+  chunk 5 membuktikan `:app:packageDebug`, `:app:assembleDebug`, dan
+  `BUILD SUCCESSFUL in 33s`. Job selesai SUCCESS dalam 3m5s. Workflow tidak
+  mengekspor artifact/XML sehingga tidak ada klaim hitungan XML `91/91` atau
+  inspeksi APK.
+- Metode `rawDropdownMenuEscapeUsesWindowOwnerAndReportsFocus` termasuk dalam
+  source pada HEAD hijau tersebut. Task test yang lulus membuktikan assertion
+  satu dismissal, nol aktivasi, node menu nol, dan final trigger focus pada
+  host. Log sukses hanya mencetak test gagal; urutan `onFocusChanged`, hasil
+  dispatch, dan hierarki yang hanya dimuat dalam diagnostic string tidak
+  terlihat. Karena itu final focus bukan diklaim sebagai transisi
+  restoration, dan hasil host bukan keyboard fisik/device.
+- Guard `50503088751` pada HEAD yang sama mempunyai tujuh SUCCESS:
+  trusted-ownership `155830546764`, EditorConfig `155830546910`, links-local
+  `155830546935`, contract-schemas `155830546982`, typos `155830547024`,
+  hygiene `155830547053`, dan ownership `155830547074`. Markdown
+  `155830547007` tetap base/head mismatch. pr-title `155830546920` tetap tepat
+  sepuluh subjek historis tanpa `8cd2fe8` maupun `28028be`. Startup
+  `50503085815` berstatus startup_failure dengan nol job.
+- Source instrumentasi resmi Compose UI memisahkan single-popup Escape dari
+  multiple-popup Back LIFO; keduanya tidak digabung menjadi bukti Escape-LIFO.
+  Audit test StatForge masih belum mempunyai Escape/Direction-key. Diagnostik
+  berikutnya akan memisahkan Escape pada overflow StatForge, Escape topmost
+  berlapis, dan Direction-key untuk perpindahan focus grouped-choice. Tidak ada
+  asumsi selection-on-focus atau perubahan produksi sebelum reproduksi.
+- Inventaris tetap 91 `@Test` dalam 21 file tanpa `@Ignore`/`@Disabled` sebagai
+  source count. B-APP-004 tetap RESOLVED_HOST hanya untuk lingkup StatForge
+  focus/Enter/Space/callback/disposal pada `ca28395`; kontrol raw Escape tidak
+  menggantikan test komponen StatForge. Restoration sheet/dialog, topmost,
+  arrow-group, V-07, runtime/device, dan A-011 tetap terbuka/IN_PROGRESS.
+  A-009.1 tetap BLOCKED_EXTERNAL hanya untuk closeout lint, A-012 s.d. A-040
+  TODO, dan PR #46 OPEN/non-draft tanpa merge/DONE. Prefix pada pushed HEAD
+  sebelum pembaruan: JOURNAL
+  `be6629ee8336464942ad245cab92881fb554b6399b475ee03b832f953ac3baa3`;
+  LEDGER `36e5e1ee0e558d65603893842832268e6f04925d5fbb59acc8865dc346f62d26`;
+  TRACEABILITY
+  `6a6232239b10fd82008b315c351066ef3716d7a744644d047f342bf97d63889d`;
+  blockers `3f8ec68e084cc3bbd1f53102980558e96dfca51c0f997e95273225dad5b10517`.
