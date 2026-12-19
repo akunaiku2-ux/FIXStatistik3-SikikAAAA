@@ -40,6 +40,24 @@ class OverflowUiTest {
     @Test
     fun horizontalNavigationKeepsDestinationReachableAtLargeFontAndNarrowWidth() {
         val navigations = mutableListOf<String>()
+        val destinations = listOf(
+            StatForgeDestination(
+                "data-studio",
+                "Data Studio dengan label navigasi panjang untuk pembacaan statistik",
+            ),
+            StatForgeDestination(
+                "analyze-console",
+                "Analyze Console dengan label navigasi panjang untuk analisis data",
+            ),
+            StatForgeDestination(
+                "model-canvas",
+                "Model Canvas dengan label navigasi panjang untuk pemodelan statistik",
+            ),
+            StatForgeDestination(
+                "output-studio",
+                "Output Studio dengan label navigasi panjang untuk hasil analisis",
+            ),
+        )
         composeRule.setContent {
             OverflowTestTheme {
                 CompositionLocalProvider(LocalDensity provides Density(density = 1f, fontScale = 2f)) {
@@ -48,6 +66,7 @@ class OverflowUiTest {
                             selectedId = "data-studio",
                             onNavigate = { navigations += it },
                             modifier = Modifier.fillMaxWidth(),
+                            destinations = destinations,
                             overflowLabel = MoreDestinations,
                         )
                     }
@@ -60,12 +79,12 @@ class OverflowUiTest {
         val displayed = overflow.isDisplayed()
         val bounds = overflow.getBoundsInRoot()
         val unclippedBounds = overflow.getUnclippedBoundsInRoot()
-        val destinationStates = listOf(
-            "Selected · Data Studio",
-            "Analyze Console",
-            "Model Canvas",
-            "Output Studio",
-        ).joinToString { label ->
+        val destinationStates = destinations.joinToString { destination ->
+            val label = if (destination.id == "data-studio") {
+                "Selected · ${destination.label}"
+            } else {
+                destination.label
+            }
             runCatching {
                 val node = composeRule.onNodeWithText(label)
                 "$label(displayed=${node.isDisplayed()}, bounds=${node.getBoundsInRoot()}, " +
