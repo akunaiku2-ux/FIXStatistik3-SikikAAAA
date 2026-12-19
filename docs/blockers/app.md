@@ -395,6 +395,25 @@ memakai subjek lowercase untuk setiap commit baru.
     repo, full-guard-green, dan A-011 tetap terbuka/IN_PROGRESS tanpa
     merge/DONE; B-APP-004 hanya RESOLVED_HOST untuk lingkup `ca28395`.
 
+20. Commit `f4f5066d8893b3fde524a3cfc22eb5f5bcf27123` memperluas tiga
+    diagnostik Direction-key dengan enam pemeriksaan tepi tanpa menambah
+    `@Test`: tepat satu dari dua item harus tetap fokus dan callback nol.
+    Tidak ada pilihan wrap/stay atau klaim device. Product `50508790474`/job
+    `155848196169` FAIL 1m20s karena compile test Kotlin baris 369
+    `RETURN_TYPE_MISMATCH` (`Boolean` versus `Boolean?`), build 1m15s;
+    assertion boundary belum tereksekusi dan assemble tidak tercapai. Guard
+    `50508791692` tujuh SUCCESS/dua FAIL policy; startup `50508789330` nol
+    job. Commit `c6833ca` memperbaiki nullability dengan `== true` tanpa
+    amend. Product pengganti `50509013434`/job `155848897339` SUCCESS 3m12s;
+    raw chunk 0/2/5 dari enam membuktikan FILTER kosong, test build 2m32s,
+    dan assemble app build 31s. Tidak ada artifact/XML per-case/actual edge
+    destination; bukan klaim wrap/stay atau diagnostik individual. Guard
+    `50509015452` tujuh SUCCESS/dua FAIL policy; startup `50509012241` nol
+    job. Source inventory tetap 96 `@Test`/21 file tanpa ignored. Topmost,
+    actual wrap/stay, restoration, keyboard fisik/Switch Access, V-07,
+    runtime/device, lint repo, full-guard-green, dan A-011 tetap
+    terbuka/IN_PROGRESS tanpa merge/DONE.
+
 ### B-APP-004: Pendekatan yang sudah dicoba
 
 - Memfokuskan overflow dengan Enter/Space, membuka menu, melakukan

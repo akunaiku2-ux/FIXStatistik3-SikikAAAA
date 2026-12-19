@@ -1269,3 +1269,47 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   TRACEABILITY
   `3774f2de9fe3cb620ebb9296e19fff824af1ba3a5684e03703007c6f1ea5b928`;
   blockers `b829a4135da6e832cba3d5dc2a3bc5b2b0089d3967629b437e6e85fa7f67b50b`.
+
+## 2026-12-19T16:11:45Z — A-011: boundary diagnostics dan tipe nullable
+
+- Commit `f4f5066d8893b3fde524a3cfc22eb5f5bcf27123` menambah 69 baris pada
+  satu file test tanpa menambah `@Test`. Tiga diagnostik Direction-key yang
+  ada kini menekan kedua tepi fixture dua item: tepat satu dari dua item harus
+  tetap fokus dan callback navigasi/seleksi tetap nol. Actual focus state
+  dimuat dalam pesan assertion. Ini hanya containment; tidak memilih wrap
+  versus stay, selection-on-focus, keyboard fisik, Switch Access, atau device.
+- Exact HEAD `f4f5066` product/debug `50508790474`, job `155848196169`, FAIL
+  dalam 1m20s. Raw official chunk 0/1/2 dari tiga membuktikan product/debug
+  dan FILTER kosong. `:core-designsystem:compileDebugUnitTestKotlin` gagal
+  pada baris 369 dengan `RETURN_TYPE_MISMATCH`: expected `Boolean`, actual
+  `Boolean?`; build FAIL dalam 1m15s. Assertion boundary belum tereksekusi
+  dan assemble tidak tercapai. Guard `50508791692` tujuh SUCCESS/dua FAIL
+  policy; startup `50508789330` mempunyai nol job.
+- Commit berikutnya `c6833ca6216dd24a9415c107881d8b0ab9a2a898` hanya
+  menormalisasi lookup fokus dengan `== true`; history merah tidak di-amend.
+  Exact HEAD tersebut product/debug `50509013434`, job `155848897339`,
+  SUCCESS dalam 3m12s. Raw chunk 0/2/5 dari enam membuktikan FILTER kosong,
+  compile/test Kotlin dan `:core-designsystem:testDebugUnitTest` dengan build
+  2m32s, lalu `:app:packageDebug`/`:app:assembleDebug` dengan build 31s.
+  Tidak ada artifact, XML per-case, atau actual edge destination pada log;
+  ini bukti task, bukan klaim wrap/stay atau diagnostik individual.
+- Guard `50509015452` pada `c6833ca` mempunyai tujuh SUCCESS dan dua FAIL.
+  Typos `155848899977` dan EditorConfig `155848900026` SUCCESS tanpa
+  annotation; Markdown `155848899970` tetap base/head mismatch dan pr-title
+  `155848899895` menamai sepuluh SHA historis tanpa `f4f5066`/`c6833ca`.
+  Startup `50509012241` nol job. Edit body PR sebelumnya juga memicu guard
+  `50508601097` pada `e3f9e48` dengan pola tujuh SUCCESS/dua FAIL yang sama;
+  startup `50508601285` nol job, dan annotation tidak menamai SHA baru.
+- Inventaris source tetap 96 `@Test` dalam 21 file tanpa `@Ignore`/
+  `@Disabled`, sebagai source count bukan XML `96/96`. Produksi/build tidak
+  berubah pada dua commit test ini. Topmost, actual wrap/stay, restoration,
+  keyboard fisik/Switch Access, V-07, runtime/device, lint repo, dan
+  full-guard-green tetap terbuka; A-011 IN_PROGRESS, A-009.1
+  BLOCKED_EXTERNAL hanya untuk closeout lint, A-012 s.d. A-040 TODO, dan
+  PR #46 OPEN/non-draft tanpa merge/DONE. Prefix pada pushed HEAD sebelum
+  pembaruan: JOURNAL
+  `d0d2d4c0a2be54e8a630b472f8d997afc87f22ce27fc1f3b896f9c9001d24d6d`;
+  LEDGER `bf242b700d6e1ad15ff9de3ef3303ac28204c0e851053c9e60111c3cfb5aedb5`;
+  TRACEABILITY
+  `ea28b8e0aa14d719ec64a55d6284576b7876991b65b90288edf88166dcd7807c`;
+  blockers `2f383d2bcdf55da35a1c10716b95710d8be820bd929654d358f48103f88f2ffa`.
