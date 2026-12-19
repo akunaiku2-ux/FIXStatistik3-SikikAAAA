@@ -1,5 +1,6 @@
 package id.statforge.designsystem.components
 
+import androidx.compose.ui.graphics.Color
 import id.statforge.designsystem.theme.AcademicContrastPolicy
 import id.statforge.designsystem.theme.AcademicPalette
 import id.statforge.designsystem.theme.ColorContrast
@@ -64,6 +65,34 @@ class ComponentPolicyTest {
         assertEquals(11, StatForgeAsyncStatus.entries.size)
         StatForgeAsyncStatus.entries.forEach { status ->
             assertTrue(status.symbol.isNotBlank())
+        }
+    }
+
+    @Test
+    fun splitButtonUsesExplicitEnabledAndDisabledColorTokens() {
+        listOf(AcademicPalette.light, AcademicPalette.dark, AcademicPalette.amoled).forEach { colors ->
+            val scheme = colors.colorScheme
+            val extensions = colors.extensions
+            val leading = splitButtonLeadingColors(colors)
+            val trailing = splitButtonTrailingColors(colors)
+            assertEquals(scheme.primary, leading.containerColor)
+            assertEquals(scheme.onPrimary, leading.contentColor)
+            assertEquals(Color.Transparent, trailing.containerColor)
+            assertEquals(scheme.primary, trailing.contentColor)
+            assertEquals(scheme.outline, splitButtonBorder(colors, enabled = true).color)
+            assertEquals(extensions.disabledContent, splitButtonBorder(colors, enabled = false).color)
+            listOf(leading, trailing).forEach { button ->
+                assertEquals(extensions.disabledContainer, button.disabledContainerColor)
+                assertEquals(extensions.disabledContent, button.disabledContentColor)
+                assertEquals(1f, button.disabledContainerColor.alpha)
+                assertEquals(1f, button.disabledContentColor.alpha)
+                assertTrue(
+                    ColorContrast.ratio(
+                        button.disabledContentColor,
+                        button.disabledContainerColor,
+                    ) >= ColorContrast.NORMAL_TEXT
+                )
+            }
         }
     }
 

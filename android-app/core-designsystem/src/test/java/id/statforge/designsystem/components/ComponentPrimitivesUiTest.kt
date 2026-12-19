@@ -93,6 +93,30 @@ class ComponentPrimitivesUiTest {
     }
 
     @Test
+    fun splitButtonDisabledStateBlocksBothActions() {
+        var calls = 0
+        composeRule.setContent {
+            ComponentTestTheme {
+                StatForgeSplitButton(
+                    leadingLabel = LeadingLabel,
+                    onLeadingClick = { calls++ },
+                    trailingLabel = TrailingLabel,
+                    onTrailingClick = { calls++ },
+                    enabled = false,
+                )
+            }
+        }
+
+        listOf(LeadingLabel, TrailingLabel).forEach { label ->
+            val node = composeRule.onNodeWithText(label)
+            node.assertIsDisplayed().assertIsNotEnabled()
+            node.performClick()
+            composeRule.waitForIdle()
+        }
+        assertEquals(0, calls)
+    }
+
+    @Test
     fun submitButtonBlocksBusySubmitButKeepsSupportedCancel() {
         val busy = mutableStateOf(false)
         val events = mutableListOf<String>()

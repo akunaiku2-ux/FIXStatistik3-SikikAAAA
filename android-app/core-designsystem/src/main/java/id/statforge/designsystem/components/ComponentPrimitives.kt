@@ -1,11 +1,13 @@
 package id.statforge.designsystem.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -17,13 +19,16 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import id.statforge.core.designsystem.R
 import id.statforge.designsystem.theme.LocalStatForgeColors
 import id.statforge.designsystem.theme.LocalStatForgeShapes
 import id.statforge.designsystem.theme.LocalStatForgeSpacing
 import id.statforge.designsystem.theme.LocalStatForgeTypography
+import id.statforge.designsystem.theme.ResolvedColors
 
 /** A real gateway fraction, normalized and validated before it reaches a progress composable. */
 @JvmInline
@@ -165,6 +170,25 @@ fun StatForgeSubmitButton(
     }
 }
 
+internal fun splitButtonLeadingColors(colors: ResolvedColors): ButtonColors = ButtonColors(
+    containerColor = colors.colorScheme.primary,
+    contentColor = colors.colorScheme.onPrimary,
+    disabledContainerColor = colors.extensions.disabledContainer,
+    disabledContentColor = colors.extensions.disabledContent,
+)
+
+internal fun splitButtonTrailingColors(colors: ResolvedColors): ButtonColors = ButtonColors(
+    containerColor = Color.Transparent,
+    contentColor = colors.colorScheme.primary,
+    disabledContainerColor = colors.extensions.disabledContainer,
+    disabledContentColor = colors.extensions.disabledContent,
+)
+
+internal fun splitButtonBorder(colors: ResolvedColors, enabled: Boolean): BorderStroke = BorderStroke(
+    width = 1.dp,
+    color = if (enabled) colors.colorScheme.outline else colors.extensions.disabledContent,
+)
+
 /** A primary action and a distinct contextual action, using the pinned stable split layout. */
 @Composable
 fun StatForgeSplitButton(
@@ -175,7 +199,7 @@ fun StatForgeSplitButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
-    val colors = LocalStatForgeColors.current.colorScheme
+    val resolvedColors = LocalStatForgeColors.current
     val typography = LocalStatForgeTypography.current
     val shapes = LocalStatForgeShapes.current
     val leadingShape = shapes.connected(index = 0, count = 2)
@@ -186,10 +210,7 @@ fun StatForgeSplitButton(
                 onClick = onLeadingClick,
                 enabled = enabled,
                 shapes = SplitButtonShapes(leadingShape, leadingShape, null),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = colors.primary,
-                    contentColor = colors.onPrimary,
-                ),
+                colors = splitButtonLeadingColors(resolvedColors),
                 contentPadding = PaddingValues(
                     horizontal = LocalStatForgeSpacing.current.md,
                     vertical = LocalStatForgeSpacing.current.sm,
@@ -203,12 +224,9 @@ fun StatForgeSplitButton(
                 onClick = onTrailingClick,
                 enabled = enabled,
                 shapes = SplitButtonShapes(trailingShape, trailingShape, null),
-                colors = ButtonDefaults.outlinedButtonColors(
-                    containerColor = androidx.compose.ui.graphics.Color.Transparent,
-                    contentColor = colors.primary,
-                ),
+                colors = splitButtonTrailingColors(resolvedColors),
                 elevation = null,
-                border = ButtonDefaults.outlinedButtonBorder(enabled),
+                border = splitButtonBorder(resolvedColors, enabled),
                 contentPadding = PaddingValues(
                     horizontal = LocalStatForgeSpacing.current.md,
                     vertical = LocalStatForgeSpacing.current.sm,
