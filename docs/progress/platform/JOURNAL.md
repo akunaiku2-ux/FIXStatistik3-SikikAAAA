@@ -824,3 +824,22 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   mengalami `startup_failure`; ini bukan check yang berhasil dan tidak
   digunakan sebagai bukti enforcement. P-009 tetap `IN_PROGRESS` sampai PR
   digabung ke `main`.
+
+## 2026-12-19 — P-009: merge dan penyelesaian
+
+- PR [#67](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/67)
+  squash-merged ke `main` pada `2026-12-19T16:51:41Z` sebagai commit
+  [87cc1f380b91b760452e8d1c37a29e374c60d8aa](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/commit/87cc1f380b91b760452e8d1c37a29e374c60d8aa).
+- Pemeriksaan pasca-merge pada commit itu lulus: `ci-guard`
+  [50513549978](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50513549978),
+  `workflow-lint` [50513549844](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50513549844),
+  dan audit PLATFORM
+  [50513549798](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50513549798).
+- Bukti Android sebelum merge tetap menjadi dasar acceptance: mode Rust-absent
+  [50502294328](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50502294328)
+  dan mode Rust-present dengan tes adapter, UniFFI, JNA, serta gate ELF 16 KB
+  [50502527924](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50502527924)
+  lulus pada tree implementasi yang kini ada di `main`.
+- P-009 kini `DONE`. `rust-core/Cargo.lock` tetap tidak tersedia, sehingga
+  parity lockfile tidak diklaim. P-010 tetap terpisah untuk tooling APK/AAB
+  yang dapat digunakan ulang dan integrasi CI.
