@@ -350,6 +350,17 @@ memakai subjek lowercase untuk setiap commit baru.
     Kontrol raw ini tidak menggantikan Escape StatForge, Escape topmost
     berlapis, Direction-key grouped-choice, restoration sheet/dialog, atau
     validasi keyboard fisik/Switch Access/device; semuanya tetap terbuka.
+17. Increment test-only berikutnya menambah enam diagnostik pending: Escape
+    vertical/profile StatForge, owner window untuk dua Popup, dan Direction-key
+    interior horizontal/vertical/profile. Escape StatForge menassert nol
+    callback/node menu nol/final trigger focus, bukan urutan restoration.
+    Topmost mencatat rootId/`hasWindowFocus`/focus/hierarki dan hanya dispatch
+    jika tepat satu owner fokus; owner ambigu adalah batas diagnostik host,
+    sedangkan direct-to-second bukan bukti LIFO. Arrow tidak mengasumsikan
+    wrapping atau selection-on-focus. Source inventory pending menjadi 97
+    `@Test`/21 file tanpa ignored, bukan XML; produksi/build tidak berubah dan
+    hasil exact-HEAD baru belum diklaim. Green terakhir tetap `28028be`/
+    `50503086824`; seluruh acceptance di atas tetap terbuka.
 
 ### B-APP-004: Pendekatan yang sudah dicoba
 

@@ -2,6 +2,7 @@ package id.statforge.designsystem.components
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -192,6 +193,111 @@ class ComponentFocusUiTest {
         composeRule.waitForIdle()
 
         assertEquals(listOf("navigation:second", "profile:second"), events)
+    }
+
+    @Test
+    fun horizontalNavigationDirectionKeysMoveFocusWithoutActivation() {
+        val navigations = mutableListOf<String>()
+        val destinations = listOf(
+            StatForgeDestination("first", "First destination"),
+            StatForgeDestination("second", "Second destination"),
+        )
+        composeRule.setContent {
+            ComponentFocusTheme {
+                Box(Modifier.width(480.dp)) {
+                    StatForgeHorizontalNavigation(
+                        selectedId = "first",
+                        onNavigate = { navigations += it },
+                        destinations = destinations,
+                        overflowLabel = "More destinations",
+                    )
+                }
+            }
+        }
+
+        val first = composeRule.onNodeWithTag("destination-item-first")
+        val second = composeRule.onNodeWithTag("destination-item-second")
+        first.requestFocus()
+        composeRule.waitForIdle()
+        first.assertIsFocused()
+        first.performKeyInput { pressKey(Key.DirectionRight) }
+        composeRule.waitForIdle()
+        second.assertIsFocused()
+        second.performKeyInput { pressKey(Key.DirectionLeft) }
+        composeRule.waitForIdle()
+        first.assertIsFocused()
+
+        assertEquals(0, navigations.size)
+    }
+
+    @Test
+    fun verticalNavigationDirectionKeysMoveFocusWithoutActivation() {
+        val navigations = mutableListOf<String>()
+        val destinations = listOf(
+            StatForgeDestination("first", "First destination"),
+            StatForgeDestination("second", "Second destination"),
+        )
+        composeRule.setContent {
+            ComponentFocusTheme {
+                Box(Modifier.width(280.dp).height(180.dp)) {
+                    StatForgeVerticalNavigation(
+                        selectedId = "first",
+                        onNavigate = { navigations += it },
+                        destinations = destinations,
+                        overflowLabel = "More destinations",
+                    )
+                }
+            }
+        }
+
+        val first = composeRule.onNodeWithTag("destination-item-first")
+        val second = composeRule.onNodeWithTag("destination-item-second")
+        first.requestFocus()
+        composeRule.waitForIdle()
+        first.assertIsFocused()
+        first.performKeyInput { pressKey(Key.DirectionDown) }
+        composeRule.waitForIdle()
+        second.assertIsFocused()
+        second.performKeyInput { pressKey(Key.DirectionUp) }
+        composeRule.waitForIdle()
+        first.assertIsFocused()
+
+        assertEquals(0, navigations.size)
+    }
+
+    @Test
+    fun profileGroupDirectionKeysMoveFocusWithoutSelection() {
+        val selections = mutableListOf<String>()
+        val profiles = listOf(
+            StatForgeProfileOption("first", "First profile"),
+            StatForgeProfileOption("second", "Second profile"),
+        )
+        composeRule.setContent {
+            ComponentFocusTheme {
+                Box(Modifier.width(480.dp)) {
+                    StatForgeProfileGroup(
+                        selectedId = "first",
+                        onSelected = { selections += it },
+                        options = profiles,
+                        overflowLabel = "More profiles",
+                    )
+                }
+            }
+        }
+
+        val first = composeRule.onNodeWithTag("profile-item-first")
+        val second = composeRule.onNodeWithTag("profile-item-second")
+        first.requestFocus()
+        composeRule.waitForIdle()
+        first.assertIsFocused()
+        first.performKeyInput { pressKey(Key.DirectionRight) }
+        composeRule.waitForIdle()
+        second.assertIsFocused()
+        second.performKeyInput { pressKey(Key.DirectionLeft) }
+        composeRule.waitForIdle()
+        first.assertIsFocused()
+
+        assertEquals(0, selections.size)
     }
 
     private companion object {

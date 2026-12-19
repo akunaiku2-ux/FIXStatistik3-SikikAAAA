@@ -1139,3 +1139,46 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   TRACEABILITY
   `6a6232239b10fd82008b315c351066ef3716d7a744644d047f342bf97d63889d`;
   blockers `3f8ec68e084cc3bbd1f53102980558e96dfca51c0f997e95273225dad5b10517`.
+
+## 2026-12-19T15:18:55Z — A-011: diagnostik StatForge/topmost/arrow pending
+
+- Checkpoint hijau `28028be` dan docs `497dd1d` telah disinkronkan ke PR #46;
+  readback body exact 8.923 byte pada HEAD `497dd1d`, status tetap OPEN/
+  non-draft/UNSTABLE tanpa merge. Issue #51 comment `7869486632` juga
+  readback exact setelah attempt awal memakai raw-field `-f` mengirim literal
+  path dan segera dikoreksi melalui PATCH dengan file-field `-F`; tidak ada
+  comment duplikat. Perbandingan raw message/hook-copy untuk `8cd2fe8`,
+  `28028be`, dan `497dd1d` semuanya exact dengan `Agent: app` terakhir.
+- Increment test-only berikutnya menambah dua Escape StatForge: vertical
+  overflow dan profile overflow masing-masing menassert nol callback, node
+  menu nol, dan final trigger focus setelah down/up Escape melalui ancestor
+  view dari `ViewRootForTest`. Nama test tidak mengklaim transisi restoration.
+  Helper memuat target, hierarki kelas view, keyDispatcherState, hasil down/up,
+  tracking, dan cancellation agar owner dapat diatribusi dari raw failure.
+- Satu diagnostik dua `Popup` focusable memisahkan parent/first/second melalui
+  rootId, `hasWindowFocus`, focus view/root, dan hierarki. Event hanya dikirim
+  jika tepat satu owner window fokus teridentifikasi; expectation adalah
+  second dismiss tepat satu kali sementara first tetap ada. Owner kosong atau
+  ambigu menghasilkan kegagalan diagnostik `not-dispatched`, bukan bukti defek
+  produksi. Mengirim langsung ke second tanpa owner fokus tidak diterima
+  sebagai bukti topmost/LIFO.
+- Tiga test Direction-key menguji horizontal Right/Left, vertical Down/Up,
+  dan profile Right/Left untuk perpindahan focus antar item interior serta nol
+  callback. Tidak ada assertion wrapping, selection-on-focus, device, atau
+  Switch Access yang belum dispesifikasi/dibuktikan. Source pinned
+  AndroidComposeView mempunyai focusSearch directional default; hasil test
+  masih diperlukan untuk membuktikan perilaku fixture StatForge aktual.
+- Inventaris source menjadi 97 `@Test` dalam 21 file tanpa `@Ignore`/
+  `@Disabled`, enam lebih banyak dari checkpoint hijau; ini hitungan source
+  pending, bukan XML `97/97`. Produksi/build tidak berubah dan hasil exact-HEAD
+  baru belum diklaim. Green terakhir tetap `28028be`/run `50503086824`.
+- B-APP-004 tetap RESOLVED_HOST hanya untuk lingkup `ca28395`; Escape
+  StatForge, topmost, restoration, arrow boundary, V-07, runtime/device, dan
+  A-011 tetap terbuka/IN_PROGRESS. A-009.1 BLOCKED_EXTERNAL hanya untuk
+  closeout lint, A-012 s.d. A-040 TODO, tanpa merge/DONE. Prefix pada pushed
+  HEAD sebelum pembaruan: JOURNAL
+  `951b3c036e8acaf4a371ef3d7018340d448de9ca5559e3daed92186d381a3ecb`;
+  LEDGER `a7906dcfd47b3b009fb076048330bf7fefc5596b9dac8dda9cd9ba5ff9d43bd0`;
+  TRACEABILITY
+  `024e17cd9268916a393f7001d71f727c1a5b3b66a6765ea8799c804613a11701`;
+  blockers `09344c1b31979e9d7277ea888bec7ebcdadea59d79273ec4eabfdafe34336a27`.
