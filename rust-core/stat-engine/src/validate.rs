@@ -138,13 +138,20 @@ pub fn validate_request_json(request_json: &str, dataset: Option<&Dataset>) -> V
                     match ds.frame().column(name) {
                         Ok(col) => {
                             if want_numeric {
-                                let dt = col.dtype().to_string();
-                                let short = if dt.contains("Float") {
-                                    "f64"
-                                } else if dt.contains("Int") || dt.contains("UInt") {
-                                    "i64"
-                                } else {
-                                    "str"
+                                // Display prints short names ("f64"), so
+                                // match the enum, not substrings.
+                                let short = match col.dtype() {
+                                    polars::prelude::DataType::Float32
+                                    | polars::prelude::DataType::Float64 => "f64",
+                                    polars::prelude::DataType::Int8
+                                    | polars::prelude::DataType::Int16
+                                    | polars::prelude::DataType::Int32
+                                    | polars::prelude::DataType::Int64
+                                    | polars::prelude::DataType::UInt8
+                                    | polars::prelude::DataType::UInt16
+                                    | polars::prelude::DataType::UInt32
+                                    | polars::prelude::DataType::UInt64 => "i64",
+                                    _ => "str",
                                 };
                                 if !numeric_dtype(short) {
                                     issues.push(issue(
