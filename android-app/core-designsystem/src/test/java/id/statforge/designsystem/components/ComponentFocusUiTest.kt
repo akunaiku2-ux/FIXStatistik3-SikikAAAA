@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -101,7 +102,10 @@ class ComponentFocusUiTest {
         composeRule.onRoot().performKeyInput { pressKey(Key.Tab) }
         composeRule.waitForIdle()
 
-        composeRule.onNodeWithText(FirstLabel).assertIsNotFocused()
+        val disabled = composeRule.onNodeWithText(FirstLabel)
+        val focused = disabled.fetchSemanticsNode().config
+            .getOrElseNullable(SemanticsProperties.Focused) { false }
+        assertEquals(false, focused)
         composeRule.onNodeWithText(SecondLabel).assertIsFocused()
     }
 
