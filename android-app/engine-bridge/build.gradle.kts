@@ -15,9 +15,9 @@ val compileSdkParts = providers.gradleProperty("statforge.compileSdk").get().spl
 require(compileSdkParts.size in 1..2 && compileSdkParts.all { it.toIntOrNull() != null }) {
     "statforge.compileSdk must be an API level with an optional numeric minor version"
 }
-val compileSdkVersion = compileSdkParts[0].toInt()
+val compileSdkApiLevel = compileSdkParts[0].toInt()
 val compileSdkMinorVersion = compileSdkParts.getOrElse(1) { "0" }.toInt()
-require(minimumSdk > 0 && targetSdk >= minimumSdk && compileSdkVersion >= targetSdk) {
+require(minimumSdk > 0 && targetSdk >= minimumSdk && compileSdkApiLevel >= targetSdk) {
     "Android SDK properties must satisfy 0 < minSdk <= targetSdk <= compileSdk"
 }
 
@@ -170,7 +170,7 @@ val uniffiBindgenExecutable = uniffiBindgenRoot.map {
 
 android {
     namespace = "id.statforge.bridge"
-    compileSdk = compileSdkVersion
+    compileSdk = compileSdkApiLevel
     compileSdkMinor = compileSdkMinorVersion
 
     defaultConfig {

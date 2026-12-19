@@ -45,6 +45,19 @@ class NativeEngineGatewayTest {
     }
 
     @Test
+    fun forwardsJobPollingCancellationAndClose() {
+        val nativeSession = RecordingSession()
+        val job = NativeEngineGateway(FakeBindings(nativeSession)).newSession().runMethod("{}")
+
+        assertEquals("job", job.poll())
+        job.cancel()
+        job.close()
+
+        assertTrue(nativeSession.lastJob.cancelled)
+        assertTrue(nativeSession.lastJob.closed)
+    }
+
+    @Test
     fun wrapsBridgeErrorJsonWithoutChangingItsPayload() {
         val session = NativeEngineGateway(FakeBindings(FailingSession())).newSession()
         val exception = assertThrows(EngineException::class.java) {
@@ -81,6 +94,7 @@ class NativeEngineGatewayTest {
         var limit: UInt? = null
         var columns: List<UInt>? = null
         var scriptDatasetId: String? = null
+        val lastJob = RecordingJob()
 
         override fun datasetOpen(path: String, format: String, optionsJson: String): String = "opened"
 
@@ -110,7 +124,7 @@ class NativeEngineGatewayTest {
 
         override fun validateRequest(requestJson: String): String = "valid"
 
-        override fun runMethod(requestJson: String): NativeJobBindings = RecordingJob()
+        override fun runMethod(requestJson: String): NativeJobBindings = lastJob
 
         override fun runScript(
             language: String,
@@ -118,7 +132,7 @@ class NativeEngineGatewayTest {
             datasetIdOrEmpty: String,
         ): NativeJobBindings {
             scriptDatasetId = datasetIdOrEmpty
-            return RecordingJob()
+            return lastJob
         }
 
         override fun modelImport(path: String, format: String): String = "imported"
@@ -139,9 +153,16 @@ class NativeEngineGatewayTest {
     }
 
     private class RecordingJob : NativeJobBindings {
+        var cancelled = false
+        var closed = false
+
         override fun poll(): String = "job"
-        override fun cancel() = Unit
-        override fun close() = Unit
+        override fun cancel() {
+            cancelled = true
+        }
+        override fun close() {
+            closed = true
+        }
     }
 
     private companion object {

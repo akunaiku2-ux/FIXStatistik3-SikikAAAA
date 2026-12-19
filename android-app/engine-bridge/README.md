@@ -29,10 +29,12 @@ library remains configurable without CORE.
 The bridge reads `statforge.minSdk`, `statforge.compileSdk`, and
 `statforge.targetSdk` from `android-app/gradle.properties`. The SDK values are
 validated together; `targetSdk` is application-only and is not assigned to
-this library. Android and Kotlin plugins use the root project's version-catalog
-aliases. The module declares the Maven Central AAR used by UniFFI's upstream
-Android fixture, `net.java.dev.jna:jna:5.18.1@aar`; artifact resolution has not
-been verified here.
+this library. The Android library plugin uses the root project's
+version-catalog alias. With the repository's AGP 9.5.3 configuration, the
+module does not reapply `org.jetbrains.kotlin.android`. The module declares a
+Maven Central AAR from UniFFI's upstream Android fixture:
+`net.java.dev.jna:jna:5.18.1@aar`. Artifact resolution has not been verified
+here.
 
 ## Commands
 

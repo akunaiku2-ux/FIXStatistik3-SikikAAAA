@@ -701,3 +701,32 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - Plugin Kotlin Android dihapus hanya dari `engine-bridge`; `printf` dirapikan.
   Rerun actionlint dan `dev-android` pada head baru diperlukan. Hasil build
   bridge belum sukses; P-009 tetap `IN_PROGRESS`.
+
+## 2026-12-19 — P-009: perbaikan nama properti SDK
+
+- Head `b1e1bd6` menyelesaikan CI biasa: `ci-guard` run
+  [50490724906](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50490724906),
+  `workflow-lint`/actionlint [50490724937](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50490724937),
+  dan audit [50490724969](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50490724969)
+  lulus.
+- `dev-android` [run 50490721685](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50490721685)
+  melewati konflik plugin tetapi gagal saat kompilasi skrip Kotlin DSL:
+  `Assignment type mismatch: actual type is 'String?', but 'Int?' was
+  expected` pada `compileSdk = compileSdkVersion` (baris 173). Variabel lokal
+  sebelumnya dinamai sama dengan properti DSL; diganti ke nama tidak ambigu
+  `compileSdkApiLevel`, dan README kini mencatat plugin Kotlin tidak
+  diaplikasikan terpisah pada modul ini. Rerun akan mengonfirmasi hipotesis.
+- P-009 tetap `IN_PROGRESS`: belum berhasil melewati konfigurasi/build
+  `engine-bridge`; test adapter, JNA, ELF, dan lock parity belum diverifikasi.
+
+### Addendum — `EngineJob` mapping
+
+- Pemeriksaan terpisah mengonfirmasi permukaan `EngineJob` adalah `poll()` dan
+  `cancel()`; `stat-ffi::Job` mengekspor kedua metode dan adapter
+  `NativeEngineJob` meneruskannya. `AutoCloseable.close()` diteruskan ke
+  `job.close()` yang dihasilkan UniFFI. Ini menyelesaikan false alarm dari
+  perbandingan flat yang sebelumnya mencampur metode Job dengan Session.
+- Ditambahkan tes adapter `forwardsJobPollingCancellationAndClose`, yang
+  memverifikasi `runMethod` mengembalikan wrapper job dan meneruskan poll,
+  cancel, serta close. Tes belum dikompilasi/dijalankan karena Android build
+  belum melewati konfigurasi Kotlin DSL.
