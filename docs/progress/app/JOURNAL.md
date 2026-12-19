@@ -734,3 +734,39 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   TRACEABILITY
   `039cb2a85bd221bf85c9cb7c65b9a5cff83ea263d5f13140098660262761d0ce`;
   blockers `ef29142a7b89bbec8720ae95e1f2446af44dbe20d00be3455c6785ad05b7d78c`.
+
+## 2026-12-19T12:47:53Z — A-011: retry dependency dan koreksi EditorConfig
+
+- `70b5d82cb5d13abb07ab0465ae009c82f3498b76` menarik probe dan mencatat
+  bukti. Attempt pertama product `50488791009`, job `155786644546`, FAIL
+  sebelum kompilasi karena plugin Kotlin `2.5.0` tidak dapat diresolve dari
+  tiga repository; raw log tetap membuktikan `FILTER:` kosong. Ini tidak
+  dihapus atau ditafsirkan sebagai kegagalan test.
+- Guard `50488795420` pada SHA tersebut mempunyai enam job SUCCESS dan tiga
+  FAIL. Markdown `155786654035` masih hanya base-identity; pr-title
+  `155786653874` masih sepuluh subjek lama. EditorConfig `155786654110`
+  menemukan tiga continuation ordered-list pada `docs/blockers/app.md` baris
+  205–208, 210–212, dan 214–217 dengan left-padding bukan kelipatan dua.
+  Checkpoint ini mengubahnya menjadi empat spasi. Unduhan binary resmi lokal
+  gagal pada SSL release-assets, sehingga tidak ada klaim binary lokal hijau.
+- Rerun failed job sekali menghasilkan attempt baru `155787064623` pada run
+  dan SHA yang sama, lalu SUCCESS. Raw chunk 0 membuktikan `WORKSPACE=product`,
+  `VARIANT=debug`, dan `FILTER:` kosong; chunk 2 membuktikan
+  `:core-designsystem:testDebugUnitTest` dan `BUILD SUCCESSFUL in 2m 10s`;
+  chunk 5 membuktikan `:app:packageDebug`, `:app:assembleDebug`, dan
+  `BUILD SUCCESSFUL in 27s`. Attempt merah pertama tetap bagian dari riwayat.
+- Inventaris tetap 83 `@Test` dalam 20 file tanpa ignored sebagai hitungan
+  source; raw log sukses tidak mengekspor hitungan XML per-case. Commit
+  berikutnya hanya memuat dokumen/whitespace dan tree `android-app/` tetap
+  byte-identik dengan `70b5d82`, sehingga tidak ada dispatch product duplikat.
+  Guard exact-HEAD baru tetap wajib dibaca.
+- B-APP-004 tetap OPEN untuk keyboard popup; keberhasilan suite setelah
+  penarikan bukan bukti keyboard menu. A-011 tetap IN_PROGRESS, A-009.1 tetap
+  BLOCKED_EXTERNAL hanya untuk closeout lint, A-012 s.d. A-040 TODO, dan tidak
+  ada device, merge, full-guard-green, atau DONE yang diklaim. Prefix pada
+  pushed HEAD sebelum pembaruan: JOURNAL
+  `1253be8a692e3faca6b6589504a61700401ed8739ca329067a907044dd194546`;
+  LEDGER `9186f2c290c27752b076181680808c38ea6aeecf7d65f60f2b0bfe67085ff89d`;
+  TRACEABILITY
+  `c3e5eef3004155ca1d045095bae594e1d6969984f8345dcecd755a2759b76766`;
+  blockers `8c95b95a58959d674f14872edb25bad4fc34216c427ff14d8286e43b3c3e4696`.

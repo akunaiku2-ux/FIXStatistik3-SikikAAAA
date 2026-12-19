@@ -202,19 +202,26 @@ memakai subjek lowercase untuk setiap commit baru.
 ### B-APP-004: Bukti
 
 1. `a12352ff3db4cc818c2ede38114487e91deb9492` menambahkan dua probe menu.
-   Product/debug `50487852545` (job `155783764325`) menjalankan full
-   unfiltered suite dan gagal pada tepat dua dari 85 tes: item
-   `destination-menu-output-studio` dan `profile-menu-neutral` tetap
-   `Focused=false` setelah `requestFocus()`.
+    Product/debug `50487852545` (job `155783764325`) menjalankan full
+    unfiltered suite dan gagal pada tepat dua dari 85 tes: item
+    `destination-menu-output-studio` dan `profile-menu-neutral` tetap
+    `Focused=false` setelah `requestFocus()`.
 2. `5c5c6752a98f9188408b2c9b7ed9e6d4f5e8b632` menambahkan injeksi Tab melalui
-   owner item sebelum request focus. Product/debug `50488318339` (job
-   `155785195861`) tetap gagal pada dua tes dan assertion yang sama. Tidak
-   ada callback item atau disposal sesudah assertion yang dapat diklaim.
+    owner item sebelum request focus. Product/debug `50488318339` (job
+    `155785195861`) tetap gagal pada dua tes dan assertion yang sama. Tidak
+    ada callback item atau disposal sesudah assertion yang dapat diklaim.
 3. Kedua probe ditarik dari suite default dan file test dikembalikan
-   byte-exact ke `1b42a95`; tidak ada ignore/disable/filter. SHA, run, dan
-   kegagalan tetap tersedia pada pushed history serta JOURNAL. Inventaris 83
-   `@Test` adalah hitungan source dan membutuhkan run HEAD baru sebelum
-   diklaim sebagai hasil hijau.
+    byte-exact ke `1b42a95`; tidak ada ignore/disable/filter. SHA, run, dan
+    kegagalan tetap tersedia pada pushed history serta JOURNAL. Inventaris 83
+    `@Test` adalah hitungan source dan membutuhkan run HEAD baru sebelum
+    diklaim sebagai hasil hijau.
+4. Attempt pertama `70b5d82` pada job `155786644546` gagal resolusi plugin
+    Kotlin sebelum kompilasi. Rerun attempt `155787064623` pada run
+    `50488791009` kemudian SUCCESS; raw chunk 0/2/5 membuktikan FILTER kosong,
+    test task design-system dengan build 2m 10s, serta assemble app dengan
+    build 27s. Guard `50488795420` juga menemukan tiga error indentasi
+    ordered-list EditorConfig; continuation telah dinormalisasi menjadi empat
+    spasi pada checkpoint dokumentasi berikutnya. Attempt merah tetap tercatat.
 
 ### B-APP-004: Pendekatan yang sudah dicoba
 
