@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:statforge:contract:v1:dataset-info",
+  "title": "DatasetInfo (Bridge Contract v1, Charter A.7.3)",
+  "$comment": "Derived from docs/agents/platform/MASTER_PROMPT.md A.7.3; the Charter is normative.",
+  "type": "object",
+  "required": [
+    "dataset_id",
+    "name",
+    "n_rows",
+    "n_cols",
+    "revision",
+    "can_undo",
+    "can_redo",
+    "filter_active",
+    "weight_col",
+    "split_cols",
+    "columns"
+  ],
+  "properties": {
+    "dataset_id": { "$ref": "urn:statforge:contract:v1:common#/$defs/nonEmptyString" },
+    "name": { "type": "string" },
+    "n_rows": { "$ref": "urn:statforge:contract:v1:common#/$defs/nonNegativeInteger" },
+    "n_cols": { "$ref": "urn:statforge:contract:v1:common#/$defs/nonNegativeInteger" },
+    "revision": { "$ref": "urn:statforge:contract:v1:common#/$defs/nonNegativeInteger" },
+    "can_undo": { "type": "boolean" },
+    "can_redo": { "type": "boolean" },
+    "filter_active": { "type": "boolean" },
+    "weight_col": {
+      "type": ["string", "null"]
+    },
+    "split_cols": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "columns": {
+      "type": "array",
+      "items": { "$ref": "urn:statforge:contract:v1:common#/$defs/datasetColumn" }
+    }
+  }
+}

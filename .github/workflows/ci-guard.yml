@@ -210,6 +210,19 @@ jobs:
         run: node qa/markdown-lint/check-structured.cjs
       - name: Lint tracked Markdown and protect journal history
         run: node qa/markdown-lint/check-markdown.cjs
+  contract-schemas:
+    if: github.event_name != 'pull_request_target'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.0.0
+        with:
+          node-version: '22'
+      - name: Install locked JSON Schema validator
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix qa/contract-tests
+      - name: Validate Bridge Contract schemas and fixtures
+        run: npm test --prefix qa/contract-tests
   links-local:
     if: github.event_name != 'pull_request_target'
     runs-on: ubuntu-latest

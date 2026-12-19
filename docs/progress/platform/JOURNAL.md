@@ -530,3 +530,24 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   tidak ada file request baru dari CORE/APP. P-003 tetap `BLOCKED_EXTERNAL`;
   Issue #48 tetap terbuka tanpa klaim enforcement target-event atau branch
   protection sisi server.
+
+## 2026-12-19 — Implementasi P-008 menunggu CI
+
+- Ditambahkan tujuh schema kontrak (DatasetInfo, Rows window, Request, Result,
+  katalog metode, `validate_request`, dan error manusiawi) serta satu schema
+  definisi bersama di `contracts/v1/`. Semuanya Draft 2020-12, memakai `$id`
+  URN lokal, dan mempertahankan properti tambahan serta blok Result bertipe
+  tidak dikenal demi kompatibilitas aditif.
+- `contracts/v1/README.md` menjelaskan peta skema, batas validasi lintas-field,
+  sifat normatif Charter, dan bahwa fixture bukan katalog produk atau keluaran
+  mesin nyata. `qa/contract-tests/` memakai AJV 8.20.0 terkunci; 8 subtes
+  memeriksa meta-schema, kompilasi `$ref`, payload positif/negatif dan daftar
+  kode error baku. Job `contract-schemas` ditambahkan pada `ci-guard.yml`.
+- Verifikasi lokal: suite kontrak 8/8, Markdown Node 11/11, repo-hygiene 36/36,
+  ownership 9/9, platform setup 5/5, `scripts/status.sh --check`, dan
+  `git diff --check` lulus. Menunggu pemeriksaan CI pada PR sebelum menandai
+  P-008 selesai.
+- Batas sengaja dipertahankan: tidak ada katalog CORE atau keluaran engine
+  nyata; integrasi terhadap payload produksi belum dapat diklaim. Kesetaraan
+  panjang array, dimensi tabel/grafik, dan relasi graf model memerlukan validasi
+  runtime di luar JSON Schema.

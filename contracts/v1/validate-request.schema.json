@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:statforge:contract:v1:validate-request",
+  "$comment": "Derived from docs/agents/platform/MASTER_PROMPT.md A.7.5; the fix member is explicitly nullable.",
+  "title": "validate_request response (Bridge Contract v1, Charter A.7.5)",
+  "type": "object",
+  "required": ["ok", "issues"],
+  "properties": {
+    "ok": { "type": "boolean" },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["severity", "slot", "column", "code", "message_id", "message_en", "fix"],
+        "properties": {
+          "severity": { "type": "string", "enum": ["error", "warning", "info"] },
+          "slot": { "type": ["string", "null"] },
+          "column": { "type": ["string", "null"] },
+          "code": { "type": "string" },
+          "message_id": { "type": "string" },
+          "message_en": { "type": "string" },
+          "fix": {
+            "anyOf": [
+              { "type": "null" },
+              { "$ref": "urn:statforge:contract:v1:common#/$defs/action" }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

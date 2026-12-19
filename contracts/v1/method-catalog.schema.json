@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:statforge:contract:v1:method-catalog",
+  "$comment": "Derived from docs/agents/platform/MASTER_PROMPT.md A.7.4; CORE remains the owner of the canonical list_methods catalog.",
+  "title": "Method catalog (Bridge Contract v1, Charter A.7.4)",
+  "type": "object",
+  "required": ["contract", "methods"],
+  "properties": {
+    "contract": { "const": "1.0" },
+    "methods": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/method" }
+    }
+  },
+  "$defs": {
+    "method": {
+      "type": "object",
+      "required": ["id", "tier", "family", "priority", "title_id", "title_en", "description_id", "description_en", "status", "profiles_supported", "slots", "options", "references", "supports_canvas"],
+      "properties": {
+        "id": { "$ref": "urn:statforge:contract:v1:common#/$defs/nonEmptyString" },
+        "tier": { "type": "string", "enum": ["general", "econ", "causal", "sem", "script"] },
+        "family": { "type": "string" },
+        "priority": { "type": "string", "enum": ["P1", "P2"] },
+        "title_id": { "type": "string" },
+        "title_en": { "type": "string" },
+        "description_id": { "type": "string" },
+        "description_en": { "type": "string" },
+        "status": { "type": "string", "enum": ["implemented", "planned"] },
+        "profiles_supported": {
+          "type": "array",
+          "items": { "$ref": "urn:statforge:contract:v1:common#/$defs/profile" }
+        },
+        "slots": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/slot" }
+        },
+        "options": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/option" }
+        },
+        "references": {
+          "type": "array",
+          "items": { "$ref": "urn:statforge:contract:v1:common#/$defs/reference" }
+        },
+        "supports_canvas": { "type": "boolean" }
+      }
+    },
+    "slot": {
+      "type": "object",
+      "required": ["key", "label_id", "label_en", "accepts", "min", "max", "required"],
+      "properties": {
+        "key": { "$ref": "urn:statforge:contract:v1:common#/$defs/nonEmptyString" },
+        "label_id": { "type": "string" },
+        "label_en": { "type": "string" },
+        "accepts": {
+          "type": "object",
+          "required": ["measures", "dtypes"],
+          "properties": {
+            "measures": {
+              "type": "array",
+              "items": { "$ref": "urn:statforge:contract:v1:common#/$defs/measure" }
+            },
+            "dtypes": {
+              "type": "array",
+              "items": { "$ref": "urn:statforge:contract:v1:common#/$defs/dtype" }
+            }
+          }
+        },
+        "min": { "$ref": "urn:statforge:contract:v1:common#/$defs/nonNegativeInteger" },
+        "max": { "$ref": "urn:statforge:contract:v1:common#/$defs/nonNegativeInteger" },
+        "required": { "type": "boolean" }
+      }
+    },
+    "option": {
+      "type": "object",
+      "required": ["key", "type", "default", "advanced", "label_id", "label_en"],
+      "properties": {
+        "key": { "$ref": "urn:statforge:contract:v1:common#/$defs/nonEmptyString" },
+        "type": { "type": "string", "enum": ["bool", "int", "float", "enum", "string"] },
+        "default": {},
+        "default_by_profile": { "type": "object" },
+        "advanced": { "type": "boolean" },
+        "choices": { "type": "array" },
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "label_id": { "type": "string" },
+        "label_en": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "bool" } }, "required": ["type"] },
+          "then": { "properties": { "default": { "type": "boolean" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "int" } }, "required": ["type"] },
+          "then": {
+            "properties": {
+              "default": { "type": "integer" },
+              "min": { "type": "integer" },
+              "max": { "type": "integer" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "float" } }, "required": ["type"] },
+          "then": { "properties": { "default": { "type": "number" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "enum" } }, "required": ["type"] },
+          "then": { "properties": { "default": { "type": "string" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "string" } }, "required": ["type"] },
+          "then": { "properties": { "default": { "type": "string" } } }
+        }
+      ]
+    }
+  }
+}
