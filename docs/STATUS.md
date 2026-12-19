@@ -1,7 +1,7 @@
 <!-- Dihasilkan oleh scripts/status.sh; ubah sumber data, bukan laporan ini. -->
 # Status repositori StatForge
 
-*Dibuat otomatis (UTC): `2026-12-19T18:06:41Z`*
+*Dibuat otomatis (UTC): `2026-12-19T18:41:03Z`*
 
 Ringkasan ini membaca `LEDGER.md` dan entri `JOURNAL.md` CORE, APP, dan
 PLATFORM dari worktree saat ini, serta Issue terbuka repository melalui
@@ -21,7 +21,7 @@ tersedia; fixture tes tidak dihitung sebagai hasil produk.
 
 - **CORE** — `2026-12-18 — C-002 walking skeleton ditulis (branch arena/18c666af-fixstatistik3-sikikaaaa)`.
 - **APP** — `2026-12-18T17:01:52Z — Batas A-010/A-011; core-designsystem diaktifkan`.
-- **PLATFORM** — `2026-12-19 — P-010: mulai verifikasi APK/AAB 16 KB`.
+- **PLATFORM** — `2026-12-19 — P-010: CI verifier dan build produk`.
 
 ## Issue GitHub terbuka per label
 

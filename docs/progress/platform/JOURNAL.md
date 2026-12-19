@@ -876,3 +876,27 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   `llvm-readelf`, serta variabel/lokasi standar Android SDK/NDK tidak tersedia.
   Wrapper `android-app/gradlew` ada, tetapi build produk tidak dapat dijalankan
   tanpa Java/SDK. Bukti artefak produk hanya akan diterima dari Actions.
+
+## 2026-12-19 — P-010: CI verifier dan build produk
+
+- PR #70 pada head `bb72373` menjalankan tes ELF pada job hygiene. Pemeriksaan
+  awal `ci-guard` [50522060369](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50522060369)
+  gagal hanya pada indentasi fixture dua spasi (EditorConfig) dan header
+  tabel tiruan yang tak diperlukan (typos); kedua temuan diperbaiki pada commit
+  `0d52505`. `workflow-lint`/actionlint [50522048030](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50522048030)
+  lulus pada implementasi workflow yang sama.
+- Pada head `0d52505`, `ci-guard` [50522182270](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50522182270),
+  `workflow-lint`/actionlint [50522182254](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50522182254),
+  dan audit PLATFORM [50522182243](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50522182243)
+  lulus. Run `pull_request_target`
+  [50522179667](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50522179667)
+  berakhir `startup_failure`; tidak dipakai sebagai bukti enforcement.
+- Build produk `debug`, `testDebugUnitTest`, dan pemeriksaan paket lulus dalam
+  mode Rust-absent pada [run 50523235795](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50523235795)
+  dan Rust-present pada [run 50523516320](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50523516320),
+  keduanya pada head `0d52505`. Mode present memakai `--require-libs`, sehingga
+  keberhasilan membuktikan setidaknya satu native library ditemukan dan semua
+  library hasil paket lolos. Mode absent tidak mensyaratkan library, namun
+  menjalankan verifier terhadap seluruh APK/AAB.
+- P-010 belum `DONE`: PR #70 masih draft dan belum berada di `main`. Berikutnya
+  selesaikan batas merge, verifikasi Actions pada `main`, lalu baru tandai DONE.
