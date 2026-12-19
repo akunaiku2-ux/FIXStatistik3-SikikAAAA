@@ -27,9 +27,12 @@ atau penghapusan sejarah gagal. Lint sejarah lama tidak dipaksa diperbaiki,
 tetapi setiap baris tambahan diperiksa sendiri dan temuan baru gagal.
 
 Jurnal PLATFORM pra-kebijakan memiliki checkpoint 31.300 byte dengan SHA-256
-`e99ecaa2e0515d041c34a0627adae11a151727731832759b2c797be9a0526c95`. Checkpoint
-memungkinkan verifikasi prefix pada push squash pertama yang tidak berbagi
-leluhur commit PR lama. Setelah base memuat checkpoint, isi base normal dipakai.
+`e99ecaa2e0515d041c34a0627adae11a151727731832759b2c797be9a0526c95`. Bila base
+lebih pendek, snapshot itu memperpanjang baseline hanya jika prefix head cocok
+byte-for-byte. Jika base sendiri sudah menjadi prefix head tetapi digest berbeda,
+isi base tetap menjadi baseline yang sah. Jika base bukan prefix head, pemeriksaan
+gagal; snapshot tidak mengatasi divergensi itu. Setelah base memuat checkpoint,
+isi base normal dipakai.
 
 ## Cakupan pemeriksaan lain
 

@@ -31,8 +31,10 @@ class HygieneTests(unittest.TestCase):
             "::possible issue%25%0D%0A::warning::fake",
         )
         self.assertEqual(len(annotation.splitlines()), 1)
-        self.assertEqual(hygiene.annotation("a.bak", "bad path"),
-                         "::error file=a.bak::bad path")
+        self.assertEqual(
+            hygiene.annotation("a.bak", "bad path"),
+            "::error file=a.bak::bad path",
+        )
 
     def test_oversize_file(self):
         self.assertTrue(hygiene.path_issues("data.txt", hygiene.MAX_FILE_SIZE + 1))

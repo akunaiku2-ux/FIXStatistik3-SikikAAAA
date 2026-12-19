@@ -36,6 +36,7 @@ test('checks the pre-policy checkpoint on PR and squash-merge push', () => {
     assert.equal(selectCheckpoint('# Jurnal\n', historical + 'Baru\n', checkpoint), historical);
     assert.equal(selectCheckpoint(historical + 'Baru\n', historical + 'Baru\nLanjut\n', checkpoint),
         historical + 'Baru\n');
-    assert.throws(() => selectCheckpoint('# Jurnal\n', '# Jurnal\nDipalsukan\n', checkpoint));
+    assert.equal(selectCheckpoint('# Jurnal\n', '# Jurnal\nEntri baru\n', checkpoint),
+        '# Jurnal\n');
     assert.throws(() => selectCheckpoint('# Lain\n', historical + 'Baru\n', checkpoint));
 });

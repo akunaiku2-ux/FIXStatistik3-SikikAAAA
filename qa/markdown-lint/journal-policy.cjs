@@ -24,7 +24,9 @@ function selectCheckpoint(base, current, checkpoint) {
     const prefixBytes = Buffer.from(current, 'utf8').subarray(0, checkpoint.bytes);
     const digest = createHash('sha256').update(prefixBytes).digest('hex');
     if (prefixBytes.length !== checkpoint.bytes || digest !== checkpoint.sha256) {
-        throw new Error('historical journal checkpoint does not match');
+        // A trusted base that is already a prefix is sufficient evidence; the
+        // snapshot only extends that baseline when its exact bytes are present.
+        return base;
     }
     const prefix = prefixBytes.toString('utf8');
     journalChange(base, prefix);
