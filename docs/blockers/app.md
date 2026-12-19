@@ -54,6 +54,10 @@
 10. Issue #47: EditorConfig `155658281891` SUCCESS pada guard `50447639561`
     setelah dua path lama masuk diff dan indentasinya diperbaiki pada `5f1ec9b`.
     Comment `7861451480` mencatat bukti; ini bukan EditorConfig seluruh repo.
+11. Pembacaan API pada 2026-12-19 mengonfirmasi `50500177497`, `50499733287`,
+    dan `50490112631` masing-masing berstatus `startup_failure` dengan
+    `total_count=0` job. Ketiganya tidak mempunyai step/log job yang dapat
+    diklaim lulus; policy Actions untuk `pull_request_target` tetap terbuka.
 
 ### Pendekatan yang sudah dicoba
 
@@ -127,6 +131,10 @@ menutup blocker device/runtime.
     dengan annotation `checkout merge does not match pull request base and head`
     pada job Markdown `155676884612`. EditorConfig dan job mutable lain SUCCESS;
     hasil ini tidak mengubah bukti base atau 22 temuan JOURNAL lama.
+9. Guard `50500179758` pada `06ae2e9` mengulang annotation base/head mismatch
+    pada Markdown `155821570643` plus exit code umum. EditorConfig
+    `155821570669` dan enam job lain SUCCESS; ini bukan lint penuh hijau
+    dan tidak mengubah checkpoint transisi yang masih menunggu PLATFORM.
 
 ### B-APP-002: Pendekatan yang sudah dicoba
 
@@ -174,6 +182,9 @@ bukti pada Issue #35 serta A-009.1.
     sepuluh SHA yang sama. HEAD lowercase `0620e50`, `5f1ec9b`, `c7d77da`,
     `7691d0b`, dan `b2599c7` tidak muncul; ini bukan pembuktian bahwa range
     historis telah memenuhi policy. Job terbaru adalah pr-title `155676884654`.
+4. Pr-title `155821570770` pada guard `50500179758` masih menolak sepuluh SHA
+    historis yang sama. Subject lowercase `06ae2e9` tidak muncul dalam
+    annotation; history tetap tidak di-rewrite dan quality gate belum hijau.
 
 ### B-APP-003: Pendekatan yang sudah dicoba
 
@@ -195,8 +206,9 @@ memakai subjek lowercase untuk setiap commit baru.
 
 ## B-APP-004 — Verifikasi keyboard popup overflow belum valid
 
-- Status: OPEN pada A-011; bukan `BLOCKED_EXTERNAL` karena atribusi host
-  Robolectric versus defek produksi belum dibuktikan.
+- Status: OPEN pada A-011; owner host Robolectric telah teratribusi melalui
+  kontrol A/B, tetapi verifikasi StatForge dengan konfigurasi baru belum
+  dijalankan.
 - Terdeteksi: 2026-12-19 pada audit focus/overflow A-011.
 
 ### B-APP-004: Bukti
@@ -254,6 +266,26 @@ memakai subjek lowercase untuk setiap commit baru.
     request. Mode parent/popup, identitas view/InputModeManager, return action,
     dan `Focused` direkam dalam assertion. Inventaris sementara 89 `@Test`/21
     file; hasil kontrol belum diklaim dan run merah sebelumnya tetap di history.
+10. Product/debug `50500178711` job `155821572022` pada
+    `06ae2e9c1998da6e14e773028f23ec6588edd01f` FAIL dengan raw FILTER kosong,
+    89 test/tepat satu failure, dan build 1m 52s. Parent-only melaporkan parent
+    Keyboard tetapi popup awal/akhir Touch, `popupRequestResult=null`, view dan
+    manager berbeda, return RequestFocus false, serta focused=false. Kontrol
+    popup-local tidak menjadi failure; ringkasan 89/1 hanya menyebut parent-only
+    sehingga focus, Space, callback, dan disposal pada metode tersebut lulus.
+    Ini membuktikan owner input pada host Robolectric, bukan defek produksi atau
+    perilaku keyboard fisik/device; assemble tidak tercapai.
+11. Source resmi Compose UI `1.13.1` pada commit rilis
+    `baec1a2224f4776c726619546fdf561d8ea17fa0` membuktikan default
+    `ComposeUiTestConfig` adalah Touch dan konfigurasi eksplisit menerapkan mode
+    melalui Instrumentation sebelum activity rule dievaluasi. Ini menjadi dasar
+    setup berikutnya, bukan alasan mengubah produksi atau menyalakan flag legacy.
+12. Checkpoint berikutnya yang belum dieksekusi memakai
+    `ComposeUiTestConfig(inputMode = InputMode.Keyboard)` pada focus suite dan
+    diagnostik popup, menghapus request manual selama komposisi, serta menguji
+    satu raw menu tanpa request manual dan dua overflow StatForge sampai
+    aktivasi/disposal. Inventaris source menjadi 90 `@Test`/21 file tanpa
+    ignored; produksi/build tidak berubah dan hasil exact-HEAD belum diklaim.
 
 ### B-APP-004: Pendekatan yang sudah dicoba
 
@@ -268,10 +300,13 @@ memakai subjek lowercase untuk setiap commit baru.
 
 ### B-APP-004: Dampak dan batas
 
-Keyboard activation dan disposal menu overflow tetap unverified. Touch
-callback/disposal pada `OverflowUiTest` dan focus control non-popup pada
-checkpoint `b2599c7` tidak boleh dipakai sebagai pengganti bukti popup.
-Penarikan probe bukan penghapusan bukti merah dan bukan tanda A-011 selesai.
+Keyboard activation dan disposal menu overflow StatForge tetap unverified pada
+checkpoint terbaru. Kontrol raw popup-local pada run `50500178711` lulus sampai
+Space/callback/disposal, tetapi tidak boleh dipakai sebagai pengganti komponen
+StatForge atau keyboard fisik/device. Touch callback/disposal pada
+`OverflowUiTest` dan focus control non-popup pada checkpoint `b2599c7` juga
+bukan pengganti bukti popup. Penarikan/penggantian probe bukan penghapusan
+bukti merah dan bukan tanda A-011 selesai.
 
 ### B-APP-004: Kondisi penyelesaian
 

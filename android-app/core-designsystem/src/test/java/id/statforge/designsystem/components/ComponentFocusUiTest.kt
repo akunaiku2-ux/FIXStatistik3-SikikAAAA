@@ -8,8 +8,8 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.ComposeUiTestConfig
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotFocused
@@ -36,7 +36,9 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class ComponentFocusUiTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = createComposeRule(
+        ComposeUiTestConfig(inputMode = InputMode.Keyboard),
+    )
 
     @Test
     fun tabCyclesThroughBasicActionsWithoutDuplicateFocusStops() {
@@ -200,7 +202,6 @@ class ComponentFocusUiTest {
 
 @Composable
 private fun ComponentFocusTheme(content: @Composable () -> Unit) {
-    LocalInputModeManager.current.requestInputMode(InputMode.Keyboard)
     StatForgeTheme(
         request = ColorRequest(),
         dynamicInput = DynamicColorInput(),

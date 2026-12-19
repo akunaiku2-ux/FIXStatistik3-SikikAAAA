@@ -17,8 +17,8 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.ComposeUiTestConfig
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
@@ -34,8 +34,6 @@ import id.statforge.designsystem.theme.ColorRequest
 import id.statforge.designsystem.theme.DynamicColorInput
 import id.statforge.designsystem.theme.StatForgeTheme
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -47,7 +45,9 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class PopupFocusDiagnosticsUiTest {
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = createComposeRule(
+        ComposeUiTestConfig(inputMode = InputMode.Keyboard),
+    )
 
     private lateinit var inputModeManager: InputModeManager
     private lateinit var parentView: View
@@ -55,16 +55,7 @@ class PopupFocusDiagnosticsUiTest {
     private lateinit var popupView: View
 
     @Test
-    fun rawDropdownMenuWithParentKeyboardModeOnly() {
-        probeRawDropdownMenu(requestPopupKeyboard = false)
-    }
-
-    @Test
-    fun rawDropdownMenuWithPopupKeyboardRequest() {
-        probeRawDropdownMenu(requestPopupKeyboard = true)
-    }
-
-    private fun probeRawDropdownMenu(requestPopupKeyboard: Boolean) {
+    fun rawDropdownMenuUsesConfiguredKeyboardMode() {
         val expanded = mutableStateOf(false)
         var activations = 0
         composeRule.setContent {
@@ -101,14 +92,8 @@ class PopupFocusDiagnosticsUiTest {
         }
 
         composeRule.runOnIdle {
-            val granted = inputModeManager.requestInputMode(InputMode.Keyboard)
-            assertTrue(
-                "Keyboard request rejected; mode=${inputModeManager.inputMode}",
-                granted,
-            )
             assertEquals(InputMode.Keyboard, inputModeManager.inputMode)
         }
-
         val overflow = composeRule.onNodeWithTag(RawOverflowTag)
         overflow.assertIsDisplayed()
         overflow.requestFocus()
@@ -121,45 +106,126 @@ class PopupFocusDiagnosticsUiTest {
         item.performScrollTo()
         composeRule.waitForIdle()
         item.assertIsDisplayed()
+        val ownerDiagnostic =
+            "parentMode=${inputModeManager.inputMode} " +
+                "popupMode=${popupInputModeManager.inputMode} " +
+                "sameView=${parentView === popupView} " +
+                "sameManager=${inputModeManager === popupInputModeManager}"
+        assertEquals(ownerDiagnostic, InputMode.Keyboard, popupInputModeManager.inputMode)
 
-        val initialPopupMode = popupInputModeManager.inputMode
-        val sameView = parentView === popupView
-        val sameManager = inputModeManager === popupInputModeManager
-        var popupRequestResult: Boolean? = null
-        if (requestPopupKeyboard) {
-            composeRule.runOnIdle {
-                popupRequestResult = popupInputModeManager.requestInputMode(InputMode.Keyboard)
-            }
-        }
-        val resolvedPopupMode = popupInputModeManager.inputMode
-        val diagnosticBase =
-            "requestPopupKeyboard=$requestPopupKeyboard " +
-                "parentMode=${inputModeManager.inputMode} " +
-                "initialPopupMode=$initialPopupMode resolvedPopupMode=$resolvedPopupMode " +
-                "popupRequestResult=$popupRequestResult sameView=$sameView sameManager=$sameManager"
-
-        val config = item.fetchSemanticsNode().config
-        val actionPresent = config.contains(SemanticsActions.RequestFocus)
-        assertTrue("$diagnosticBase actionPresent=$actionPresent", actionPresent)
-        val requestAction = config[SemanticsActions.RequestFocus].action
-        assertNotNull(diagnosticBase, requestAction)
-        var requestResult: Boolean? = null
-        composeRule.runOnIdle {
-            requestResult = requestAction!!()
-        }
+        item.requestFocus()
         composeRule.waitForIdle()
-
         val focused = item.fetchSemanticsNode().config
             .getOrElseNullable(SemanticsProperties.Focused) { false }
-        val diagnostic = "$diagnosticBase requestResult=$requestResult focused=$focused"
-        assertEquals(diagnostic, true, requestResult)
-        assertEquals(diagnostic, true, focused)
+        assertEquals(ownerDiagnostic, true, focused)
         item.assertIsFocused()
         item.performKeyInput { pressKey(Key.Spacebar) }
         composeRule.waitForIdle()
 
         assertEquals(1, activations)
         assertEquals(0, composeRule.onAllNodesWithTag(RawItemTag).fetchSemanticsNodes().size)
+    }
+
+    @Test
+    fun verticalOverflowSupportsKeyboardOpenActivationAndDisposal() {
+        val navigations = mutableListOf<String>()
+        composeRule.setContent {
+            inputModeManager = LocalInputModeManager.current
+            StatForgeTheme(
+                request = ColorRequest(),
+                dynamicInput = DynamicColorInput(),
+            ) {
+                Box(Modifier.width(280.dp).height(180.dp)) {
+                    StatForgeVerticalNavigation(
+                        selectedId = "data-studio",
+                        onNavigate = { navigations += it },
+                        overflowLabel = "More destinations",
+                    )
+                }
+            }
+        }
+
+        composeRule.runOnIdle {
+            assertEquals(InputMode.Keyboard, inputModeManager.inputMode)
+        }
+        assertEquals(0, destinationMenuNodeCount())
+        val overflow = composeRule.onNodeWithTag("vertical-navigation-overflow")
+        overflow.assertIsDisplayed()
+        overflow.requestFocus()
+        composeRule.waitForIdle()
+        overflow.assertIsFocused()
+        overflow.performKeyInput { pressKey(Key.Enter) }
+        composeRule.waitForIdle()
+
+        val item = composeRule.onNodeWithTag("destination-menu-output-studio")
+        item.performScrollTo()
+        composeRule.waitForIdle()
+        item.assertIsDisplayed()
+        item.requestFocus()
+        composeRule.waitForIdle()
+        item.assertIsFocused()
+        item.performKeyInput { pressKey(Key.Spacebar) }
+        composeRule.waitForIdle()
+
+        assertEquals(listOf("output-studio"), navigations)
+        assertEquals(0, destinationMenuNodeCount())
+    }
+
+    @Test
+    fun profileOverflowSupportsKeyboardOpenActivationAndDisposal() {
+        val selections = mutableListOf<String>()
+        composeRule.setContent {
+            inputModeManager = LocalInputModeManager.current
+            StatForgeTheme(
+                request = ColorRequest(),
+                dynamicInput = DynamicColorInput(),
+            ) {
+                Box(Modifier.width(240.dp)) {
+                    StatForgeProfileGroup(
+                        selectedId = "spss",
+                        onSelected = { selections += it },
+                        overflowLabel = "More profiles",
+                    )
+                }
+            }
+        }
+
+        composeRule.runOnIdle {
+            assertEquals(InputMode.Keyboard, inputModeManager.inputMode)
+        }
+        assertEquals(0, profileMenuNodeCount())
+        val overflow = composeRule.onNodeWithTag("profile-overflow")
+        overflow.assertIsDisplayed()
+        overflow.requestFocus()
+        composeRule.waitForIdle()
+        overflow.assertIsFocused()
+        overflow.performKeyInput { pressKey(Key.Spacebar) }
+        composeRule.waitForIdle()
+
+        val item = composeRule.onNodeWithTag("profile-menu-neutral")
+        item.performScrollTo()
+        composeRule.waitForIdle()
+        item.assertIsDisplayed()
+        item.requestFocus()
+        composeRule.waitForIdle()
+        item.assertIsFocused()
+        item.performKeyInput { pressKey(Key.Enter) }
+        composeRule.waitForIdle()
+
+        assertEquals(listOf("neutral"), selections)
+        assertEquals(0, profileMenuNodeCount())
+    }
+
+    private fun destinationMenuNodeCount(): Int = StatForgeDestination.Default.sumOf { destination ->
+        composeRule.onAllNodesWithTag("destination-menu-${destination.id}")
+            .fetchSemanticsNodes()
+            .size
+    }
+
+    private fun profileMenuNodeCount(): Int = StatForgeProfileOption.Default.sumOf { option ->
+        composeRule.onAllNodesWithTag("profile-menu-${option.id}")
+            .fetchSemanticsNodes()
+            .size
     }
 
     private companion object {

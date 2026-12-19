@@ -904,3 +904,44 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   TRACEABILITY
   `68a29412ffd300e1ba51b1f0120453c8f712d6ef8f7179cc291c17e14f3209bc`;
   blockers `ce65770c9e68c1ee6bd3a9eb84adcc3deb843319e0e65516421b6bb62d8b8ed0`.
+
+## 2026-12-19T14:46:24Z — A-011: owner popup dan konfigurasi keyboard
+
+- `06ae2e9c1998da6e14e773028f23ec6588edd01f` mem-push dua kontrol raw dengan
+  hook dan trailer terverifikasi. Product/debug `50500178711`, job
+  `155821572022`, FAIL dengan raw FILTER kosong: 89 test, tepat satu failure,
+  build 1m 52s. Kontrol parent-only melaporkan parent Keyboard tetapi popup
+  awal/akhir Touch, `popupRequestResult=null`, view dan manager berbeda,
+  return RequestFocus false, serta focused=false. Kontrol popup-local tidak
+  menjadi failure; ringkasan tepat 89/1 hanya menyebut parent-only sehingga
+  assertion focus, Space, callback, dan disposal pada metode lain tersebut
+  lulus. Ini atribusi owner pada Robolectric, bukan bukti device; assemble
+  tidak tercapai setelah test gagal.
+- Guard `50500179758` pada SHA sama mempunyai tujuh job SUCCESS termasuk
+  EditorConfig `155821570669`; Markdown `155821570643` masih base/head
+  mismatch dan pr-title `155821570770` memuat sepuluh subjek historis tanpa
+  `06ae2e9`. Startup `50500177497` berstatus startup_failure dengan nol job.
+  Pembacaan baru juga mengonfirmasi startup `50499733287` dan `50490112631`
+  masing-masing startup_failure/nol job; tidak ada hasil job yang disembunyikan
+  atau diklaim lulus dari ketiganya.
+- Katalog menyebut BOM `2026.12.00` memasok Compose UI `1.13.1`. Release note
+  resmi versi itu menautkan range yang berakhir pada commit
+  `baec1a2224f4776c726619546fdf561d8ea17fa0`. Source ter-pin tersebut
+  membuktikan `ComposeUiTestConfig` ber-default Touch, rule parameterless
+  memakai default itu, dan konfigurasi eksplisit menerapkan input mode melalui
+  Instrumentation sebelum activity rule dievaluasi. Ini melengkapi A/B owner;
+  source current-main tidak dipakai sebagai bukti versi ter-pin.
+- Checkpoint berikutnya yang belum dieksekusi memakai
+  `ComposeUiTestConfig(inputMode = InputMode.Keyboard)` pada focus suite dan
+  diagnostik popup, menghapus request manual selama komposisi, serta menguji
+  satu raw menu tanpa request manual dan dua overflow StatForge sampai
+  aktivasi/disposal. Inventaris source menjadi 90 `@Test` dalam 21 file tanpa
+  ignored, bukan hasil XML. Produksi/build tidak berubah dan hasil checkpoint
+  belum diklaim. B-APP-004 tetap OPEN, A-011 IN_PROGRESS, A-009.1
+  BLOCKED_EXTERNAL hanya untuk closeout lint, A-012 s.d. A-040 TODO, dan PR #46
+  tetap OPEN/non-draft tanpa merge. Prefix pada pushed HEAD sebelum pembaruan:
+  JOURNAL `d3fa4866a4fc4a511259d7ccd7b633fece1aed908891e7286d249deed0707fbc`;
+  LEDGER `8b07f8e1c3ea54b2f0ffed86aba1a4bf5a9de2757e17b6d30d1ced7dd4503f96`;
+  TRACEABILITY
+  `184a696bf6d06ad2385411fe66760370234890c527c1906fb4e7cd0b5a6aa8c1`;
+  blockers `b20999168fd4cf110c2b31c31b7baee650716b976938c209793b20b5258887e7`.
