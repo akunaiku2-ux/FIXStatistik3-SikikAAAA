@@ -2,6 +2,7 @@
 
 // Parse tracked YAML and JSON using pinned dependencies, rejecting duplicate YAML keys.
 const fs = require('node:fs');
+const { errorAnnotation } = require('./annotation.cjs');
 const { execFileSync } = require('node:child_process');
 const yaml = require('js-yaml');
 
@@ -22,7 +23,7 @@ function main() {
             validate(path, fs.readFileSync(path, 'utf8'));
             checked++;
         } catch (error) {
-            console.error(`::error file=${path}::${error.message.replace(/\r?\n/g, ' ')}`);
+            console.error(errorAnnotation(path, error.message));
             failures++;
         }
     }

@@ -1,6 +1,7 @@
 'use strict';
 
 const fs = require('node:fs');
+const { errorAnnotation } = require('./annotation.cjs');
 const { execFileSync, spawnSync } = require('node:child_process');
 const {
     isVerbatimPrompt, journalChange, newJournalFindings, selectCheckpoint,
@@ -54,7 +55,7 @@ async function main() {
             }
             lines.set(path, journalChange(before, current).oldLines);
         } catch (error) {
-            console.error(`::error file=${path}::${error.message.replace(/\r?\n/g, ' ')}`);
+            console.error(errorAnnotation(path, error.message));
             failures++;
         }
     }
@@ -70,7 +71,7 @@ async function main() {
         historical += findings.length - reported.length;
         for (const finding of reported) {
             const message = `${finding.ruleNames[0]} ${finding.ruleDescription}`;
-            errors.push(`::error file=${path},line=${finding.lineNumber}::${message}`);
+            errors.push(errorAnnotation(path, message, finding.lineNumber));
             const group = `${path} ${finding.ruleNames[0]}`;
             counts.set(group, (counts.get(group) || 0) + 1);
             failures++;
@@ -79,9 +80,8 @@ async function main() {
     if (counts.size) {
         const summary = [...counts.entries()].sort().map(([key, count]) => `${key}: ${count}`).join('\n');
         for (let offset = 0; offset < summary.length; offset += 2800) {
-            const chunk = summary.slice(offset, offset + 2800)
-                .replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
-            console.error(`::error::${chunk}`);
+            const chunk = summary.slice(offset, offset + 2800);
+            console.error(errorAnnotation(null, chunk));
         }
     }
     for (const error of errors) console.error(error);
@@ -90,6 +90,6 @@ async function main() {
 }
 
 main().then(code => { process.exitCode = code; }).catch(error => {
-    console.error(`::error::Markdown policy failed: ${error.message}`);
+    console.error(errorAnnotation(null, `Markdown policy failed: ${error.message}`));
     process.exitCode = 1;
 });
