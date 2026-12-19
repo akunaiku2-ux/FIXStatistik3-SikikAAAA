@@ -389,3 +389,15 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   PLATFORM yang terlalu dipaksa walau base sudah menjadi prefix JOURNAL, dan
   kata Indonesia sah `operasional` yang belum ada di kamus typos. Koreksi
   tercatat di worktree; belum dipush atau diverifikasi ulang oleh Actions.
+
+### Addendum — verifikasi CI pada head c4d8593
+
+- Setelah koreksi checkpoint, kamus typos, dan indentasi, seluruh pemeriksaan
+  PR #59 lulus pada head `c4d85931bcae4247d49bbb8fd887a64b26732a80`.
+  `ci-guard` run 50443621103 lulus untuk ownership, trusted-ownership,
+  PR title/subject, hygiene, EditorConfig, typos, Markdown, dan tautan lokal/
+  eksternal. `workflow-lint` 50443516597 serta audit 50443516644 juga lulus.
+- PR #59 kini siap ditinjau, belum digabung. P-006 tetap `IN_PROGRESS` sampai
+  artefak berada di `main`; Issue #48 tetap terbuka sampai event
+  `pull_request_target` nyata dibuktikan. Tidak ada penggabungan atau perubahan
+  pengaturan branch pada giliran ini.
