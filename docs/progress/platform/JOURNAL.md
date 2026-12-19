@@ -295,3 +295,5 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - Lima pendekatan berbeda telah didokumentasikan. P-003 dikembalikan ke
   `BLOCKED_EXTERNAL` hanya untuk pengaturan global yang perlu izin admin;
   Issue #49 akan ditutup setelah bukti ini masuk ke `main`.
+- Catatan audit dikirim sebagai draft [PR #58](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/58).
+  P-005 tetap `DONE` melalui PR #55/#56 dan tidak diubah oleh audit P-003.
