@@ -579,3 +579,248 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   dibaca karena GitHub API mengembalikan HTTP 403 rate limit pada endpoint
   Actions. Karena itu catatan ini hanya mengklaim hasil PR CI di atas, bukan
   status run `main` pasca-merge. Issue #48/enforcement tidak berubah.
+
+## 2026-12-19 — P-009 dimulai
+
+- P-008 telah digabung ke `main`; branch sesi disinkronkan dengan commit
+  `main` `e390456` melalui merge `250de10`. Tidak ada PR terbuka untuk branch
+  saat audit GitHub; draft P-009 akan dibuat setelah implementasi siap.
+- Audit kontrak: `rust-core/stat-ffi` sudah menyediakan semua entry point
+  A.7.1; `:engine-api` sudah memiliki antarmuka A.7.2 dan `EngineException`.
+  Root Gradle mengaktifkan bridge berdasarkan keberadaan direktori, dan modul
+  aplikasi bergantung padanya secara kondisional. Perubahan kode dibatasi ke
+  `android-app/engine-bridge/`.
+- Sumber nyata diverifikasi: UniFFI tag `v0.33.0` (sama dengan pin eksplisit
+  `=0.33.0` di workspace); `cargo-ndk` tag `v4.1.2` mendukung target ABI
+  Android dan menambahkan linker flags 16 KB untuk ABI 64-bit bila diperlukan;
+  JNA `net.java.dev.jna:jna:5.18.1@aar` dipakai fixture Android upstream
+  UniFFI 0.33 dan sumber JNA 5.18.1 menetapkan `max-page-size` serta
+  `common-page-size` 16384.
+- `rust-core/Cargo.lock` tidak ada di `main`; PLATFORM tidak akan menulis ke
+  wilayah CORE. Implementasi akan memverifikasi versi lock bila file tersedia,
+  memakai pin Cargo yang eksak sebagai fallback build sementara, dan
+  melaporkan batas verifikasi ini secara eksplisit. Issue #26 tetap terbuka
+  untuk pekerjaan workflow Rust/NDK; bukan alasan menunda bridge.
+- Rencana: modul Android library memakai alias plugin APP yang sudah ada,
+  membaca SDK properties, membangun arm64 `libstatforge.so` dengan cargo-ndk,
+  menghasilkan binding UniFFI ke `build/`, dan menyertakan gateway hanya ketika
+  kedua dependensi (`rust-core` dan `:engine-api`) tersedia. Tambahkan tes
+  adapter, verifikasi alignment build-time, lalu jalankan `dev-android` di
+  GitHub; bukti sandbox tidak dianggap sebagai verifikasi build.
+- Lingkungan sandbox belum menyediakan Java/Rust/Cargo/NDK/`cargo-ndk`/
+  `uniffi-bindgen`; tidak ada build produk lokal yang diklaim. Issue terbuka
+  `for:platform` saat batas awal: #5, #8, #26, #39, #48, #50.
+- Implementasi awal kini tersedia di `android-app/engine-bridge/`: library
+  Android membaca SDK bersama, membangun `stat-ffi` untuk `arm64-v8a`, menjaga
+  Cargo output dan lock sementara di `build/`, membuat binding UniFFI, dan
+  memeriksa setiap LOAD segment `libstatforge.so` terhadap alignment `0x4000`.
+  Task Rust dan source adapter tetap kondisional pada keberadaan `rust-core/`.
+- Adapter memetakan seluruh 15 metode sesi dari Rust ke `:engine-api`, termasuk
+  konversi unsigned, dataset script opsional, lifecycle Job/Session, dan
+  `BridgeError` ke `EngineException`. Test seam menghindari pemanggilan native
+  code saat menguji konversi.
+- Pemeriksaan lokal lulus: hygiene, 9 tes ownership, 36 tes repo-hygiene, 11
+  tes Markdown, parsing 36 YAML/JSON, TOML bridge/workspace, dan kecocokan
+  statis 15 metode API. Kebijakan yang memerlukan `GITHUB_EVENT_PATH` menunggu
+  konteks PR. JNA 5.18.1 adalah kandidat dari fixture UniFFI upstream; resolusi
+  artefak Maven belum dibuktikan.
+- Android build, kompilasi binding yang dihasilkan, tes adapter, verifikasi
+  ELF nyata, dan resolusi Maven masih menunggu Android CI; P-009 tetap
+  `IN_PROGRESS` sampai hasil CI diverifikasi. Skrip lintas artefak
+  `scripts/verify_elf_alignment.sh` belum ada; pemeriksaan Gradle P-009 saat ini
+  menilai `.so` hasil build, sementara gate APK/AAB reusable tetap di P-010.
+
+## 2026-12-19 — P-009: workflow Android dan verifikasi pertama
+
+- Implementasi dicatat dalam PR [#67](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/67)
+  pada head `bbd132f`. CI lokal GitHub untuk ownership, PR title, hygiene,
+  Markdown/structured data, kontrak dan audit PLATFORM lulus setelah judul PR
+  dinormalisasi ke Conventional Commit huruf kecil.
+- Dispatch `dev-android` produk `debug`, filter
+  `id.statforge.bridge.NativeEngineGatewayTest`, run
+  [50489736727](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50489736727),
+  gagal di langkah `Run selected tests and assemble`. Setup runner, checkout,
+  pemilihan workspace dan Java sukses. Detail log tidak dapat diambil melalui
+  endpoint log Actions (EOF); penyebab Gradle tidak diklaim telah diketahui.
+- Inspeksi workflow menunjukkan jalur produk belum memasang Rust toolchain,
+  sementara `engine-bridge` kini memanggil `rustup`/Cargo saat `rust-core/`
+  tersedia. Tambahkan action Rust yang sama-sama dipin SHA seperti workflow
+  `dev-rust`/`dev-oracle`, bersyarat pada dispatch produk dan manifest Rust.
+  Perubahan belum dipush; dispatch 50489736727 mendahului perbaikan ini.
+- P-009 tetap `IN_PROGRESS`; perlu commit/push perubahan workflow, rerun
+  Android produk dan selidiki setiap kegagalan dari check/annotasi yang tersedia.
+  Belum ada bukti build bridge, test adapter, resolusi JNA, atau ELF alignment.
+
+## 2026-12-19 — P-009: Rust setup dan Android rerun
+
+- Commit `758b87e` menambahkan action Rust yang sama dengan workflow
+  `dev-rust`, bersyarat hanya pada build produk dengan `rust-core/Cargo.toml`.
+  `workflow-lint` [50490184214](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50490184214),
+  `ci-guard` [50490184192](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50490184192)
+  dan audit [50490184232](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50490184232)
+  lulus pada head `758b87e`.
+- Rerun produk debug yang sama, [50490189907](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50490189907),
+  masih gagal pada langkah Gradle setelah Rust setup sukses. GitHub check
+  annotation hanya memberi exit code generik dan unduhan log terhenti EOF pada
+  endpoint hasil Actions; tidak menebak penyebab berdasarkan waktu.
+- Workflow-lint dan pemeriksaan PR lulus. Agar akar masalah dapat dibaca tanpa
+  akses runner/log storage, `dev-android` kini akan menjalankan Gradle dengan
+  stacktrace serta menerbitkan baris error terpilih yang di-escape sebagai
+  check annotations ketika build gagal. Perlu rerun untuk memperoleh diagnosis.
+- P-009 tetap `IN_PROGRESS`: belum ada build/test bridge sukses, bukti ELF
+  nyata, resolusi Maven JNA, atau lockfile parity. Issue #26 diberi pembaruan
+  tidak menyentuh wilayah CORE terkait absennya `rust-core/Cargo.lock`.
+
+### Addendum — diagnostic failure path `dev-android`
+
+- Runner menyimpan keluaran Gradle sementara, memakai `--stacktrace`, dan saat
+  gagal menerbitkan maksimal 24 baris diagnostik terpilih sebagai anotasi
+  `::error::` setelah escaping `%`, CR dan LF. Ini membantu diagnosis ketika
+  log Actions tidak dapat diunduh.
+- Verifikasi lokal: blok shell diekstrak dari YAML dan lulus `bash -n`; mock
+  `gradlew` yang gagal mengonfirmasi status nonzero tetap dipropagasikan,
+  baris error muncul sebagai anotasi, dan `%0A` literal di teks tidak menjadi
+  perintah anotasi baru. Ini uji harness, bukan build Android produk.
+- Perlu commit/push dan rerun `dev-android` untuk memperoleh diagnostik Gradle
+  yang sesungguhnya. P-009 tetap `IN_PROGRESS`.
+
+## 2026-12-19 — P-009: koreksi Gradle setelah diagnostik
+
+- Dispatch Android pada [run 50490542482](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50490542482)
+  kini menerbitkan pesan kegagalan yang berguna. Gradle menolak penerapan
+  `org.jetbrains.kotlin.android` pada `engine-bridge/build.gradle.kts` dan
+  menyarankan plugin itu dihapus. Versi katalog APP menunjukkan AGP `9.5.3`
+  dan Kotlin `2.5.0`; bridge hanya mengaplikasikan alias AGP library, mengikuti
+  saran error tanpa mengubah wilayah APP.
+- Run `workflow-lint` [50490542662](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50490542662)
+  juga gagal pada ShellCheck SC2016 karena backtick Markdown di string
+  `printf` bersingle-quote. Format ringkasan diubah tanpa backtick; CI-guard
+  [50490542727](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50490542727)
+  dan audit [50490542660](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50490542660)
+  lulus.
+- Plugin Kotlin Android dihapus hanya dari `engine-bridge`; `printf` dirapikan.
+  Rerun actionlint dan `dev-android` pada head baru diperlukan. Hasil build
+  bridge belum sukses; P-009 tetap `IN_PROGRESS`.
+
+## 2026-12-19 — P-009: perbaikan nama properti SDK
+
+- Head `b1e1bd6` menyelesaikan CI biasa: `ci-guard` run
+  [50490724906](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50490724906),
+  `workflow-lint`/actionlint [50490724937](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50490724937),
+  dan audit [50490724969](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50490724969)
+  lulus.
+- `dev-android` [run 50490721685](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50490721685)
+  melewati konflik plugin tetapi gagal saat kompilasi skrip Kotlin DSL:
+  `Assignment type mismatch: actual type is 'String?', but 'Int?' was
+  expected` pada `compileSdk = compileSdkVersion` (baris 173). Variabel lokal
+  sebelumnya dinamai sama dengan properti DSL; diganti ke nama tidak ambigu
+  `compileSdkApiLevel`, dan README kini mencatat plugin Kotlin tidak
+  diaplikasikan terpisah pada modul ini. Rerun akan mengonfirmasi hipotesis.
+- P-009 tetap `IN_PROGRESS`: belum berhasil melewati konfigurasi/build
+  `engine-bridge`; test adapter, JNA, ELF, dan lock parity belum diverifikasi.
+
+### Addendum — `EngineJob` mapping
+
+- Pemeriksaan terpisah mengonfirmasi permukaan `EngineJob` adalah `poll()` dan
+  `cancel()`; `stat-ffi::Job` mengekspor kedua metode dan adapter
+  `NativeEngineJob` meneruskannya. `AutoCloseable.close()` diteruskan ke
+  `job.close()` yang dihasilkan UniFFI. Ini menyelesaikan false alarm dari
+  perbandingan flat yang sebelumnya mencampur metode Job dengan Session.
+- Ditambahkan tes adapter `forwardsJobPollingCancellationAndClose`, yang
+  memverifikasi `runMethod` mengembalikan wrapper job dan meneruskan poll,
+  cancel, serta close. Tes belum dikompilasi/dijalankan karena Android build
+  belum melewati konfigurasi Kotlin DSL.
+
+## 2026-12-19 — P-009: diagnosis source set berikutnya
+
+- `dev-android` [run 50491097291](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50491097291)
+  melewati assignment `compileSdk`, lalu gagal pada konfigurasi
+  `sourceSets.getByName("main").java.srcDir(generatedBindingsDirectory)`
+  (baris 187). Anotasi baru tetap mengirim marker `What went wrong` dan lokasi,
+  tetapi tidak menangkap baris penjelasan yang mengikutinya; penyebab belum
+  diketahui dan tidak ditebak.
+- Pada head `ef0e204`, `ci-guard` [50491093394](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50491093394),
+  `workflow-lint`/actionlint [50491093354](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50491093354),
+  dan audit [50491093356](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50491093356)
+  lulus.
+- Diagnostic workflow diperluas untuk memasukkan konteks setelah heading
+  kegagalan/exception, selain baris yang cocok regex. Setelah dicek lewat
+  `bash -n` dan mock Gradle, perubahan perlu dipush dan `dev-android` diulang
+  agar pesan akar error dapat dibaca.
+- P-009 tetap `IN_PROGRESS`: build/test adapter, resolusi JNA, ELF alignment,
+  dan parity lockfile belum lulus/verifikasi.
+
+## 2026-12-19 — P-009: akar kegagalan source set dan perbaikan Variant API
+
+- Android [run 50500134080](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50500134080)
+  pada head `97a83e2` kini menerbitkan konteks Gradle yang sebelumnya hilang.
+  Akar penyebab di `build.gradle.kts:187` adalah AGP melarang `Provider`
+  ditambahkan melalui Android `SourceSet` API; pesan menyarankan
+  `SourceDirectories.addGeneratedSourceDirectory` agar sumber generated
+  dibedakan dari direktori statis. Diagnostik berasal dari check annotation;
+  log Actions tetap berakhir EOF.
+- Binding Kotlin dan keluaran `jniLibs` kini dipindahkan ke AGP Variant
+  `Sources` API. Task Rust/UniFFI mengekspos direktori output bertipe
+  `DirectoryProperty` beranotasi `@OutputDirectory`, sehingga API dapat
+  menghubungkan producer task tanpa menyisipkan `Provider` ke `SourceSet`.
+- Build, tes adapter, JNA resolution, dan alignment ELF belum dijalankan
+  setelah perubahan ini. P-009 tetap `IN_PROGRESS` sampai Android CI memberi
+  bukti sukses dan acceptance lainnya terverifikasi.
+
+## 2026-12-19 — P-009: hasil Android CI dengan Variant Sources API
+
+- Run debug terfilter [50500620849](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50500620849)
+  pada head `e342177` melewati konfigurasi source Variant API, tetapi gagal
+  karena `--tests id.statforge.bridge.NativeEngineGatewayTest` diterapkan ke
+  semua subproject; `:engine-api:testDebugUnitTest` tidak memiliki kelas itu.
+  Ini kegagalan cakupan filter workflow, bukan hasil tes adapter.
+- Rerun tanpa filter [50500836664](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50500836664)
+  lulus `testDebugUnitTest` dan `assembleDebug` pada 9m41s. Dengan `rust-core`
+  hadir, task produk membangun native library, menjalankan gate ELF, membuat
+  bindings UniFFI, meresolusi JNA, dan menyelesaikan build debug. Log run
+  berhasil tetap tidak dapat diunduh (EOF), dan artifact JUnit tidak diunggah;
+  hasil teramati adalah keberhasilan kedua task Gradle tersebut.
+- Check PR pada head itu lulus: `ci-guard` 50500609449,
+  `workflow-lint`/actionlint 50500609468, dan audit PLATFORM 50500609519.
+  `pull_request_target` 50500607326 gagal saat startup seperti sebelumnya dan
+  tidak dianggap sebagai check enforcement.
+- Workflow Android kini menyediakan mode `rust_core=absent` untuk menguji
+  konfigurasi/build APP tanpa direktori Rust, serta mengarahkan filter
+  `id.statforge.bridge.*` hanya ke modul bridge. Kedua mode masih menunggu
+  dispatch verifikasi. P-009 tetap `IN_PROGRESS`.
+
+## 2026-12-19 — P-009: acceptance CI tersedia di kedua mode
+
+- Mode no-Rust [run 50502294328](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50502294328)
+  pada head `f0e87a8` berhasil: langkah mengecualikan `rust-core/` sukses,
+  setup Rust dilewati, dan `testDebugUnitTest` serta `assembleDebug` lulus.
+  Ini menguji APP dengan modul bridge ada tetapi Rust tidak tersedia.
+- Mode Rust [run 50502527924](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50502527924)
+  berhasil untuk filter `id.statforge.bridge.NativeEngineGatewayTest`,
+  `testDebugUnitTest`, dan `assembleDebug`. Filter diarahkan ke
+  `:engine-bridge`, sehingga keberhasilan membuktikan test class adapter
+  ditemukan dan diluluskan, bukan sekadar task tanpa kecocokan. Build ini
+  membangun arm64 native library, menghasilkan serta mengompilasi binding
+  UniFFI, meresolusi JNA, dan melewati gate `LOAD` alignment 16 KB pada `.so`.
+- Pada head `f0e87a8`, `ci-guard` 50502286137,
+  `workflow-lint`/actionlint 50502286021, dan audit PLATFORM 50502286046
+  lulus. `pull_request_target` 50502282545 gagal saat startup; tidak diklaim
+  sebagai enforcement. Log success/junit XML tidak tersedia melalui API
+  (EOF/tanpa artifact), namun hasil task dan filter terlihat sebagai sukses.
+- Bukti teknis B.7 kini tersedia pada jalur Rust hadir dan tidak hadir.
+  PR #67 masih OPEN/belum digabung; ledger mempertahankan P-009
+  `IN_PROGRESS` sampai perubahan berada di `main`. `rust-core/Cargo.lock`
+  tetap tidak ada; fallback pin UniFFI eksak digunakan, tanpa klaim parity
+  terhadap lockfile CORE.
+
+## 2026-12-19 — P-009: pemeriksaan PR terakhir
+
+- Pada head `ccde766`, `ci-guard` [50503989322](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50503989322),
+  `workflow-lint`/actionlint [50503989260](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50503989260),
+  dan audit PLATFORM [50503989331](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50503989331)
+  seluruhnya lulus. PR [#67](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/67)
+  tetap `OPEN` pada head itu.
+- `pull_request_target` [run 50503985776](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50503985776)
+  mengalami `startup_failure`; ini bukan check yang berhasil dan tidak
+  digunakan sebagai bukti enforcement. P-009 tetap `IN_PROGRESS` sampai PR
+  digabung ke `main`.

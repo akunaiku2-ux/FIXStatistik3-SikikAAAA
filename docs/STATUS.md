@@ -1,7 +1,7 @@
 <!-- Dihasilkan oleh scripts/status.sh; ubah sumber data, bukan laporan ini. -->
 # Status repositori StatForge
 
-*Dibuat otomatis (UTC): `2026-12-19T06:01:11Z`*
+*Dibuat otomatis (UTC): `2026-12-19T15:19:36Z`*
 
 Ringkasan ini membaca `LEDGER.md` dan entri `JOURNAL.md` CORE, APP, dan
 PLATFORM dari worktree saat ini, serta Issue terbuka repository melalui
@@ -10,18 +10,18 @@ tersedia; fixture tes tidak dihitung sebagai hasil produk.
 
 ## Kemajuan agen
 
-- **CORE** — 1 DONE; 0 IN_PROGRESS; 0 BLOCKED_EXTERNAL; 53 TODO (54 tugas).
+- **CORE** — 2 DONE; 0 IN_PROGRESS; 0 BLOCKED_EXTERNAL; 52 TODO (54 tugas).
   - Tugas aktif: tidak ada.
 - **APP** — 10 DONE; 1 IN_PROGRESS; 1 BLOCKED_EXTERNAL; 29 TODO (41 tugas).
   - Aktif: `A-011` — `core-designsystem`.
-- **PLATFORM** — 7 DONE; 0 IN_PROGRESS; 1 BLOCKED_EXTERNAL; 24 TODO (32 tugas).
-  - Tugas aktif: tidak ada.
+- **PLATFORM** — 7 DONE; 1 IN_PROGRESS; 1 BLOCKED_EXTERNAL; 23 TODO (32 tugas).
+  - Aktif: `P-009` — `Modul engine-bridge`.
 
 ## Catatan jurnal terbaru
 
-- **CORE** — `2026-12-18 — Inisialisasi sesi (A.0)`.
+- **CORE** — `2026-12-18 — C-002 walking skeleton ditulis (branch arena/18c666af-fixstatistik3-sikikaaaa)`.
 - **APP** — `2026-12-18T17:01:52Z — Batas A-010/A-011; core-designsystem diaktifkan`.
-- **PLATFORM** — `2026-12-19 — P-008 digabung ke main`.
+- **PLATFORM** — `2026-12-19 — P-009: pemeriksaan PR terakhir`.
 
 ## Issue GitHub terbuka per label
 

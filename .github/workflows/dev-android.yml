@@ -16,6 +16,11 @@ on:
       test_filter:
         description: Gradle test class or method filter (optional)
         type: string
+      rust_core:
+        description: Include Rust core for the product compatibility build
+        type: choice
+        options: [present, absent]
+        default: present
 
 permissions:
   contents: read
@@ -46,6 +51,19 @@ jobs:
             exit 1
           fi
           echo "path=$path" >> "$GITHUB_OUTPUT"
+      - name: Exclude Rust core for the conditional APP build
+        if: inputs.workspace == 'product' && inputs.rust_core == 'absent'
+        shell: bash
+        run: |
+          if [[ -e rust-core ]]; then
+            mv -- rust-core "$RUNNER_TEMP/rust-core-disabled"
+          fi
+          if [[ -e rust-core ]]; then
+            echo '::error::Rust core could not be excluded for this build.'
+            exit 1
+          fi
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable branch, verified 2026-12-18
+        if: inputs.workspace == 'product' && inputs.rust_core != 'absent' && hashFiles('rust-core/Cargo.toml') != ''
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
@@ -56,18 +74,67 @@ jobs:
           WORKSPACE: ${{ inputs.workspace }}
           VARIANT: ${{ inputs.variant }}
           FILTER: ${{ inputs.test_filter }}
+          RUST_CORE_MODE: ${{ inputs.rust_core }}
         shell: bash
         run: |
+          set -euo pipefail
           case "$VARIANT" in
             debug) test_task=testDebugUnitTest; assemble_task=assembleDebug ;;
             release) test_task=testReleaseUnitTest; assemble_task=assembleRelease ;;
             *) echo '::error::Unsupported variant'; exit 1 ;;
           esac
-          args=("$test_task" --no-daemon)
+          test_task_path="$test_task"
+          if [[ "$WORKSPACE" == product && "$FILTER" == id.statforge.bridge.* ]]; then
+            # Keep a bridge-only filter off unrelated Android modules.
+            test_task_path=":engine-bridge:$test_task"
+          fi
+          args=("$test_task_path" --no-daemon --stacktrace)
           if [[ -n "$FILTER" ]]; then args+=(--tests "$FILTER"); fi
-          printf 'Android developer build on %s, variant %s.\n' "$GITHUB_REF_NAME" "$VARIANT" >> "$GITHUB_STEP_SUMMARY"
-          bash ./gradlew "${args[@]}"
-          bash ./gradlew "$assemble_task" --no-daemon
+          printf 'Android developer build on %s, variant %s, Rust core %s.\n' "$GITHUB_REF_NAME" "$VARIANT" "$RUST_CORE_MODE" >> "$GITHUB_STEP_SUMMARY"
+          run_gradle() {
+            local task="$1"
+            shift
+            local log_file="$RUNNER_TEMP/gradle-${task}.log"
+            if bash ./gradlew "$@" 2>&1 | tee "$log_file"; then
+              return 0
+            fi
+            printf '\n## Gradle failure: %s\n\n' "$task" >> "$GITHUB_STEP_SUMMARY"
+            python3 - "$log_file" <<'PYTHON'
+          import pathlib
+          import re
+          import sys
+
+          text = pathlib.Path(sys.argv[1]).read_text(errors="replace")
+          text = re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", text)
+          lines = text.splitlines()
+          markers = (
+              "FAILURE:", "BUILD FAILED", "* What went wrong:",
+              "* Exception is:", "Execution failed for task",
+              "Could not resolve", "Could not find", "Could not GET",
+              "Caused by:", "error:", "error[E", "e: ",
+              "No such file or directory", "FAILED",
+          )
+          selected_indexes = set()
+          context_markers = ("FAILURE:", "* What went wrong:", "* Exception is:", "Caused by:")
+          for index, line in enumerate(lines):
+              if any(marker in line for marker in markers):
+                  selected_indexes.add(index)
+              if any(marker in line for marker in context_markers):
+                  selected_indexes.update(range(index + 1, min(index + 8, len(lines))))
+          selected = [lines[index][-600:] for index in sorted(selected_indexes)]
+          if not selected:
+              selected = lines[-12:]
+          if len(selected) > 24:
+              selected = selected[:12] + selected[-12:]
+          for line in selected:
+              message = line.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+              if message.strip():
+                  print(f"::error::{message}")
+          PYTHON
+            return 1
+          }
+          run_gradle "$test_task" "${args[@]}"
+          run_gradle "$assemble_task" "$assemble_task" --no-daemon --stacktrace
           if [[ "$WORKSPACE" == smoke ]]; then
             python3 - "$test_task" "$VARIANT" <<'PYTHON'
           import pathlib
