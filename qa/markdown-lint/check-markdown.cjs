@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const { errorAnnotation } = require('./annotation.cjs');
 const { execFileSync, spawnSync } = require('node:child_process');
 const {
-    isVerbatimPrompt, journalChange, newJournalFindings, selectCheckpoint,
+    isVerbatimDocument, journalChange, newJournalFindings, selectCheckpoint,
 } = require('./journal-policy.cjs');
 
 const JOURNAL = /^docs\/progress\/(core|app|platform)\/JOURNAL\.md$/;
@@ -105,10 +105,10 @@ async function main() {
     let failures = 0;
 
     for (const path of baseFiles) {
-        if (!isVerbatimPrompt(path)) baseSources[path] = contentAt(base, path);
+        if (!isVerbatimDocument(path)) baseSources[path] = contentAt(base, path);
     }
     for (const path of currentFiles) {
-        if (!isVerbatimPrompt(path)) {
+        if (!isVerbatimDocument(path)) {
             currentSources[path] = fs.readFileSync(path, 'utf8');
         }
     }

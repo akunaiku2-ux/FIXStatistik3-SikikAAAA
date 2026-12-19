@@ -18,8 +18,11 @@ tetap dihitung sebagai temuan baru.
 ## Input verbatim dan riwayat
 
 `docs/agents/{core,app,platform}/MASTER_PROMPT.md` adalah input verbatim.
-Berkas ini dikecualikan hanya dari lint gaya; pemeriksaan secret, ukuran, dan
-tautan tetap mencakupnya. Perubahan input tidak boleh menyimpang dari sumber.
+`docs/CHARTER.md` juga merupakan salinan Bagian A yang harus identik byte demi
+byte dengan ketiga prompt. Dokumen verbatim ini dikecualikan hanya dari lint
+gaya; pemeriksaan secret, ukuran, dan tautan tetap mencakupnya. Tes repo-quality
+membandingkan Charter dengan semua sumber agar pengecualian tidak menyembunyikan
+divergensi.
 
 `docs/progress/{core,app,platform}/JOURNAL.md` bersifat append-only. Pemeriksa
 memastikan bahwa isi base menjadi prefiks tanpa perubahan pada head; penyuntingan
