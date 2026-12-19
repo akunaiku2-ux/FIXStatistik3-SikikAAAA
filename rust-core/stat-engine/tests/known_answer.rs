@@ -1,7 +1,7 @@
 //! Known-answer tests: NIST StRD Longley and SPSS descriptives
 //! (tolerances from `docs/literature/skeleton.md`, decision 1).
 
-use polars::prelude::IntoColumn;
+use polars::prelude::{IntoColumn, NamedFrom};
 use stat_engine::{run_method, Job};
 
 /// NIST Longley (Stata certification do-file mirror): 16 rows, y first,
