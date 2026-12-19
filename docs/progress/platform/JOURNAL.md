@@ -375,3 +375,11 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   lulus tes anotasi serta parser; lint Markdown masih gagal pada temuan agen
   lain dan EditorConfig gagal. Job judul belum selesai saat diperiksa. Guard
   ownership juga mencetak path mentah: tambah tes sebelum mengamankan lognya.
+
+## P-006 — identitas branch CORE baru
+
+- Audit PR CORE #52 dan #53 menunjukkan dua branch sesi Arena baru tidak ada di
+  aturan base: guard yang berlaku saat ini memperlakukan branch tak dikenal
+  sebagai kontributor, sehingga tidak menegakkan aturan agen untuk keduanya.
+  Tambahkan tes dan pendaftaran eksplisit; aturan ini belum berlaku di main
+  sampai PR #28 digabung. Periksa juga trailer dan jalur PR #53 secara mandiri.

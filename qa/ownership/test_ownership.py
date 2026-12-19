@@ -16,6 +16,8 @@ class OwnershipTests(unittest.TestCase):
     def test_agent_prefix_and_known_arena_branch(self):
         self.assertEqual(guard.identify_agent("agent-core/fix-ols", self.rules), "core")
         self.assertEqual(guard.identify_agent("arena/077cc263-fixstatistik3-sikikaaaa", self.rules), "app")
+        self.assertEqual(guard.identify_agent("arena/e09150ce-fixstatistik3-sikikaaaa", self.rules), "core")
+        self.assertEqual(guard.identify_agent("arena/18c666af-fixstatistik3-sikikaaaa", self.rules), "core")
         self.assertIsNone(guard.identify_agent("contributor/example", self.rules))
 
     def test_platform_and_app_bridge_boundary(self):
