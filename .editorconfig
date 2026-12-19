@@ -22,3 +22,8 @@ indent_size = unset
 # These are verbatim task inputs and must not be reformatted.
 indent_style = unset
 indent_size = unset
+
+[docs/CHARTER.md]
+# The shared Charter is byte-identical to the prompt and cannot be re-indented.
+indent_style = unset
+indent_size = unset

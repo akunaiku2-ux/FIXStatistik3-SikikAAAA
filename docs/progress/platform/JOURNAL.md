@@ -414,3 +414,78 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
 - Issue #48 tetap terbuka: run `pull_request_target` terhadap PR nyata dan
   pengujian perubahan aturan berbahaya belum menjadi bukti di Actions. Tidak
   ada klaim bahwa proteksi branch sisi server telah aktif.
+
+## 2026-12-19 — P-007 dimulai
+
+- P-006 telah digabung ke `main` melalui PR #59 dan statusnya `DONE`; PR #60
+  mencatat bukti main. P-007 menjadi tugas serial berikutnya.
+- Audit dimulai atas salinan Charter, README, `scripts/status.sh`, dan
+  `docs/STATUS.md`. Perubahan tetap pada wilayah PLATFORM dan branch sesi Arena;
+  PR #28 tidak disentuh. Issue #48 tetap terbuka karena kebijakan GitHub
+  menghalangi eksekusi `pull_request_target`.
+
+## 2026-12-19 — P-007 implementasi; verifikasi Actions menunggu
+
+- `docs/CHARTER.md` disalin byte-for-byte dari Bagian A ketiga master prompt
+  yang identik: 38.990 byte, SHA-256
+  `5e2826690d7a63946654f13b97896140752631eb07fc4bd359a8b0f85e53e801`.
+  Tes `qa/repo-hygiene/test_charter.py` menegakkan identitas ini.
+- `README.md` menjelaskan status produk tanpa mengklaim engine Rust, bridge,
+  oracle, atau Release Readiness yang belum tersedia di `main`; build lokal dan
+  jalur `dev-android` dijelaskan dengan jelas. Kebijakan lisensi mengikuti
+  `LICENSE` yang sudah ada dan ADR PLATFORM-0002.
+- `scripts/status.sh` memakai helper Python teruji untuk membaca tiga
+  LEDGER/JOURNAL, mengambil Issue terbuka per label dari `gh`, dan merangkum
+  ekspor oracle/katalog bila ada. Gagal membaca Issue tidak menimpa laporan;
+  fixture katalog Android tidak dihitung. Snapshot saat ini mencatat 11 Issue
+  terbuka, tanpa laporan numerik oracle maupun ekspor katalog kanonik; angka
+  katalog ditulis belum diketahui, bukan `0 / 0`.
+- Pemeriksaan lokal: 36 tes `qa/repo-hygiene`, 9 tes ownership, 11 tes
+  `qa/markdown-lint`, 18 YAML/JSON terurai, checker setup dan hygiene lulus,
+  Markdown pada README/STATUS/kebijakan tanpa temuan baru, serta
+  `scripts/status.sh --check` cocok. Ini bukan bukti GitHub Actions.
+- Draft PR #62 masih dalam implementasi. Run awal hanya memeriksa commit batas
+  tugas P-007; verifikasi Actions untuk perubahan substantif masih menunggu.
+  P-007 tetap `IN_PROGRESS`. Issue #48 tetap OPEN dan tidak ada klaim bahwa
+  `pull_request_target` atau proteksi branch sisi server telah terverifikasi;
+  PR #28 tetap hanya diaudit read-only.
+
+## 2026-12-19 — P-007: koreksi dan verifikasi CI
+
+- [Run awal `ci-guard` 50448585745](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50448585745)
+  gagal pada EditorConfig karena indentasi Bagian A di Charter verbatim tidak
+  boleh diubah. `.editorconfig` kini meniadakan aturan indentasi hanya untuk
+  `docs/CHARTER.md`; encoding, line ending, pemeriksaan secret/ukuran/tautan,
+  dan tes identitas byte tetap berlaku. Kebijakan batas ini dijelaskan di
+  `docs/ci/markdown-policy.md`.
+- [Run 50448719823](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50448719823)
+  meluluskan EditorConfig tetapi menangkap huruf kapital pada subjek commit.
+  Subjek diperbaiki menjadi `fix(platform): preserve verbatim charter
+  indentation`; run tersebut bukan hasil akhir.
+- Pada head `9660f9fabb376bbff8db8c037fb2d83ed783bdbd`, seluruh `ci-guard`
+  PR #62 lulus di [run 50448942803](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50448942803):
+  ownership, trusted-ownership, PR title/subject, hygiene, EditorConfig,
+  typos, Markdown, dan tautan lokal/eksternal. Audit platform
+  [50448942801](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50448942801)
+  juga lulus. Pemeriksaan lokal tetap lulus: repo-hygiene 36, ownership 9,
+  Markdown Node 11, setup 5, 18 file YAML/JSON, dan `scripts/status.sh --check`.
+- `pull_request_target` [run 50448940686](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50448940686)
+  gagal saat startup tanpa check. Ini bukan bukti enforcement; Issue #48 tetap
+  terbuka. P-007 masih `IN_PROGRESS` sampai PR #62 digabung. PR #28 tetap
+  read-only; tidak ada klaim tentang proteksi branch sisi server.
+
+### Addendum — status snapshot dan verifikasi head P-007
+
+- Setelah memperbarui JOURNAL, LEDGER dan TRACEABILITY, `./scripts/status.sh`
+  menghasilkan ulang `docs/STATUS.md`; `./scripts/status.sh --check` dan
+  `git diff --check` lulus. Snapshot tetap membedakan data oracle/katalog
+  yang tidak tersedia dari nilai nol.
+- Pada head `e86759cce43ad70b1101d0c4d133ce483d68df05`, pemeriksaan akhir
+  `ci-guard` [50449173845](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50449173845)
+  dan audit [50449173779](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50449173779)
+  sukses. CI mencakup status snapshot, catatan journal append-only, seluruh
+  tes generator, EditorConfig, lint, tautan, kepemilikan, dan kebijakan subjek.
+- `pull_request_target` [run 50449172583](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50449172583)
+  kembali gagal saat startup; ini bukan check enforcement dan tidak menutup
+  Issue #48. PR #62 masih draft/terbuka; P-007 tetap `IN_PROGRESS` sampai
+  penggabungan.

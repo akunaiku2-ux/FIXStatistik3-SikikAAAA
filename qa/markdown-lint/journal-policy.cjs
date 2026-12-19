@@ -3,9 +3,14 @@
 const { createHash } = require('node:crypto');
 
 const VERBATIM_PROMPT = /^docs\/agents\/(core|app|platform)\/MASTER_PROMPT\.md$/;
+const VERBATIM_CHARTER = 'docs/CHARTER.md';
 
 function isVerbatimPrompt(path) {
     return VERBATIM_PROMPT.test(path);
+}
+
+function isVerbatimDocument(path) {
+    return isVerbatimPrompt(path) || path === VERBATIM_CHARTER;
 }
 
 function journalChange(base, current) {
@@ -37,4 +42,4 @@ function newJournalFindings(findings, oldLines) {
     return findings.filter(finding => finding.lineNumber > oldLines);
 }
 
-module.exports = { isVerbatimPrompt, journalChange, newJournalFindings, selectCheckpoint };
+module.exports = { isVerbatimDocument, isVerbatimPrompt, journalChange, newJournalFindings, selectCheckpoint };

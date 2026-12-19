@@ -4,7 +4,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { createHash } = require('node:crypto');
 const {
-    isVerbatimPrompt, journalChange, newJournalFindings, selectCheckpoint,
+    isVerbatimDocument, isVerbatimPrompt, journalChange, newJournalFindings, selectCheckpoint,
 } = require('./journal-policy.cjs');
 
 test('recognizes only the three verbatim agent prompts', () => {
@@ -12,6 +12,12 @@ test('recognizes only the three verbatim agent prompts', () => {
     assert.equal(isVerbatimPrompt('docs/agents/app/MASTER_PROMPT.md'), true);
     assert.equal(isVerbatimPrompt('docs/agents/platform/MASTER_PROMPT.md'), true);
     assert.equal(isVerbatimPrompt('docs/agents/platform/other.md'), false);
+});
+
+test('exempts only the byte-verified shared Charter from style lint', () => {
+    assert.equal(isVerbatimDocument('docs/CHARTER.md'), true);
+    assert.equal(isVerbatimDocument('docs/CHARTER-copy.md'), false);
+    assert.equal(isVerbatimDocument('docs/agents/platform/MASTER_PROMPT.md'), true);
 });
 
 test('accepts an append while protecting historical bytes', () => {
