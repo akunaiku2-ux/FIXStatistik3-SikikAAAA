@@ -16,4 +16,14 @@
     <string name="statforge_destination_model_canvas">Kanvas Model</string>
     <string name="statforge_destination_output_studio">Studio Keluaran</string>
     <string name="statforge_profile_neutral">Netral</string>
+    <string name="statforge_color_status_honored_title">Preferensi warna dipenuhi</string>
+    <string name="statforge_color_status_fallback_title">Fallback warna Akademik aktif</string>
+    <string name="statforge_color_status_dynamic_message">Warna dinamis lulus pemeriksaan kontras wajib milik resolver. Peran warna grafik Akademik tetap digunakan.</string>
+    <string name="statforge_color_status_academic_message">Warna Akademik aktif. Fallback warna dinamis tidak diperlukan.</string>
+    <string name="statforge_color_status_unsupported_message">Warna dinamis memerlukan Android 12 atau lebih baru. Seluruh palet Akademik digunakan.</string>
+    <string name="statforge_color_status_unavailable_message">Skema warna dinamis tidak dapat diselesaikan. Seluruh palet Akademik digunakan.</string>
+    <string name="statforge_color_status_high_contrast_unavailable_message">Skema kontras tinggi aktual tidak dapat diverifikasi. Seluruh palet Akademik digunakan.</string>
+    <string name="statforge_color_status_rejected_message">Setidaknya satu pasangan warna wajib gagal pemeriksaan kontras. Seluruh palet Akademik digunakan.</string>
+    <string name="statforge_color_status_high_contrast_honored">Preferensi kontras tinggi dipenuhi oleh skema yang diselesaikan.</string>
+    <string name="statforge_color_status_high_contrast_not_honored">Preferensi kontras tinggi tidak dipenuhi; tidak ada klaim kontras yang ditingkatkan.</string>
 </resources>

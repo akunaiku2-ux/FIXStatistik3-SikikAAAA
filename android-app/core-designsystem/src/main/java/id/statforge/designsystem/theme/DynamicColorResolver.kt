@@ -38,13 +38,14 @@ enum class ColorFallbackReason {
     CONTRAST_REJECTED,
 }
 
-/** The resolved root roles, preference status, and independent Academic chart subtree roles. */
+/** Resolved roles and status stay bound to the original request and Academic chart subtree. */
 data class ColorResolution(
     val colors: ResolvedColors,
     val chartColors: ChartColorTokens,
     val source: ResolvedColorSource,
     val fallbackReason: ColorFallbackReason,
     val highContrastHonored: Boolean,
+    val request: ColorRequest,
     val rejectedPairs: List<ContrastPair> = emptyList(),
 ) {
     val isFallback: Boolean get() = source == ResolvedColorSource.ACADEMIC_FALLBACK
@@ -62,7 +63,7 @@ object DynamicColorResolver {
 
         if (!request.dynamicColor) {
             return if (request.highContrast) {
-                fallback(academic, chartColors, ColorFallbackReason.HIGH_CONTRAST_UNAVAILABLE)
+                fallback(request, academic, chartColors, ColorFallbackReason.HIGH_CONTRAST_UNAVAILABLE)
             } else {
                 ColorResolution(
                     colors = academic,
@@ -70,16 +71,17 @@ object DynamicColorResolver {
                     source = ResolvedColorSource.ACADEMIC,
                     fallbackReason = ColorFallbackReason.NONE,
                     highContrastHonored = true,
+                    request = request,
                 )
             }
         }
         if (!dynamicInput.supported) {
-            return fallback(academic, chartColors, ColorFallbackReason.DYNAMIC_UNSUPPORTED)
+            return fallback(request, academic, chartColors, ColorFallbackReason.DYNAMIC_UNSUPPORTED)
         }
         val selected = (if (request.darkTheme) dynamicInput.darkScheme else dynamicInput.lightScheme)
-            ?: return fallback(academic, chartColors, ColorFallbackReason.DYNAMIC_UNAVAILABLE)
+            ?: return fallback(request, academic, chartColors, ColorFallbackReason.DYNAMIC_UNAVAILABLE)
         if (request.highContrast && !dynamicInput.isHighContrast) {
-            return fallback(academic, chartColors, ColorFallbackReason.HIGH_CONTRAST_UNAVAILABLE)
+            return fallback(request, academic, chartColors, ColorFallbackReason.HIGH_CONTRAST_UNAVAILABLE)
         }
 
         val scheme = if (request.darkTheme && request.amoled) {
@@ -92,6 +94,7 @@ object DynamicColorResolver {
         val failures = AcademicContrastPolicy.failures(candidate)
         if (failures.isNotEmpty()) {
             return fallback(
+                request = request,
                 academic = academic,
                 chartColors = chartColors,
                 reason = ColorFallbackReason.CONTRAST_REJECTED,
@@ -104,6 +107,7 @@ object DynamicColorResolver {
             source = ResolvedColorSource.DYNAMIC,
             fallbackReason = ColorFallbackReason.NONE,
             highContrastHonored = !request.highContrast || dynamicInput.isHighContrast,
+            request = request,
         )
     }
 
@@ -151,6 +155,7 @@ object DynamicColorResolver {
     )
 
     private fun fallback(
+        request: ColorRequest,
         academic: ResolvedColors,
         chartColors: ChartColorTokens,
         reason: ColorFallbackReason,
@@ -162,6 +167,7 @@ object DynamicColorResolver {
         fallbackReason = reason,
         highContrastHonored = false,
         rejectedPairs = rejectedPairs,
+        request = request,
     )
 
     private fun color(rgb: Int): Color = Color(0xFF000000L or rgb.toLong())
