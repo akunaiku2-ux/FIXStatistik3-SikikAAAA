@@ -865,5 +865,14 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   pemindaian APK/AAB hasil build produk di `dev-android`; mode Rust hadir
   mewajibkan setidaknya satu native library, mode tanpa Rust tetap memeriksa
   semua library yang ada.
-- Runner lokal tidak memiliki NDK/Gradle atau `llvm-readelf`; hasil produk
-  akan dianggap valid hanya setelah workflow GitHub Actions berjalan.
+- Validasi lokal: 21 kasus tes self-test verifier lulus. Saya juga membuat
+  `.so` ELF nyata dengan linker lokal: ELF ber-`p_align=0x1000` ditolak,
+  sedangkan ELF dengan empat segmen `LOAD` ber-`p_align=0x4000` diterima baik
+  secara langsung maupun setelah dipaketkan dalam APK. Pemeriksaan lokal lain:
+  `python3 scripts/check_repo_hygiene.py --skip-commit-scan` lulus (tidak ada
+  payload event GitHub lokal), tes `qa/repo-hygiene` 36/36 dan `qa/ownership`
+  9/9 lulus, `scripts/status.sh --check` serta `git diff --check` lulus.
+- Lingkungan lokal diperiksa: `readelf` dan `unzip` tersedia; `java`, `gradle`,
+  `llvm-readelf`, serta variabel/lokasi standar Android SDK/NDK tidak tersedia.
+  Wrapper `android-app/gradlew` ada, tetapi build produk tidak dapat dijalankan
+  tanpa Java/SDK. Bukti artefak produk hanya akan diterima dari Actions.

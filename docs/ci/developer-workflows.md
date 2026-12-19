@@ -32,8 +32,13 @@ APP dengan bridge kondisional dapat diuji tanpa toolchain Rust. Mode ini tidak
 menguji adapter/native bridge. Di product mode, filter `id.statforge.bridge.*`
 dijalankan hanya pada `:engine-bridge`, bukan pada modul Android lain. `workspace=smoke`
 membangun aplikasi QA kecil,
-memeriksa hasil test dan APK smoke, tetapi bukan build StatForge. Pada `main`
-commit
+memeriksa hasil test dan APK smoke, tetapi bukan build StatForge. Setiap build
+`workspace=product` memindai seluruh APK/AAB keluaran Gradle dan setiap `.so`
+di dalamnya: semua segmen ELF `LOAD` harus ber-alignment minimal `0x4000`.
+Mode `rust_core=present` juga gagal jika paket tidak memuat native library;
+mode `absent` tetap memeriksa semua library yang ada, tetapi tidak mewajibkan
+jumlah minimum. Smoke APK bukan artefak produk dan tidak memakai pemeriksaan ini.
+Pada `main` commit
 `4266394069bf9bcc0abb270b61b34314f5349184`, build produk `debug` lulus pada
 [run Actions 50437335393](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50437335393).
 Run tersebut membuktikan `testDebugUnitTest` dan `assembleDebug` pada ref itu,
