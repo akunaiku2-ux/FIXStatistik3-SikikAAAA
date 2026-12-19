@@ -224,6 +224,8 @@ class ComponentFocusUiTest {
         item.performScrollTo()
         composeRule.waitForIdle()
         item.assertIsDisplayed()
+        item.performKeyInput { pressKey(Key.Tab) }
+        composeRule.waitForIdle()
         item.requestFocus()
         composeRule.waitForIdle()
         item.assertIsFocused()
@@ -262,6 +264,8 @@ class ComponentFocusUiTest {
         item.performScrollTo()
         composeRule.waitForIdle()
         item.assertIsDisplayed()
+        item.performKeyInput { pressKey(Key.Tab) }
+        composeRule.waitForIdle()
         item.requestFocus()
         composeRule.waitForIdle()
         item.assertIsFocused()
