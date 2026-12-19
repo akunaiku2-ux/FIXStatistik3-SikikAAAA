@@ -395,3 +395,19 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   EditorConfig tetap gagal pada jalur APP/CORE. Tambahkan tes integrasi fungsi
   utama dengan file sementara ber-NUL dan non-UTF-8 untuk memeriksa pelaporan
   tanpa membocorkan nilai sintetis, bukan hanya tes helper.
+
+## Audit kelanjutan — kembalikan tugas yang belum terbukti
+
+- Lampiran master prompt byte-identik dengan salinan repo dan berakhir dengan
+  penanda PLATFORM. Audit menunjukkan P-003 belum memenuhi syarat lima
+  pendekatan independen untuk `BLOCKED_EXTERNAL`, sekalipun HTTP 403 nyata.
+  P-003 dikembalikan ke IN_PROGRESS, bukan dinyatakan selesai atau diblokir.
+- P-004 dikembalikan ke TODO: uji lama menunjukkan perilaku guard pada kasus
+  simulasi, tetapi PR dapat mengubah aturan head dan event target terpercaya
+  belum terbukti di main (#48). P-006 dikembalikan ke TODO sementara agar hanya
+  satu tugas aktif; seluruh pekerjaan dan bukti draft #28 dipertahankan.
+  P-005 tetap DONE terbatas pada penyediaan dan uji dispatch smoke; integrasi
+  produk serta oracle numerik tidak diklaim.
+- Lanjut serial pada P-003: telaah alternatif yang benar-benar berbeda dan
+  dokumentasikan hasilnya, tanpa mengulangi variasi REST/CLI sebagai bukti
+  independen, meminta kredensial, atau mengklaim pengaturan sudah berubah.
