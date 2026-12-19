@@ -401,3 +401,16 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   artefak berada di `main`; Issue #48 tetap terbuka sampai event
   `pull_request_target` nyata dibuktikan. Tidak ada penggabungan atau perubahan
   pengaturan branch pada giliran ini.
+
+### Addendum — P-006 merged dan CI main hijau
+
+- PR #59 digabung squash pada 2026-12-19 sebagai commit main
+  `f246ae122ed4e0d52e72b6c8640cc49a7e213166`. Pemeriksaan PR pada head
+  `5558e5f` lulus: `ci-guard` 50443767870, `workflow-lint` 50443767884,
+  dan audit 50443767868.
+- Pada commit main tersebut, `ci-guard` push 50444780201,
+  `workflow-lint` 50444780171, dan audit 50444780206 semuanya lulus.
+  P-006 kini `DONE` sesuai kriteria artefak di main dan verifikasi Actions.
+- Issue #48 tetap terbuka: run `pull_request_target` terhadap PR nyata dan
+  pengujian perubahan aturan berbahaya belum menjadi bukti di Actions. Tidak
+  ada klaim bahwa proteksi branch sisi server telah aktif.
