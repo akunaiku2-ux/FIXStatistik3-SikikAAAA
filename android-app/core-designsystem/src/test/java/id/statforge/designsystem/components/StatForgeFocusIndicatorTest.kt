@@ -2,6 +2,7 @@ package id.statforge.designsystem.components
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
@@ -28,6 +29,31 @@ class StatForgeFocusIndicatorTest {
         assertEquals(1.dp, StatForgeFocusRingSpec.outerRingCenterInset)
         assertEquals(4.dp, StatForgeFocusRingSpec.innerRingCenterInset)
         assertEquals(5.dp, StatForgeFocusRingSpec.totalRingWidth)
+    }
+
+    @Test
+    fun rectangleInsetUsesTheExactRequestedCenterOffset() {
+        val outline = Outline.Rectangle(Rect(10f, 20f, 110f, 68f))
+
+        val inset = outline.insetForStatForgeFocus(4f)
+
+        assertNotNull(inset)
+        val rectangle = (inset as Outline.Rectangle).rect
+        assertEquals(14f, rectangle.left, 0f)
+        assertEquals(24f, rectangle.top, 0f)
+        assertEquals(106f, rectangle.right, 0f)
+        assertEquals(64f, rectangle.bottom, 0f)
+    }
+
+    @Test
+    fun negativeInsetIsRejectedInsteadOfExpandingTheRing() {
+        val outline = Outline.Rectangle(Rect(0f, 0f, 48f, 48f))
+
+        val exception = assertThrows(IllegalArgumentException::class.java) {
+            outline.insetForStatForgeFocus(-1f)
+        }
+
+        assertEquals("Focus ring inset must not be negative", exception.message)
     }
 
     @Test

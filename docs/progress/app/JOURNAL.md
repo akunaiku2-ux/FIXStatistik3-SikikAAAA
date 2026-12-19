@@ -770,3 +770,34 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   TRACEABILITY
   `c3e5eef3004155ca1d045095bae594e1d6969984f8345dcecd755a2759b76766`;
   blockers `8c95b95a58959d674f14872edb25bad4fc34216c427ff14d8286e43b3c3e4696`.
+
+## 2026-12-19T12:51:35Z — A-011: guard hijau parsial dan kontrak host
+
+- Guard exact-HEAD `50489314943` pada
+  `918385f2b191870c29a19b446683391ae728ddf0` selesai FAILURE. Tujuh job
+  SUCCESS: trusted-ownership, ownership, hygiene, contract-schemas,
+  links-local, typos, dan EditorConfig `155788238236` dengan nol annotation.
+  Ini membuktikan koreksi indentasi pada CI, bukan EditorConfig lokal atau
+  repo-wide. Markdown `155788238216` masih melaporkan checkout merge yang
+  tidak cocok dengan base/head plus exit code umum; pr-title
+  `155788238140` masih tepat sepuluh subjek historis. Tidak satu pun dari
+  `a12352f`, `5c5c675`, `70b5d82`, atau `918385f` muncul dalam annotation.
+- Audit read-only menemukan seluruh composable publik mempunyai referensi
+  test, tetapi referensi bukan bukti kontrak lengkap. Checkpoint ini menambah
+  empat test tanpa mengubah produksi: callback/touch SECONDARY, ERROR, dan
+  disabled button; copy serta scoping progress untuk seluruh 11 status async;
+  inset persegi exact; dan penolakan inset negatif. Keempatnya dimaksudkan
+  sebagai bukti host/pure geometry, bukan pixel dual-ring atau keyboard device.
+  Hasil exact-HEAD belum diklaim pada saat checkpoint dibuat. Inventaris source
+  menjadi 87 `@Test` dalam 20 file tanpa `@Ignore`.
+- Enam unit test ownership lokal lulus dengan bytecode writing dimatikan.
+  B-APP-004 tetap OPEN dan probe popup tetap ditarik byte-exact ke `1b42a95`;
+  test baru tidak menyentuh `ComponentFocusUiTest.kt`. A-011 tetap
+  IN_PROGRESS, A-009.1 tetap BLOCKED_EXTERNAL hanya untuk closeout lint,
+  A-012 s.d. A-040 TODO, dan tidak ada device, merge, full-guard-green, atau
+  DONE yang diklaim. Prefix pada pushed HEAD sebelum pembaruan: JOURNAL
+  `90d9a51e7f4d38a132323793fa01ed5a1635ebb4518656bb7f9f8831a8ab9cab`;
+  LEDGER `46db6b388929427f200262ba73a5d894022a5bb330c87e82545e3e1c079edea4`;
+  TRACEABILITY
+  `9ada88989159e11ed127287fea9cd128faf09db2482e12c95ec90b5adc2ee199`;
+  blockers `29d0ed99d8a654ddd031c50b1c2d4e239fb6e1f066239ae367909eb3d368c662`.

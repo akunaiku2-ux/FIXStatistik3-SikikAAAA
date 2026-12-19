@@ -5,6 +5,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -13,6 +14,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -113,6 +115,46 @@ class ComponentSemanticsUiTest {
         assertEquals(LiveRegionMode.Polite, title.liveRegionFromAncestor())
         val progress = composeRule.onNodeWithContentDescription(ProgressLabel).fetchSemanticsNode()
         assertFalse(progress.hasLiveRegionAncestor())
+    }
+
+    @Test
+    fun everyAsyncStatusKeepsExplicitCopyAndScopesProgressToLoading() {
+        val status = mutableStateOf(StatForgeAsyncStatus.INITIAL_LOADING)
+        composeRule.setContent {
+            ComponentSemanticsTheme {
+                StatForgeAsyncStatePanel(
+                    status = status.value,
+                    title = AsyncTitle,
+                    message = AsyncMessage,
+                    progress = NormalizedProgress.of(0.42f),
+                    reducedMotion = true,
+                )
+            }
+        }
+
+        StatForgeAsyncStatus.entries.forEach { expected ->
+            status.value = expected
+            composeRule.waitForIdle()
+
+            composeRule.onNodeWithText("${expected.symbol} $AsyncTitle").assertIsDisplayed()
+            composeRule.onNodeWithText(AsyncMessage).assertIsDisplayed()
+            val progressCount = composeRule.onAllNodesWithContentDescription(ProgressLabel)
+                .fetchSemanticsNodes()
+                .size
+            val expectedProgressCount = if (
+                expected == StatForgeAsyncStatus.INITIAL_LOADING ||
+                expected == StatForgeAsyncStatus.REFRESHING
+            ) {
+                1
+            } else {
+                0
+            }
+            assertEquals(
+                "Unexpected progress semantics for ${expected.name}",
+                expectedProgressCount,
+                progressCount,
+            )
+        }
     }
 
     @Test
@@ -247,6 +289,8 @@ class ComponentSemanticsUiTest {
 
     private companion object {
         const val AsyncPanelTag = "async-panel"
+        const val AsyncTitle = "Current async status"
+        const val AsyncMessage = "Explicit status message"
         const val ErrorTitle = "Analysis failed"
         const val ErrorMessage = "Check the input and retry"
         const val RetryLabel = "Retry"

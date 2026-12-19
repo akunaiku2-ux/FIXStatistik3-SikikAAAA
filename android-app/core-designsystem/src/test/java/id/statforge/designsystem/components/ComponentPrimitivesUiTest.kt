@@ -70,6 +70,48 @@ class ComponentPrimitivesUiTest {
     }
 
     @Test
+    fun secondaryErrorAndDisabledButtonsKeepActionContracts() {
+        val events = mutableListOf<String>()
+        composeRule.setContent {
+            ComponentTestTheme {
+                Column {
+                    StatForgeButton(
+                        label = SecondaryLabel,
+                        onClick = { events += SecondaryLabel },
+                        tone = StatForgeButtonTone.SECONDARY,
+                    )
+                    StatForgeButton(
+                        label = ErrorLabel,
+                        onClick = { events += ErrorLabel },
+                        tone = StatForgeButtonTone.ERROR,
+                    )
+                    StatForgeButton(
+                        label = DisabledLabel,
+                        onClick = { events += DisabledLabel },
+                        enabled = false,
+                        tone = StatForgeButtonTone.ERROR,
+                    )
+                }
+            }
+        }
+
+        listOf(SecondaryLabel, ErrorLabel).forEach { label ->
+            val node = composeRule.onNodeWithText(label)
+            node.assertIsDisplayed()
+            assertTouchTarget(node)
+            node.performClick()
+            composeRule.waitForIdle()
+        }
+        composeRule.onNodeWithText(DisabledLabel)
+            .assertIsDisplayed()
+            .assertIsNotEnabled()
+            .performClick()
+        composeRule.waitForIdle()
+
+        assertEquals(listOf(SecondaryLabel, ErrorLabel), events)
+    }
+
+    @Test
     fun chipsDisabledStateBlocksCallbacks() {
         var calls = 0
         composeRule.setContent {
@@ -295,6 +337,9 @@ class ComponentPrimitivesUiTest {
     private companion object {
         const val PrimaryLabel = "Run analysis"
         const val TextLabel = "Cancel"
+        const val SecondaryLabel = "Review method"
+        const val ErrorLabel = "Delete analysis"
+        const val DisabledLabel = "Unavailable analysis"
         const val FilterLabel = "F"
         const val IssueLabel = "I"
         const val LeadingLabel = "Run"

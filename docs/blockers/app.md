@@ -212,9 +212,9 @@ memakai subjek lowercase untuk setiap commit baru.
     ada callback item atau disposal sesudah assertion yang dapat diklaim.
 3. Kedua probe ditarik dari suite default dan file test dikembalikan
     byte-exact ke `1b42a95`; tidak ada ignore/disable/filter. SHA, run, dan
-    kegagalan tetap tersedia pada pushed history serta JOURNAL. Inventaris 83
-    `@Test` adalah hitungan source dan membutuhkan run HEAD baru sebelum
-    diklaim sebagai hasil hijau.
+    kegagalan tetap tersedia pada pushed history serta JOURNAL. Pada checkpoint
+    penarikan inventaris kembali 83 `@Test` sebagai hitungan source, bukan
+    hasil eksekusi atau hitungan XML per-case.
 4. Attempt pertama `70b5d82` pada job `155786644546` gagal resolusi plugin
     Kotlin sebelum kompilasi. Rerun attempt `155787064623` pada run
     `50488791009` kemudian SUCCESS; raw chunk 0/2/5 membuktikan FILTER kosong,
@@ -222,6 +222,12 @@ memakai subjek lowercase untuk setiap commit baru.
     build 27s. Guard `50488795420` juga menemukan tiga error indentasi
     ordered-list EditorConfig; continuation telah dinormalisasi menjadi empat
     spasi pada checkpoint dokumentasi berikutnya. Attempt merah tetap tercatat.
+5. Guard `50489314943` pada `918385f` membuktikan EditorConfig SUCCESS dengan
+    nol annotation; Markdown base-identity dan sepuluh subjek historis tetap
+    FAIL. Checkpoint berikutnya menambah empat test non-popup sehingga
+    inventaris source menjadi 87 `@Test`/20 file tanpa ignored. Test tersebut
+    tidak mengubah `ComponentFocusUiTest.kt`, produksi, atau status blocker ini;
+    hasil exact-HEAD mereka belum diklaim pada saat checkpoint dibuat.
 
 ### B-APP-004: Pendekatan yang sudah dicoba
 
