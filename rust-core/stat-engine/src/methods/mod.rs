@@ -13,6 +13,24 @@ use stat_data::Dataset;
 mod ols;
 mod summary;
 
+/// Numeric dtypes the engine converts to `f64` (matches on the enum:
+/// `DataType`'s Display prints short names like `f64`, not `Float64`).
+fn is_numeric_dtype(dt: &polars::prelude::DataType) -> bool {
+    matches!(
+        dt,
+        polars::prelude::DataType::Float32
+            | polars::prelude::DataType::Float64
+            | polars::prelude::DataType::Int8
+            | polars::prelude::DataType::Int16
+            | polars::prelude::DataType::Int32
+            | polars::prelude::DataType::Int64
+            | polars::prelude::DataType::UInt8
+            | polars::prelude::DataType::UInt16
+            | polars::prelude::DataType::UInt32
+            | polars::prelude::DataType::UInt64
+    )
+}
+
 /// Type gate for slots that require numeric data (row-wise reads happen
 /// later; this fails fast before any worker loop).
 pub(crate) fn ensure_numeric(ds: &Dataset, name: &str) -> Result<(), EngineError> {
@@ -20,8 +38,7 @@ pub(crate) fn ensure_numeric(ds: &Dataset, name: &str) -> Result<(), EngineError
         .frame()
         .column(name)
         .map_err(|_| EngineError::dataset_not_found(name))?;
-    let dt = col.dtype().to_string();
-    if dt.contains("Float") || dt.contains("Int") {
+    if is_numeric_dtype(col.dtype()) {
         Ok(())
     } else {
         Err(EngineError::type_mismatch(name, "numeric (f64 or i64)"))
@@ -34,9 +51,7 @@ pub(crate) fn numeric_values(ds: &Dataset, name: &str) -> Result<(Vec<f64>, usiz
         .frame()
         .column(name)
         .map_err(|_| EngineError::dataset_not_found(name))?;
-    let dt = col.dtype().to_string();
-    let numeric = dt.contains("Float") || dt.contains("Int");
-    if !numeric {
+    if !is_numeric_dtype(col.dtype()) {
         return Err(EngineError::type_mismatch(name, "numeric (f64 or i64)"));
     }
     let mut values = Vec::with_capacity(col.len());
