@@ -95,6 +95,48 @@ class ComponentSemanticsUiTest {
     }
 
     @Test
+    fun expressiveDeterminateLoadingIndicatorRendersWithMotionEnabled() {
+        composeRule.setContent {
+            ComponentSemanticsTheme {
+                StatForgeLoadingIndicator(
+                    progress = NormalizedProgress.of(0.5f),
+                    label = FullMotionLabel,
+                    reducedMotion = false,
+                )
+            }
+        }
+
+        composeRule.onNodeWithText(FullMotionLabel).assertIsDisplayed()
+        composeRule.onNodeWithContentDescription(FullMotionLabel).assertIsDisplayed()
+    }
+
+    @Test
+    fun initialLoadingCanExposeARealCancelAction() {
+        var cancellations = 0
+        composeRule.setContent {
+            ComponentSemanticsTheme {
+                StatForgeAsyncStatePanel(
+                    status = StatForgeAsyncStatus.INITIAL_LOADING,
+                    title = LoadingTitle,
+                    message = LoadingMessage,
+                    actionLabel = CancelLabel,
+                    onAction = { cancellations++ },
+                    reducedMotion = true,
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("… $LoadingTitle").assertIsDisplayed()
+        composeRule.onNodeWithText(LoadingMessage).assertIsDisplayed()
+        val cancel = composeRule.onNodeWithText(CancelLabel)
+        cancel.assertIsDisplayed()
+        assertTouchTarget(cancel)
+        cancel.performClick()
+        composeRule.waitForIdle()
+        assertEquals(1, cancellations)
+    }
+
+    @Test
     fun themeProvidesSemanticAndMaterialTokenOwnersTogether() {
         val typography = StatForgeTypography()
         var semanticTypography: StatForgeTypography? = null
@@ -146,6 +188,10 @@ class ComponentSemanticsUiTest {
         const val RetryLabel = "Retry"
         const val ProgressLabel = "Progress 42%"
         const val IndeterminateLabel = "Loading; duration unknown"
+        const val FullMotionLabel = "Progress 50%"
+        const val LoadingTitle = "Loading analysis"
+        const val LoadingMessage = "Waiting for the engine"
+        const val CancelLabel = "Cancel loading"
     }
 }
 
