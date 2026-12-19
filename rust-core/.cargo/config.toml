@@ -1,0 +1,4 @@
+# 16 KB page-size alignment for Android .so files (A.9). Host builds are
+# unaffected; PLATFORM's CI runs `readelf -l` on the arm64 artifact.
+[target.aarch64-linux-android]
+rustflags = ["-C", "link-arg=-Wl,-z,max-page-size=16384"]

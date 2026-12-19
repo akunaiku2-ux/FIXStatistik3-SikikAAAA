@@ -1,0 +1,12 @@
+[package]
+name = "stat-linalg"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Pure-Rust linear algebra core for StatForge (QR, least squares, rank detection)."
+
+[dependencies]
+
+[dev-dependencies]
+proptest.workspace = true

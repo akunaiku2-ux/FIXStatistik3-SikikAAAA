@@ -5,7 +5,7 @@ Sumber tugas: BAGIAN B master prompt (`docs/agents/core/MASTER_PROMPT.md`). Dike
 | ID | Tugas | Kriteria selesai | Status | Bukti |
 |---|---|---|---|---|
 | C-001 | Audit lingkungan & ADR-0001 | Toolchain Rust/NDK/`cargo-ndk`, kapabilitas CI & `gh`, pilihan linalg/Polars/UniFFI/XLSX terverifikasi (versi, lisensi, kompilasi android), strategi 16 KB. ADR `CORE-0001`. | DONE | ADR `docs/adr/CORE-0001-environment-and-dependency-baseline.md`; pencarian `docs/literature/toolchain.md`; blocker `docs/blockers/core.md`; validasi lokal: bigproj BUILD_RC=0/RUN_RC=0, polarsproj BUILD_RC=0/RUN_RC=0 + audit lock 340/340 checksum resmi (1 patch git object_store milik polars); JOURNAL sesi 2026-12-18. |
-| C-002 | Walking skeleton | 5 crate; seluruh permukaan A.7.1 berfungsi; katalog memuat semua ID registri (status jujur); `general.descriptives.summary` dan `general.reg.ols` nyata; tes kontrak FFI; Draft PR berjalan di CI. | TODO | |
+| C-002 | Walking skeleton | 5 crate; seluruh permukaan A.7.1 berfungsi; katalog memuat semua ID registri (status jujur); `general.descriptives.summary` dan `general.reg.ols` nyata; tes kontrak FFI; Draft PR berjalan di CI. | DONE | PR #53 squash `e826ada` merged; ci-guard 9/9 job hijau @`ab93f19`; JOURNAL `docs/progress/core/JOURNAL.md` entri C-002; ADR `docs/adr/CORE-0001-environment-and-dependency-baseline.md`; pencarian `docs/literature/skeleton.md`. |
 | C-003 | `stat-linalg` | QR, Cholesky, SVD, eigen, deteksi rank, least-squares stabil; uji residu dan proptest. | TODO | |
 | C-004 | I/O tabular | CSV/TSV/Parquet/XLSX (inferensi tipe, missing, encoding, delimiter, tanggal). | TODO | |
 | C-005 | I/O statistik | SPSS `.sav/.zsav`, Stata `.dta` (value labels, user-missing, tipe, ekspor). | TODO | |

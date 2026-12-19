@@ -1,0 +1,35 @@
+[workspace]
+resolver = "2"
+members = [
+    "stat-linalg",
+    "stat-data",
+    "stat-engine",
+    "stat-lang",
+    "stat-ffi",
+    "stat-methods",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+rust-version = "1.100.1"
+
+[workspace.dependencies]
+stat-linalg = { path = "stat-linalg" }
+stat-data = { path = "stat-data" }
+stat-engine = { path = "stat-engine" }
+stat-lang = { path = "stat-lang" }
+# Feature set proven by the polarsproj validation run (C-001): defaults plus
+# lazy/csv/parquet/strings, pinned exactly.
+polars = { version = "=0.55.2", features = ["lazy", "csv", "parquet", "strings"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+uniffi = "=0.33.0"
+proptest = "1"
+
+[profile.dev]
+# The sandbox linker budget (3.8 GiB RSS) cannot absorb full debuginfo for
+# polars-sized graphs; CI keeps the same profile for parity.
+debug = 0
