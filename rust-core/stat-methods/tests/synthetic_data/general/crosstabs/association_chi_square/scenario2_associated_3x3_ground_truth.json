@@ -1,0 +1,16 @@
+{
+"method": "general.crosstabs.association_chi_square",
+"scenario": "scenario2_associated_3x3",
+"seed": 12290,
+"n_rows": 900,
+"truth": {
+    "row_codes": [1.0, 2.0, 3.0],
+    "col_codes": [10.0, 11.0, 12.0],
+    "p_row": [0.4, 0.35, 0.25],
+    "col_given_row": [[0.7, 0.2, 0.1], [0.15, 0.65, 0.2], [0.1, 0.3, 0.6]],
+    "independent": false,
+    "missing_rate": 0.03,
+    "n_missing": 55,
+    "n_valid": 845
+}
+}

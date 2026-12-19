@@ -1,0 +1,11 @@
+{
+"method": "general.crosstabs.association_chi_square",
+"scenario": "scenario4_edge_cases",
+"seed": 12292,
+"n_rows": 80,
+"truth": {
+    "small_missing": { "p_row": [0.5, 0.5], "col_given_row": [[0.6, 0.4], [0.4, 0.6]], "missing_rate": 0.15, "n_missing": 21, "n_valid": 59 },
+    "constant_row": { "row_value": 1.0, "col_proportions": [0.3, 0.4, 0.3], "n_missing": 0, "n_valid": 200 },
+    "all_missing": { "n_missing": 50, "n_valid": 0 }
+}
+}

@@ -7,7 +7,7 @@ metode yang sudah beres tetapi belum di-wire ke FFI ditandai terpisah.
 
 ## Ringkasan
 
-Total: **4 / 292 Metode Selesai — 1,4% (target 100%)**
+Total: **6 / 292 Metode Selesai — 2,1% (target 100%)**
 
 - Registry parsed dari `rust-core/stat-engine/src/catalog.rs`
   = **292 = 131 P1 + 161 P2**
@@ -16,10 +16,11 @@ Total: **4 / 292 Metode Selesai — 1,4% (target 100%)**
   diparse; angka registry (292/131) dipakai karena terverifikasi test,
   estimasi pemilik dicatat apa adanya.
 - Status FFI di `catalog.rs` masih 2 (`IMPLEMENTED` = summary + ols);
-  explore + frequencies sudah beres di crate `stat-methods` tetapi
-  wiring FFI-nya di luar lingkup batch ini (lihat catatan per metode).
+  explore, frequencies, association_chi_square + association_fisher
+  sudah beres di crate `stat-methods` tetapi wiring FFI-nya di luar
+  lingkup batch ini (lihat catatan per metode).
 
-## Part 1 — Selesai sebelum batch ini (2)
+## Part 1 — Selesai sebelum batch ini (4)
 
 - [x] `general.descriptives.summary` —
   Rust: `rust-core/stat-engine/src/methods/summary.rs` —
@@ -32,9 +33,6 @@ Total: **4 / 292 Metode Selesai — 1,4% (target 100%)**
   dataset: NIST StRD Longley (sama, difficulty Higher) —
   referensi: NIST StRD `lls_info.shtml`; Householder QR via
   `stat-linalg` (B.5).
-
-## Part 2 — Selesai batch ini (2)
-
 - [x] `general.descriptives.explore` —
   Rust: `rust-core/stat-methods/src/general/descriptives/explore.rs` —
   dataset: `rust-core/stat-methods/tests/synthetic_data/general/descriptives/explore/`
@@ -54,12 +52,36 @@ Total: **4 / 292 Metode Selesai — 1,4% (target 100%)**
   Cochran (1954) DOI `10.1093/biomet/41.3-4.227`;
   log pencarian: `docs/literature/descriptives-frequencies.md`.
 
-## Part 3 — Antrian (288 berikutnya)
+## Part 2 — Selesai batch ini (2)
 
-- [ ] `general.crosstabs.association_chi_square` ← **NEXT**
-- [ ] `general.crosstabs.association_fisher` ← **NEXT**
-- [ ] `general.crosstabs.association_cramers_v`
-- [ ] `general.crosstabs.association_contingency`
+- [x] `general.crosstabs.association_chi_square` —
+  Rust:
+  `rust-core/stat-methods/src/general/crosstabs/association_chi_square.rs` —
+  dataset: `rust-core/stat-methods/tests/synthetic_data/general/crosstabs/association_chi_square/`
+  (4 skenario, 6 file CSV + `ground_truth.json`, README) —
+  tests:
+  `rust-core/stat-methods/tests/general/crosstabs/association_chi_square_test.rs`
+  referensi Scopus-indexed: Pearson (1900) DOI `10.1093/biomet/1.2-4.215`;
+  Yates (1934) DOI `10.2307/2983604`; Cochran (1954)
+  DOI `10.1093/biomet/41.3-4.227`; Mantel (1963)
+  DOI `10.1080/01621459.1963.10500879`;
+  log pencarian: `docs/literature/crosstabs-association-chi-square.md`.
+- [x] `general.crosstabs.association_fisher` —
+  Rust: `rust-core/stat-methods/src/general/crosstabs/association_fisher.rs` —
+  dataset: `rust-core/stat-methods/tests/synthetic_data/general/crosstabs/association_fisher/`
+  (4 skenario, 6 file CSV + `ground_truth.json`, README) —
+  tests:
+  `rust-core/stat-methods/tests/general/crosstabs/association_fisher_test.rs` —
+  referensi Scopus-indexed: Freeman & Halton (1951)
+  DOI `10.1093/biomet/38.1-2.141`; Mehta & Patel (1983)
+  DOI `10.1080/01621459.1983.10477989`; Yates (1934)
+  DOI `10.2307/2983604`;
+  log pencarian: `docs/literature/crosstabs-association-fisher.md`.
+
+## Part 3 — Antrian (286 berikutnya)
+
+- [ ] `general.crosstabs.association_cramers_v` ← **NEXT**
+- [ ] `general.crosstabs.association_contingency` ← **NEXT**
 - [ ] `general.crosstabs.association_gamma`
 - [ ] `general.crosstabs.association_somers_d`
 - [ ] `general.crosstabs.mcnemar`

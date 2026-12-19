@@ -1,0 +1,16 @@
+{
+"method": "general.crosstabs.association_chi_square",
+"scenario": "scenario3_sparse_rare_2x2",
+"seed": 12291,
+"n_rows": 600,
+"truth": {
+    "row_codes": [1.0, 2.0],
+    "col_codes": [1.0, 2.0],
+    "p_row": [0.985, 0.015],
+    "col_given_row": [[0.9, 0.1], [0.5, 0.5]],
+    "independent": false,
+    "missing_rate": 0.0,
+    "n_missing": 0,
+    "n_valid": 600
+}
+}
