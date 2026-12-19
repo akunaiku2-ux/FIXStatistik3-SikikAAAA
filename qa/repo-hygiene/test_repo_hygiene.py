@@ -65,6 +65,14 @@ class HygieneTests(unittest.TestCase):
                 self.assertNotIn(candidate, str(problems))
         self.assertFalse(hygiene.text_issues("config.txt", "AK" + "IA_SHORT"))
 
+    def test_binary_file_secret_patterns_do_not_leak_values(self):
+        token = ("gh" + "p_" + "a" * 36).encode("ascii")
+        data = b"binary\x00header\n" + token + b"\xff\n"
+        issues = hygiene.binary_secret_issues(data)
+        self.assertEqual(issues, [(2, "possible secret; investigate without posting its value")])
+        self.assertNotIn(token.decode("ascii"), str(issues))
+        self.assertFalse(hygiene.binary_secret_issues(b"safe\x00data\xff"))
+
     def test_emoji_in_markdown(self):
         self.assertTrue(hygiene.text_issues("docs/x.md", "text " + chr(0x1F680)))
         self.assertFalse(hygiene.text_issues("docs/x.md", "math: ≤ ± α"))

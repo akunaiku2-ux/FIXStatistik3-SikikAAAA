@@ -383,3 +383,10 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   sebagai kontributor, sehingga tidak menegakkan aturan agen untuk keduanya.
   Tambahkan tes dan pendaftaran eksplisit; aturan ini belum berlaku di main
   sampai PR #28 digabung. Periksa juga trailer dan jalur PR #53 secara mandiri.
+
+## P-006 — cakupan pemindai secret
+
+- Audit menemukan berkas biner atau teks yang mengandung byte NUL dilewati
+  sepenuhnya, termasuk pemeriksaan pola secret. Tambahkan tes yang membangun
+  token sintetis dalam memori; perluas pemindaian pola ASCII tanpa mencetak
+  nilai. Pemindaian tetap berbasis pola terbatas, bukan audit seluruh secret.
