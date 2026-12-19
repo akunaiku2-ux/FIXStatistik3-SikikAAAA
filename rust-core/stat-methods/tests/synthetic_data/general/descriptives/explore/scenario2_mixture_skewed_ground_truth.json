@@ -1,0 +1,9 @@
+{
+"method": "general.descriptives.explore",
+"scenario": "scenario2_mixture_skewed",
+"seed": 4098,
+"n_rows": 600,
+"truth": {
+    "y": { "distribution": "gaussian_mixture", "p_component_a": 0.7, "mu_a": 0.0, "sigma_a": 1.0, "mu_b": 3.0, "sigma_b": 1.5, "mean": 0.9, "variance": 3.265, "n_missing": 0, "n_valid": 600 }
+}
+}

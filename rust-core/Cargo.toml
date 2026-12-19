@@ -6,6 +6,7 @@ members = [
     "stat-engine",
     "stat-lang",
     "stat-ffi",
+    "stat-methods",
 ]
 
 [workspace.package]
