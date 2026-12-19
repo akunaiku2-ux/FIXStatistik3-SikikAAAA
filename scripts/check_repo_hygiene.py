@@ -18,6 +18,16 @@ ISSUE_REF = re.compile(r"(?:#\d+|https://github\.com/[^/\s]+/[^/\s]+/issues/\d+)
 EMOJI = re.compile("[\U0001f300-\U0001faff\u2600-\u27bf]")
 
 
+def annotation(path, message, line=None):
+    # GitHub Actions workflow-command properties need extra escaping for : and ,.
+    def escape_data(value):
+        return str(value).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+    file_property = escape_data(path).replace(":", "%3A").replace(",", "%2C")
+    line_property = f",line={line}" if line is not None else ""
+    return f"::error file={file_property}{line_property}::{escape_data(message)}"
+
+
 def path_issues(path, size):
     parts = PurePosixPath(path).parts
     issues = []
@@ -78,7 +88,7 @@ def main():
             continue
         data = path.read_bytes()
         for problem in path_issues(name, len(data)):
-            print(f"::error file={name}::{problem}")
+            print(annotation(name, problem))
             count += 1
         if b"\0" in data:
             continue
@@ -87,7 +97,7 @@ def main():
         except UnicodeDecodeError:
             continue
         for line, problem in text_issues(name, text):
-            print(f"::error file={name},line={line}::{problem}")
+            print(annotation(name, problem, line=line))
             count += 1
     for commit in event_commit_issues():
         print(f"::error::Commit {commit} has an emoji in its message")

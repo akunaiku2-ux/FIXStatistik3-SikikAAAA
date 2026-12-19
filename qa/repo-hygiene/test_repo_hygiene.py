@@ -21,7 +21,7 @@ class HygieneTests(unittest.TestCase):
         annotation = hygiene.annotation(path, message, line=7)
         self.assertEqual(
             annotation,
-            "::error file=docs/odd%25%2Cname%3Apart%0A::warning::fake.md,line=7"
+            "::error file=docs/odd%25%2Cname%3Apart%0A%3A%3Awarning%3A%3Afake.md,line=7"
             "::possible issue%25%0D%0A::warning::fake",
         )
         self.assertEqual(len(annotation.splitlines()), 1)
