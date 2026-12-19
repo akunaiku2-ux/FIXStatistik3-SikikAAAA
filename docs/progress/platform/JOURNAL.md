@@ -749,3 +749,20 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   agar pesan akar error dapat dibaca.
 - P-009 tetap `IN_PROGRESS`: build/test adapter, resolusi JNA, ELF alignment,
   dan parity lockfile belum lulus/verifikasi.
+
+## 2026-12-19 — P-009: akar kegagalan source set dan perbaikan Variant API
+
+- Android [run 50500134080](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50500134080)
+  pada head `97a83e2` kini menerbitkan konteks Gradle yang sebelumnya hilang.
+  Akar penyebab di `build.gradle.kts:187` adalah AGP melarang `Provider`
+  ditambahkan melalui Android `SourceSet` API; pesan menyarankan
+  `SourceDirectories.addGeneratedSourceDirectory` agar sumber generated
+  dibedakan dari direktori statis. Diagnostik berasal dari check annotation;
+  log Actions tetap berakhir EOF.
+- Binding Kotlin dan keluaran `jniLibs` kini dipindahkan ke AGP Variant
+  `Sources` API. Task Rust/UniFFI mengekspos direktori output bertipe
+  `DirectoryProperty` beranotasi `@OutputDirectory`, sehingga API dapat
+  menghubungkan producer task tanpa menyisipkan `Provider` ke `SourceSet`.
+- Build, tes adapter, JNA resolution, dan alignment ELF belum dijalankan
+  setelah perubahan ini. P-009 tetap `IN_PROGRESS` sampai Android CI memberi
+  bukti sukses dan acceptance lainnya terverifikasi.

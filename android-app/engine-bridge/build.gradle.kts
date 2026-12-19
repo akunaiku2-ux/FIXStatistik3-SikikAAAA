@@ -2,11 +2,23 @@ import java.io.File
 import java.security.MessageDigest
 import java.util.Properties
 import org.gradle.api.GradleException
+import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.tasks.Exec
+import org.gradle.api.tasks.OutputDirectory
 import org.gradle.api.tasks.Sync
 
 plugins {
     alias(libs.plugins.android.library)
+}
+
+abstract class BuildRustNativeLibraryTask : Exec() {
+    @get:OutputDirectory
+    abstract val outputDirectory: DirectoryProperty
+}
+
+abstract class GenerateUniFfiBindingsTask : Exec() {
+    @get:OutputDirectory
+    abstract val outputDirectory: DirectoryProperty
 }
 
 val minimumSdk = providers.gradleProperty("statforge.minSdk").get().toInt()
@@ -183,10 +195,6 @@ android {
         jniLibs.useLegacyPackaging = false
     }
 
-    if (rustCorePresent) {
-        sourceSets.getByName("main").java.srcDir(generatedBindingsDirectory)
-        sourceSets.getByName("main").jniLibs.srcDir(nativeLibraryDirectory)
-    }
     if (rustCorePresent && engineApiPresent) {
         sourceSets.getByName("main").java.srcDir("src/engineEnabled/java")
         sourceSets.getByName("test").java.srcDir("src/engineEnabledTest/java")
@@ -311,7 +319,7 @@ val installUniFfiBindgen = tasks.register<Exec>("installUniFfiBindgen") {
     )
 }
 
-val buildRustNativeLibrary = tasks.register<Exec>("buildRustNativeLibrary") {
+val buildRustNativeLibrary = tasks.register<BuildRustNativeLibraryTask>("buildRustNativeLibrary") {
     group = "build"
     description = "Builds libstatforge.so for arm64-v8a using cargo-ndk."
     dependsOn(syncRustWorkspace, installAndroidRustTarget, installCargoNdk)
@@ -325,7 +333,7 @@ val buildRustNativeLibrary = tasks.register<Exec>("buildRustNativeLibrary") {
     inputs.property("sourceCargoLockPresent", sourceCargoLock.isFile)
     inputs.property("resolvedCargoLockReusable", canReuseResolvedCargoLock)
     inputs.property("cargoDependencyFingerprint", currentCargoDependencyFingerprint)
-    outputs.dir(nativeLibraryDirectory)
+    outputDirectory.set(nativeLibraryDirectory)
     if (!sourceCargoLock.isFile) {
         outputs.file(resolvedCargoLock)
         outputs.file(resolvedCargoLockFingerprint)
@@ -501,7 +509,7 @@ val verifyRustElfAlignment = tasks.register("verifyRustElfAlignment") {
     }
 }
 
-val generateUniFfiBindings = tasks.register<Exec>("generateUniFfiBindings") {
+val generateUniFfiBindings = tasks.register<GenerateUniFfiBindingsTask>("generateUniFfiBindings") {
     group = "build"
     description = "Generates Kotlin bindings from the built libstatforge.so with UniFFI."
     dependsOn(buildRustNativeLibrary, installUniFfiBindgen)
@@ -509,7 +517,7 @@ val generateUniFfiBindings = tasks.register<Exec>("generateUniFfiBindings") {
     inputs.file(nativeLibrary)
     inputs.file(uniffiConfig)
     inputs.property("uniffiVersion", uniffiVersion ?: "absent")
-    outputs.dir(generatedBindingsDirectory)
+    outputDirectory.set(generatedBindingsDirectory)
     workingDir(rustWorkspace.get().asFile)
     commandLine(
         uniffiBindgenExecutable.get().asFile.absolutePath,
@@ -539,6 +547,19 @@ val generateUniFfiBindings = tasks.register<Exec>("generateUniFfiBindings") {
 }
 
 if (rustCorePresent) {
+    androidComponents {
+        onVariants { variant ->
+            variant.sources.java?.addGeneratedSourceDirectory(
+                generateUniFfiBindings,
+                GenerateUniFfiBindingsTask::outputDirectory,
+            )
+            variant.sources.jniLibs?.addGeneratedSourceDirectory(
+                buildRustNativeLibrary,
+                BuildRustNativeLibraryTask::outputDirectory,
+            )
+        }
+    }
+
     tasks.named("preBuild").configure {
         dependsOn(buildRustNativeLibrary, verifyRustElfAlignment, generateUniFfiBindings)
     }

@@ -14,7 +14,9 @@ output into CORE-owned paths. It installs the Rust toolchain declared by
 `rust-toolchain.toml`, adds `aarch64-linux-android`, builds `stat-ffi` with
 `cargo-ndk` 4.1.2 for `arm64-v8a`, verifies every `LOAD` segment in
 `libstatforge.so` is aligned to at least `0x4000`, and generates Kotlin
-bindings with `uniffi-bindgen --library`.
+bindings with `uniffi-bindgen --library`. AGP's variant `Sources` API wires the
+Kotlin and `jniLibs` task outputs with `addGeneratedSourceDirectory`, preserving
+the distinction between generated and static source folders.
 
 The generator version is read from the exact `uniffi = "=x.y.z"` workspace
 dependency and checked against `rust-core/Cargo.lock` when that file exists. If
