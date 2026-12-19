@@ -834,3 +834,39 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   TRACEABILITY
   `0b0af9a252d03a64a6601370f613f57ecbdcb908b32889d350ca5001df074819`;
   blockers `87703b31e3a746f2516fff897e0912313befb8c7486276b43cc279c09def250e`.
+
+## 2026-12-19T14:34:45Z — A-011: diagnostik input-mode popup
+
+- Guard `50490114617` pada docs HEAD
+  `449181eee695b2c317b94cacc0e822bdc93bf9cf` selesai FAILURE dengan tujuh job
+  SUCCESS. EditorConfig `155790700993` mempunyai nol annotation; Markdown
+  `155790701016` masih base/head mismatch plus exit umum, dan pr-title
+  `155790700977` masih sepuluh subjek historis tanpa SHA checkpoint baru.
+- Checkout kelanjutan ditemukan pada base `981bd101` dengan berkas untracked,
+  sedangkan remote tetap `449181e`. Fetch branch yang sama dan index sementara
+  membuktikan nol perbedaan konten worktree terhadap tree remote. Mixed reset
+  ke FETCH_HEAD hanya memulihkan ref/index; tidak ada push atau perubahan isi
+  berkas. Status kembali bersih kecuali `image-search/` untracked, dan objek
+  probe historis `a12352f`/`5c5c675`/`1b42a95` tersedia untuk audit read-only.
+- Dokumentasi resmi `InputModeManager` menyatakan `requestInputMode` mengembalikan
+  Boolean dan dapat gagal; contoh test resmi memintanya pada `runOnIdle`.
+  Wrapper lama meminta keyboard selama komposisi dan mengabaikan return value.
+  Ini menjadi hipotesis host, bukan bukti defek produksi atau perilaku pinned
+  Robolectric. Dokumentasi current-main tidak dipakai sebagai pengganti artefak
+  BOM `2026.12.00`.
+- Checkpoint menambah satu diagnostik vertical overflow tanpa Tab dan tanpa
+  mengubah produksi atau `ComponentFocusUiTest.kt`. Request keyboard dilakukan
+  pada `runOnIdle` lalu mode dan return-nya diassert; pembukaan tetap memakai
+  Enter seperti probe pertama. Diagnostik juga memeriksa keberadaan
+  `SemanticsActions.RequestFocus`, return action, status `Focused`, serta
+  callback/disposal hanya jika focus berhasil. Assertion memuat mode/return/
+  focused agar raw failure log tidak bergantung pada standard output.
+- Inventaris sementara menjadi 88 `@Test` dalam 21 file tanpa ignored; hasil
+  exact-HEAD belum diklaim. B-APP-004 tetap OPEN, A-011 IN_PROGRESS, A-009.1
+  BLOCKED_EXTERNAL hanya untuk closeout lint, dan A-012 s.d. A-040 TODO.
+  Prefix pada pushed HEAD sebelum pembaruan: JOURNAL
+  `2bcf332f67105136b7e204ca455c72cfb56cc6b0c25cd5b5f91a885a49cc0ccd`;
+  LEDGER `5fbb250bde932b65b3121df97176e8445193fbbbcac545b4623ffbde53d86d71`;
+  TRACEABILITY
+  `67f22912ad1630700b6357d78bf24cc1eeb49c2f4acc5a06962db0391ff732fd`;
+  blockers `0e00110e081e0ff266ea6ef38e48d8b1b922289a6e3c0ba9d6a98a5a3937e7a7`.

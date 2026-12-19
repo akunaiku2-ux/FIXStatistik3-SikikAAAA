@@ -235,6 +235,14 @@ memakai subjek lowercase untuk setiap commit baru.
     `50489685357` membuktikan EditorConfig plus enam job lain SUCCESS, sedangkan
     Markdown base-identity dan sepuluh subjek historis tetap FAIL. Empat test
     non-popup tidak menutup atribusi host/produksi atau keyboard blocker ini.
+7. Dokumentasi API resmi membuktikan `requestInputMode` mempunyai return Boolean
+    dan dapat gagal, bukan bahwa request selama komposisi pada wrapper lama
+    pasti berhasil. Diagnostik `PopupFocusDiagnosticsUiTest` meminta keyboard
+    pada `runOnIdle`, memverifikasi mode/return, lalu mengulang vertical overflow
+    dengan Enter tanpa Tab. Action/return `RequestFocus` dan `Focused` dimuat
+    dalam assertion untuk atribusi raw log. Produksi dan `ComponentFocusUiTest.kt`
+    tidak berubah; inventaris sementara 88 `@Test`/21 file dan hasil CI belum
+    diklaim pada checkpoint ini.
 
 ### B-APP-004: Pendekatan yang sudah dicoba
 
