@@ -788,3 +788,27 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   konfigurasi/build APP tanpa direktori Rust, serta mengarahkan filter
   `id.statforge.bridge.*` hanya ke modul bridge. Kedua mode masih menunggu
   dispatch verifikasi. P-009 tetap `IN_PROGRESS`.
+
+## 2026-12-19 — P-009: acceptance CI tersedia di kedua mode
+
+- Mode no-Rust [run 50502294328](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50502294328)
+  pada head `f0e87a8` berhasil: langkah mengecualikan `rust-core/` sukses,
+  setup Rust dilewati, dan `testDebugUnitTest` serta `assembleDebug` lulus.
+  Ini menguji APP dengan modul bridge ada tetapi Rust tidak tersedia.
+- Mode Rust [run 50502527924](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50502527924)
+  berhasil untuk filter `id.statforge.bridge.NativeEngineGatewayTest`,
+  `testDebugUnitTest`, dan `assembleDebug`. Filter diarahkan ke
+  `:engine-bridge`, sehingga keberhasilan membuktikan test class adapter
+  ditemukan dan diluluskan, bukan sekadar task tanpa kecocokan. Build ini
+  membangun arm64 native library, menghasilkan serta mengompilasi binding
+  UniFFI, meresolusi JNA, dan melewati gate `LOAD` alignment 16 KB pada `.so`.
+- Pada head `f0e87a8`, `ci-guard` 50502286137,
+  `workflow-lint`/actionlint 50502286021, dan audit PLATFORM 50502286046
+  lulus. `pull_request_target` 50502282545 gagal saat startup; tidak diklaim
+  sebagai enforcement. Log success/junit XML tidak tersedia melalui API
+  (EOF/tanpa artifact), namun hasil task dan filter terlihat sebagai sukses.
+- Bukti teknis B.7 kini tersedia pada jalur Rust hadir dan tidak hadir.
+  PR #67 masih OPEN/belum digabung; ledger mempertahankan P-009
+  `IN_PROGRESS` sampai perubahan berada di `main`. `rust-core/Cargo.lock`
+  tetap tidak ada; fallback pin UniFFI eksak digunakan, tanpa klaim parity
+  terhadap lockfile CORE.
