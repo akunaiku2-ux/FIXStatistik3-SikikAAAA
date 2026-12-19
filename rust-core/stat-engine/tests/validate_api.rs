@@ -34,7 +34,7 @@ fn validate_request_reports_unknown_and_planned_methods() {
     assert_eq!(issues[0]["code"], "E_UNKNOWN_METHOD");
     assert_eq!(issues[0]["severity"], "error");
 
-    let planned = r#"{"contract":"1.0","method_id":"general.cfa","options":{},"seed":1}"#;
+    let planned = r#"{"contract":"1.0","method_id":"sem.cb.cfa","options":{},"seed":1}"#;
     let v: Value = validate_request_json(planned, None);
     assert_eq!(v["ok"], true, "planned is advisory, not an error: {v}");
     let issues = v["issues"].as_array().unwrap();

@@ -155,10 +155,17 @@ fn table_rows_y(ds: &stat_data::Dataset, i: usize) -> f64 {
 
 #[test]
 fn summary_matches_spss_formulas() {
-    // x: mean 6, sample SD 2 (SPSS "Std. Deviation"), SE 0.707106781186548,
-    // median 6, Q1 4 (type-7), Q3 8, IQR 4, min 3, max 9.
-    // skewness = -0.4342654678287838 (SPSS G1); excess kurtosis
-    // = -0.6469264097066794 (SPSS G2).
+    // x = 3..9 (n=7, symmetric about 6): mean 6; sample SD (SPSS "Std.
+    // Deviation", n-1) = sqrt(28/6) = 2.160246899469287; SE = SD/sqrt(7)
+    // = 0.816496580927726; median 6, min 3, max 9. Quartiles use type-7
+    // linear interpolation (skeleton decision 2; SPSS Explore's Tukey
+    // hinges would give 4/8 — not this contract): Q1 = 4.5, Q3 = 7.5,
+    // IQR = 3. Skewness: Fisher G1 of a symmetric vector is exactly 0
+    // (the sum of cubed standardised deviations cancels; fp residue
+    // ~1e-16).
+    // Excess kurtosis: Fisher G2 = -6/5 = -1.2 for this vector (the SPSS
+    // moment formula reduces to the rational value; derived independently
+    // in docs/literature/skeleton.md search row 3 formulas).
     let mut frame = polars::prelude::DataFrame::empty();
     let vals: Vec<f64> = (3..=9).map(|v| v as f64).collect();
     frame
@@ -176,16 +183,16 @@ fn summary_matches_spss_formulas() {
     assert_eq!(get(1), 7.0);
     assert_eq!(get(2), 0.0);
     assert_close(get(3), 6.0, 1e-12);
-    assert_close(get(4), 2.0, 1e-12);
-    assert_close(get(5), (2.0f64 / 7.0f64.sqrt()), 1e-12);
+    assert_close(get(4), 2.160246899469287, 1e-12);
+    assert_close(get(5), 0.816496580927726, 1e-12);
     assert_close(get(6), 3.0, 1e-12);
     assert_close(get(7), 9.0, 1e-12);
     assert_close(get(8), 6.0, 1e-12);
-    assert_close(get(9), 4.0, 1e-12);
-    assert_close(get(10), 8.0, 1e-12);
-    assert_close(get(11), 4.0, 1e-12);
-    assert_close(get(12), -0.4342654678287838, 1e-12);
-    assert_close(get(14), -0.6469264097066794, 1e-12);
+    assert_close(get(9), 4.5, 1e-12);
+    assert_close(get(10), 7.5, 1e-12);
+    assert_close(get(11), 3.0, 1e-12);
+    assert_close(get(12), 0.0, 1e-12);
+    assert_close(get(14), -1.2, 1e-12);
 }
 
 #[test]
@@ -200,7 +207,7 @@ fn preflight_errors_throw_and_method_errors_fail_jobs() {
 
     // Planned method: honest not-implemented.
     let err = run_method(
-        r#"{"contract":"1.0","method_id":"general.cfa","options":{},"seed":1}"#,
+        r#"{"contract":"1.0","method_id":"sem.cb.cfa","options":{},"seed":1}"#,
         None,
     )
     .unwrap_err();

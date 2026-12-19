@@ -189,7 +189,7 @@ fn preflight_errors_are_bridge_errors_with_codes() {
     assert_eq!(err_payload(e)["code"], "E_UNKNOWN_METHOD");
 
     let e = session
-        .run_method(r#"{"contract":"1.0","method_id":"general.cfa","options":{},"seed":1}"#.into())
+        .run_method(r#"{"contract":"1.0","method_id":"sem.cb.cfa","options":{},"seed":1}"#.into())
         .expect_err("planned");
     assert_eq!(err_payload(e)["code"], "E_METHOD_NOT_IMPLEMENTED");
 
