@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:statforge:contract:v1:rows-window",
+  "title": "Rows window (Bridge Contract v1, Charter A.7.3)",
+  "$comment": "Derived from docs/agents/platform/MASTER_PROMPT.md A.7.3; row/column count equality is a runtime invariant outside JSON Schema.",
+  "type": "object",
+  "required": ["dataset_id", "revision", "offset", "row_count", "columns"],
+  "properties": {
+    "dataset_id": { "$ref": "urn:statforge:contract:v1:common#/$defs/nonEmptyString" },
+    "revision": { "$ref": "urn:statforge:contract:v1:common#/$defs/nonNegativeInteger" },
+    "offset": { "$ref": "urn:statforge:contract:v1:common#/$defs/nonNegativeInteger" },
+    "row_count": { "$ref": "urn:statforge:contract:v1:common#/$defs/nonNegativeInteger" },
+    "columns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["index", "name", "values", "user_missing_flags"],
+        "properties": {
+          "index": { "$ref": "urn:statforge:contract:v1:common#/$defs/nonNegativeInteger" },
+          "name": { "$ref": "urn:statforge:contract:v1:common#/$defs/nonEmptyString" },
+          "values": {
+            "type": "array",
+            "items": { "$ref": "urn:statforge:contract:v1:common#/$defs/dataValue" }
+          },
+          "user_missing_flags": {
+            "type": "array",
+            "items": { "type": "boolean" }
+          }
+        }
+      }
+    }
+  }
+}

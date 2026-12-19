@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:statforge:contract:v1:result",
+  "$comment": "Derived from docs/agents/platform/MASTER_PROMPT.md A.7.3. Unknown block types are intentionally accepted for the Charter's ignore-and-fallback behavior.",
+  "title": "Result (Bridge Contract v1, Charter A.7.3)",
+  "type": "object",
+  "required": ["contract", "method_id", "profile", "seed", "engine_version", "options_effective", "warnings", "blocks", "references"],
+  "properties": {
+    "contract": { "const": "1.0" },
+    "method_id": { "$ref": "urn:statforge:contract:v1:common#/$defs/nonEmptyString" },
+    "profile": { "$ref": "urn:statforge:contract:v1:common#/$defs/profile" },
+    "seed": { "$ref": "urn:statforge:contract:v1:common#/$defs/uint64" },
+    "engine_version": { "type": "string" },
+    "options_effective": { "type": "object" },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "message_id", "message_en"],
+        "properties": {
+          "code": { "type": "string" },
+          "message_id": { "type": "string" },
+          "message_en": { "type": "string" }
+        }
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          { "$ref": "#/$defs/tableBlock" },
+          { "$ref": "#/$defs/chartBlock" },
+          { "$ref": "#/$defs/textBlock" },
+          { "$ref": "#/$defs/modelResultBlock" },
+          { "$ref": "#/$defs/futureBlock" }
+        ]
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": { "$ref": "urn:statforge:contract:v1:common#/$defs/reference" }
+    }
+  },
+  "$defs": {
+    "tableBlock": {
+      "type": "object",
+      "required": ["type", "id", "title", "columns", "rows", "notes"],
+      "properties": {
+        "type": { "const": "table" },
+        "id": { "$ref": "urn:statforge:contract:v1:common#/$defs/nonEmptyString" },
+        "title": { "type": "string" },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["key", "label", "align", "format", "decimals"],
+            "properties": {
+              "key": { "type": "string" },
+              "label": { "type": "string" },
+              "align": { "type": "string" },
+              "format": { "type": "string", "enum": ["num", "int", "p", "text"] },
+              "decimals": { "$ref": "urn:statforge:contract:v1:common#/$defs/nonNegativeInteger" }
+            }
+          }
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": { "$ref": "urn:statforge:contract:v1:common#/$defs/dataValue" }
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "chartBlock": {
+      "type": "object",
+      "required": ["type", "id", "chart_kind", "title", "x_axis", "y_axis", "series", "annotations"],
+      "properties": {
+        "type": { "const": "chart" },
+        "id": { "$ref": "urn:statforge:contract:v1:common#/$defs/nonEmptyString" },
+        "chart_kind": {
+          "type": "string",
+          "enum": ["event_study", "qq", "scree", "roc", "km", "irf", "fevd", "volatility", "cusum", "cusumsq", "ipma", "residuals", "margins", "rdd", "forecast", "dendrogram", "forest", "funnel", "map", "generic"]
+        },
+        "title": { "type": "string" },
+        "x_axis": { "$ref": "#/$defs/axis" },
+        "y_axis": { "$ref": "#/$defs/axis" },
+        "series": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "kind", "x", "y", "lo", "hi"],
+            "properties": {
+              "name": { "type": "string" },
+              "kind": { "type": "string", "enum": ["line", "points", "band", "bars", "step"] },
+              "x": {
+                "type": "array",
+                "items": { "$ref": "urn:statforge:contract:v1:common#/$defs/dataValue" }
+              },
+              "y": {
+                "type": "array",
+                "items": { "type": ["number", "null"] }
+              },
+              "lo": {
+                "type": "array",
+                "items": { "type": ["number", "null"] }
+              },
+              "hi": {
+                "type": "array",
+                "items": { "type": ["number", "null"] }
+              }
+            }
+          }
+        },
+        "annotations": {
+          "type": "array",
+          "items": { "$ref": "urn:statforge:contract:v1:common#/$defs/jsonValue" }
+        }
+      }
+    },
+    "axis": {
+      "type": "object",
+      "required": ["label"],
+      "properties": {
+        "label": { "type": "string" }
+      }
+    },
+    "textBlock": {
+      "type": "object",
+      "required": ["type", "id", "markdown"],
+      "properties": {
+        "type": { "const": "text" },
+        "id": { "$ref": "urn:statforge:contract:v1:common#/$defs/nonEmptyString" },
+        "markdown": { "type": "string" }
+      }
+    },
+    "modelResultBlock": {
+      "type": "object",
+      "required": ["type", "id", "node_stats", "edge_stats", "flags"],
+      "properties": {
+        "type": { "const": "model_result" },
+        "id": { "$ref": "urn:statforge:contract:v1:common#/$defs/nonEmptyString" },
+        "node_stats": { "$ref": "#/$defs/statMapById" },
+        "edge_stats": { "$ref": "#/$defs/statMapById" },
+        "flags": { "type": "object" }
+      }
+    },
+    "statMapById": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": { "type": ["number", "null"] }
+      }
+    },
+    "futureBlock": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "not": { "enum": ["table", "chart", "text", "model_result"] }
+        }
+      }
+    }
+  }
+}

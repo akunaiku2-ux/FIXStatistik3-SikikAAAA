@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:statforge:contract:v1:request",
+  "$comment": "Derived from docs/agents/platform/MASTER_PROMPT.md A.7.3; optional model and spatial members are validated when present.",
+  "title": "Request (Bridge Contract v1, Charter A.7.3)",
+  "type": "object",
+  "required": ["contract", "method_id", "dataset_id", "profile", "roles", "options", "seed"],
+  "properties": {
+    "contract": { "const": "1.0" },
+    "method_id": { "$ref": "urn:statforge:contract:v1:common#/$defs/nonEmptyString" },
+    "dataset_id": { "$ref": "urn:statforge:contract:v1:common#/$defs/nonEmptyString" },
+    "profile": { "$ref": "urn:statforge:contract:v1:common#/$defs/profile" },
+    "roles": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": { "type": "string" }
+      }
+    },
+    "options": { "type": "object" },
+    "seed": { "$ref": "urn:statforge:contract:v1:common#/$defs/uint64" },
+    "model": {
+      "type": "object",
+      "required": ["constructs", "paths", "moderations", "layout"],
+      "properties": {
+        "constructs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "mode", "indicators"],
+            "properties": {
+              "id": { "$ref": "urn:statforge:contract:v1:common#/$defs/nonEmptyString" },
+              "name": { "type": "string" },
+              "mode": { "type": "string", "enum": ["reflective", "formative", "composite"] },
+              "indicators": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "higher_order": {
+                "type": "object",
+                "required": ["lower", "approach"],
+                "properties": {
+                  "lower": {
+                    "type": "array",
+                    "items": { "type": "string" }
+                  },
+                  "approach": { "type": "string", "enum": ["repeated_indicators", "two_stage"] }
+                }
+              }
+            }
+          }
+        },
+        "paths": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["from", "to"],
+            "properties": {
+              "from": { "type": "string" },
+              "to": { "type": "string" }
+            }
+          }
+        },
+        "moderations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["moderator", "path_from", "path_to", "approach"],
+            "properties": {
+              "moderator": { "type": "string" },
+              "path_from": { "type": "string" },
+              "path_to": { "type": "string" },
+              "approach": { "type": "string", "enum": ["two_stage", "product"] }
+            }
+          }
+        },
+        "layout": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["x", "y"],
+            "properties": {
+              "x": { "type": "number" },
+              "y": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "spatial": {
+      "type": "object",
+      "required": ["weights"],
+      "properties": {
+        "weights": {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": { "type": "string", "enum": ["contiguity", "knn", "distance", "matrix"] }
+          }
+        }
+      }
+    }
+  }
+}

@@ -512,3 +512,55 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   terbuka karena `pull_request_target` [run 50449443878](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50449443878)
   gagal saat startup tanpa check; ini bukan bukti enforcement. PR #28 tetap
   read-only, tanpa klaim proteksi branch sisi server.
+
+## 2026-12-19 — P-008 dimulai
+
+- P-007 telah tercatat `DONE` di `main` melalui PR #63; P-008 menjadi tugas
+  serial berikutnya. Branch aktif Arena dipertahankan dan disinkronkan dengan
+  merge commit terbaru `main`, tanpa membuka branch baru.
+- P-008 menurunkan kontrak JSON Schema dari Bagian A.7.3–A.7.6. Charter tetap
+  sumber normatif; skema harus mencakup DatasetInfo/RowsWindow, request/result,
+  katalog metode, hasil `validate_request`, dan galat manusiawi tanpa
+  mengklaim ekspor katalog produk yang belum ada.
+- Rencana uji dahulu: periksa validitas meta-schema, uji payload positif dan
+  negatif untuk bentuk inti/varian blok, lalu jalankan suite dari GitHub Actions.
+  Semua artefak dibatasi ke `contracts/v1/`, `qa/contract-tests/`, dan jalur
+  CI PLATFORM; tidak menyentuh kode CORE atau APP.
+- Audit batas awal: Issue `for:platform` #5/#8/#26/#39/#48/#50 masih terbuka;
+  tidak ada file request baru dari CORE/APP. P-003 tetap `BLOCKED_EXTERNAL`;
+  Issue #48 tetap terbuka tanpa klaim enforcement target-event atau branch
+  protection sisi server.
+
+## 2026-12-19 — Implementasi P-008 menunggu CI
+
+- Ditambahkan tujuh schema kontrak (DatasetInfo, Rows window, Request, Result,
+  katalog metode, `validate_request`, dan error manusiawi) serta satu schema
+  definisi bersama di `contracts/v1/`. Semuanya Draft 2020-12, memakai `$id`
+  URN lokal, dan mempertahankan properti tambahan serta blok Result bertipe
+  tidak dikenal demi kompatibilitas aditif.
+- `contracts/v1/README.md` menjelaskan peta skema, batas validasi lintas-field,
+  sifat normatif Charter, dan bahwa fixture bukan katalog produk atau keluaran
+  mesin nyata. `qa/contract-tests/` memakai AJV 8.20.0 terkunci; 8 subtes
+  memeriksa meta-schema, kompilasi `$ref`, payload positif/negatif dan daftar
+  kode error baku. Job `contract-schemas` ditambahkan pada `ci-guard.yml`.
+- Verifikasi lokal: suite kontrak 8/8, Markdown Node 11/11, repo-hygiene 36/36,
+  ownership 9/9, platform setup 5/5, `scripts/status.sh --check`, dan
+  `git diff --check` lulus. Menunggu pemeriksaan CI pada PR sebelum menandai
+  P-008 selesai.
+- Batas sengaja dipertahankan: tidak ada katalog CORE atau keluaran engine
+  nyata; integrasi terhadap payload produksi belum dapat diklaim. Kesetaraan
+  panjang array, dimensi tabel/grafik, dan relasi graf model memerlukan validasi
+  runtime di luar JSON Schema.
+
+## 2026-12-19 — Pemeriksaan CI P-008 lulus
+
+- Run awal `50450907596` menolak indentasi JavaScript; `test/bridge-contract.test.cjs`
+  disesuaikan ke empat spasi sesuai EditorConfig. Run `50451465286` kemudian
+  menolak tipe commit `style` yang tidak diizinkan kebijakan judul; commit
+  terakhir diamend ke `fix(platform): ...` dan didorong dengan lease pada branch
+  Arena yang sama. Tidak ada file kerja lain yang diubah.
+- Pada head `b483d34`, seluruh job `ci-guard` lulus di run `50451560290`, termasuk
+  `contract-schemas`, `ownership`, `pr-title`, `editorconfig`, `markdown`, dan
+  pemeriksaan tautan; audit PLATFORM lulus di run `50451560267`, dan `actionlint`
+  lulus di run `50451560231`. PR #64 masih menunggu merge; P-008 tetap
+  `IN_PROGRESS` hingga artefak masuk ke `main`.

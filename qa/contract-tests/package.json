@@ -1,0 +1,12 @@
+{
+  "name": "statforge-contract-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Locked JSON Schema validation tests for Bridge Contract v1",
+  "scripts": {
+    "test": "node --test test/*.test.cjs"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0"
+  }
+}

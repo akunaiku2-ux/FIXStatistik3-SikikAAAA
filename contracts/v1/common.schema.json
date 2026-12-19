@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:statforge:contract:v1:common",
+  "title": "Shared definitions for StatForge Bridge Contract v1",
+  "$comment": "Derived from Charter A.7.3–A.7.6. The Charter is normative; these definitions are a machine-checkable projection.",
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "jsonValue": {},
+    "dataValue": {
+      "type": ["string", "number", "boolean", "null"],
+      "description": "A scalar JSON cell; system-missing values are represented by null."
+    },
+    "nonNegativeInteger": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "uint64": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 18446744073709551615,
+      "description": "Unsigned 64-bit integer, as specified for request/result seeds."
+    },
+    "profile": {
+      "type": "string",
+      "enum": ["neutral", "spss", "stata", "eviews", "smartpls"]
+    },
+    "dtype": {
+      "type": "string",
+      "enum": ["f64", "i64", "str", "bool", "date", "datetime"]
+    },
+    "measure": {
+      "type": "string",
+      "enum": ["nominal", "ordinal", "scale"]
+    },
+    "action": {
+      "type": "object",
+      "required": ["action_id", "label_id", "label_en", "payload"],
+      "properties": {
+        "action_id": { "$ref": "#/$defs/nonEmptyString" },
+        "label_id": { "type": "string" },
+        "label_en": { "type": "string" },
+        "payload": { "$ref": "#/$defs/jsonValue" }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "required": ["id", "citation_text", "doi", "url", "why_id", "why_en", "verified"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyString" },
+        "citation_text": { "type": "string" },
+        "doi": { "type": "string" },
+        "url": { "type": "string" },
+        "why_id": { "type": "string" },
+        "why_en": { "type": "string" },
+        "verified": { "type": "boolean" }
+      }
+    },
+    "standardErrorCodes": {
+      "type": "string",
+      "enum": [
+        "E_INVALID_REQUEST",
+        "E_UNKNOWN_METHOD",
+        "E_METHOD_NOT_IMPLEMENTED",
+        "E_DATASET_NOT_FOUND",
+        "E_FILE_FORMAT_UNSUPPORTED",
+        "E_FILE_IO",
+        "E_TYPE_MISMATCH",
+        "E_ZERO_VARIANCE",
+        "E_SINGULAR_MATRIX",
+        "E_NOT_ENOUGH_OBS",
+        "E_NO_CONVERGENCE",
+        "E_CANCELLED",
+        "E_INTERNAL"
+      ]
+    },
+    "errorCode": {
+      "description": "The frozen standard codes plus syntactically valid additive E_ codes.",
+      "anyOf": [
+        { "$ref": "#/$defs/standardErrorCodes" },
+        {
+          "type": "string",
+          "pattern": "^E_[A-Z0-9]+(?:_[A-Z0-9]+)*$"
+        }
+      ]
+    },
+    "datasetColumn": {
+      "type": "object",
+      "required": ["index", "name", "label", "dtype", "measure", "value_labels", "user_missing", "n_missing"],
+      "properties": {
+        "index": { "$ref": "#/$defs/nonNegativeInteger" },
+        "name": { "$ref": "#/$defs/nonEmptyString" },
+        "label": { "type": "string" },
+        "dtype": { "$ref": "#/$defs/dtype" },
+        "measure": { "$ref": "#/$defs/measure" },
+        "value_labels": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "user_missing": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/jsonValue" }
+        },
+        "n_missing": { "$ref": "#/$defs/nonNegativeInteger" }
+      }
+    }
+  }
+}
