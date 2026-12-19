@@ -61,7 +61,7 @@ fn run_blocking(request: &str, dataset: &stat_data::Dataset) -> serde_json::Valu
 /// significant digits), so the printed resolution would reject a correct
 /// solver. See `docs/literature/skeleton.md` decision 1.
 fn tol_for(expected: f64) -> f64 {
-    (1e-10).max(1e-12 * expected.abs())
+    (1e-10f64).max(1e-12 * expected.abs())
 }
 
 /// `|Rust - certified| <= abs_tol`.
