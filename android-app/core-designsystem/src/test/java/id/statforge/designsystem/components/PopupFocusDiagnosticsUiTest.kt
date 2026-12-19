@@ -131,6 +131,51 @@ class PopupFocusDiagnosticsUiTest {
     }
 
     @Test
+    fun verticalOverflowReportsFocusEntryBeforeExplicitItemRequest() {
+        val navigations = mutableListOf<String>()
+        composeRule.setContent {
+            StatForgeTheme(
+                request = ColorRequest(),
+                dynamicInput = DynamicColorInput(),
+            ) {
+                Box(Modifier.width(280.dp).height(180.dp)) {
+                    StatForgeVerticalNavigation(
+                        selectedId = "data-studio",
+                        onNavigate = { navigations += it },
+                        overflowLabel = "More destinations",
+                    )
+                }
+            }
+        }
+
+        val overflow = composeRule.onNodeWithTag("vertical-navigation-overflow")
+        overflow.assertIsDisplayed()
+        overflow.requestFocus()
+        composeRule.waitForIdle()
+        overflow.assertIsFocused()
+        val triggerFocusedBeforeOpen = overflow.isFocusedForDiagnostic()
+        overflow.performKeyInput { pressKey(Key.Enter) }
+        composeRule.waitForIdle()
+
+        val item = composeRule.onNodeWithTag("destination-menu-output-studio")
+        item.performScrollTo()
+        composeRule.waitForIdle()
+        item.assertIsDisplayed()
+        val triggerFocusedAfterOpen = overflow.isFocusedForDiagnostic()
+        val itemFocusedAfterOpen = item.isFocusedForDiagnostic()
+        val menuNodes = destinationMenuNodeCount()
+        val diagnostic =
+            "vertical-focus-entry triggerFocusedBeforeOpen=$triggerFocusedBeforeOpen " +
+                "triggerFocusedAfterOpen=$triggerFocusedAfterOpen " +
+                "itemFocusedAfterOpen=$itemFocusedAfterOpen menuNodes=$menuNodes " +
+                "navigations=$navigations"
+        println("STATFORGE_FOCUS_DIAGNOSTIC $diagnostic")
+        assertEquals(diagnostic, true, triggerFocusedBeforeOpen)
+        assertEquals(diagnostic, 2, menuNodes)
+        assertEquals(diagnostic, 0, navigations.size)
+    }
+
+    @Test
     fun rawDropdownMenuEscapeUsesWindowOwnerAndReportsFocus() {
         val expanded = mutableStateOf(false)
         var activations = 0
@@ -425,6 +470,10 @@ class PopupFocusDiagnosticsUiTest {
         assertEquals(diagnostic, true, triggerFocused)
         overflow.assertIsFocused()
     }
+
+    private fun SemanticsNodeInteraction.isFocusedForDiagnostic(): Boolean =
+        fetchSemanticsNode().config
+            .getOrElseNullable(SemanticsProperties.Focused) { false } == true
 
     private fun SemanticsNodeInteraction.dispatchEscapeThroughWindowAncestor(): String {
         val root = checkNotNull(fetchSemanticsNode().root)
