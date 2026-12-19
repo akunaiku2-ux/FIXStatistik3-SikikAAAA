@@ -16,6 +16,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import id.statforge.designsystem.theme.ColorRequest
@@ -74,7 +75,8 @@ class OverflowUiTest {
         }
 
         assertEquals(0, menuNodeCount(ids, ::destinationMenuTag))
-        val visibleBefore = visibleNodeCount(ids, ::destinationItemTag)
+        val visibleIds = displayedIds(ids, ::destinationItemTag)
+        val visibleBefore = visibleIds.size
         assertTrue("The fixture must omit at least one destination", visibleBefore < ids.size)
         val overflow = composeRule.onNodeWithTag(HorizontalOverflowTag)
         overflow.assertIsDisplayed()
@@ -82,13 +84,14 @@ class OverflowUiTest {
         assertTouchTarget(composeRule.onNodeWithText(MoreDestinations))
         assertVisibleTouchTargets(ids, ::destinationItemTag)
 
+        verifyVisibleCallbacks(visibleIds, ::destinationItemTag, navigations)
         overflow.performClick()
         composeRule.waitForIdle()
         assertMenuPartition(ids, ::destinationItemTag, ::destinationMenuTag, visibleBefore)
-        composeRule.onNodeWithTag(DestinationMenuTag).assertIsDisplayed().performClick()
-        composeRule.waitForIdle()
-        assertEquals(listOf("output-studio"), navigations)
-        assertEquals(0, menuNodeCount(ids, ::destinationMenuTag))
+        val omittedIds = menuIds(ids, ::destinationMenuTag)
+        assertTrue("The fixture must exercise the output-studio overflow callback", omittedIds.contains("output-studio"))
+        assertMenuTouchTargets(omittedIds, ::destinationMenuTag)
+        verifyMenuCallbacks(ids, omittedIds, ::destinationMenuTag, overflow, navigations)
     }
 
     @Test
@@ -108,20 +111,22 @@ class OverflowUiTest {
         }
 
         assertEquals(0, menuNodeCount(ids, ::destinationMenuTag))
-        val visibleBefore = visibleNodeCount(ids, ::destinationItemTag)
+        val visibleIds = displayedIds(ids, ::destinationItemTag)
+        val visibleBefore = visibleIds.size
         assertTrue("The constrained column must omit a destination", visibleBefore < ids.size)
         val overflow = composeRule.onNodeWithTag(VerticalOverflowTag)
         overflow.assertIsDisplayed()
         assertTouchTarget(composeRule.onNodeWithText(MoreDestinations))
         assertVisibleTouchTargets(ids, ::destinationItemTag)
 
+        verifyVisibleCallbacks(visibleIds, ::destinationItemTag, navigations)
         overflow.performClick()
         composeRule.waitForIdle()
         assertMenuPartition(ids, ::destinationItemTag, ::destinationMenuTag, visibleBefore)
-        composeRule.onNodeWithTag(DestinationMenuTag).assertIsDisplayed().performClick()
-        composeRule.waitForIdle()
-        assertEquals(listOf("output-studio"), navigations)
-        assertEquals(0, menuNodeCount(ids, ::destinationMenuTag))
+        val omittedIds = menuIds(ids, ::destinationMenuTag)
+        assertTrue("The fixture must exercise the output-studio overflow callback", omittedIds.contains("output-studio"))
+        assertMenuTouchTargets(omittedIds, ::destinationMenuTag)
+        verifyMenuCallbacks(ids, omittedIds, ::destinationMenuTag, overflow, navigations)
     }
 
     @Test
@@ -141,27 +146,83 @@ class OverflowUiTest {
         }
 
         assertEquals(0, menuNodeCount(ids, ::profileMenuTag))
-        val visibleBefore = visibleNodeCount(ids, ::profileItemTag)
+        val visibleIds = displayedIds(ids, ::profileItemTag)
+        val visibleBefore = visibleIds.size
         assertTrue("The narrow profile group must omit an option", visibleBefore < ids.size)
         val overflow = composeRule.onNodeWithTag(ProfileOverflowTag)
         overflow.assertIsDisplayed()
         assertTouchTarget(composeRule.onNodeWithText(MoreProfiles))
         assertVisibleTouchTargets(ids, ::profileItemTag)
 
+        verifyVisibleCallbacks(visibleIds, ::profileItemTag, selections)
         overflow.performClick()
         composeRule.waitForIdle()
         assertMenuPartition(ids, ::profileItemTag, ::profileMenuTag, visibleBefore)
-        composeRule.onNodeWithTag(ProfileMenuTag).assertIsDisplayed().performClick()
-        composeRule.waitForIdle()
-        assertEquals(listOf("neutral"), selections)
-        assertEquals(0, menuNodeCount(ids, ::profileMenuTag))
+        val omittedIds = menuIds(ids, ::profileMenuTag)
+        assertTrue("The fixture must exercise the neutral overflow callback", omittedIds.contains("neutral"))
+        assertMenuTouchTargets(omittedIds, ::profileMenuTag)
+        verifyMenuCallbacks(ids, omittedIds, ::profileMenuTag, overflow, selections)
     }
 
+    private fun displayedIds(ids: List<String>, tag: (String) -> String): List<String> =
+        ids.filter { id -> composeRule.onNodeWithTag(tag(id)).isDisplayed() }
+
     private fun visibleNodeCount(ids: List<String>, tag: (String) -> String): Int =
-        ids.count { id -> composeRule.onNodeWithTag(tag(id)).isDisplayed() }
+        displayedIds(ids, tag).size
 
     private fun menuNodeCount(ids: List<String>, tag: (String) -> String): Int =
         ids.sumOf { id -> composeRule.onAllNodesWithTag(tag(id)).fetchSemanticsNodes().size }
+
+    private fun menuIds(ids: List<String>, tag: (String) -> String): List<String> =
+        ids.filter { id -> menuNodeCount(listOf(id), tag) == 1 }
+
+    private fun verifyVisibleCallbacks(
+        ids: List<String>,
+        tag: (String) -> String,
+        callbacks: MutableList<String>,
+    ) {
+        assertTrue("The fixture must exercise at least one visible item", ids.isNotEmpty())
+        ids.forEach { id ->
+            composeRule.onNodeWithTag(tag(id)).assertIsDisplayed().performClick()
+            composeRule.waitForIdle()
+        }
+        assertEquals(ids, callbacks)
+        callbacks.clear()
+    }
+
+    private fun assertMenuTouchTargets(ids: List<String>, tag: (String) -> String) {
+        assertTrue("The fixture must exercise at least one overflow item", ids.isNotEmpty())
+        ids.forEach { id ->
+            val item = composeRule.onNodeWithTag(tag(id))
+            item.performScrollTo()
+            composeRule.waitForIdle()
+            item.assertIsDisplayed()
+            assertTouchTarget(item)
+        }
+    }
+
+    private fun verifyMenuCallbacks(
+        allIds: List<String>,
+        menuIds: List<String>,
+        tag: (String) -> String,
+        overflow: SemanticsNodeInteraction,
+        callbacks: MutableList<String>,
+    ) {
+        menuIds.forEachIndexed { index, id ->
+            if (index > 0) {
+                overflow.assertIsDisplayed().performClick()
+                composeRule.waitForIdle()
+            }
+            val item = composeRule.onNodeWithTag(tag(id))
+            item.performScrollTo()
+            composeRule.waitForIdle()
+            item.assertIsDisplayed().performClick()
+            composeRule.waitForIdle()
+            assertEquals(listOf(id), callbacks)
+            callbacks.clear()
+            assertEquals(0, menuNodeCount(allIds, tag))
+        }
+    }
 
     private fun assertVisibleTouchTargets(ids: List<String>, tag: (String) -> String) {
         ids.filter { id -> composeRule.onNodeWithTag(tag(id)).isDisplayed() }
@@ -207,8 +268,6 @@ class OverflowUiTest {
         const val HorizontalOverflowTag = "horizontal-navigation-overflow"
         const val VerticalOverflowTag = "vertical-navigation-overflow"
         const val ProfileOverflowTag = "profile-overflow"
-        const val DestinationMenuTag = "destination-menu-output-studio"
-        const val ProfileMenuTag = "profile-menu-neutral"
     }
 }
 
