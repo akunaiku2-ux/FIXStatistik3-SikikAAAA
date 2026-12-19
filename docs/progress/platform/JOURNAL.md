@@ -273,3 +273,25 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   Actions sebagai jalur berbeda; bedakan semuanya dari mitigasi squash manual.
   Tidak meminta atau menyimpan kredensial. Tidak akan mengaktifkan penghapusan
   branch selama itu dapat menghapus branch sesi Arena yang wajib dipertahankan.
+
+## 2026-12-19 — P-003 audit ulang selesai
+
+- Metadata setelah probe tetap: `allow_squash_merge=true`,
+  `allow_merge_commit=true`, `allow_rebase_merge=true`,
+  `allow_auto_merge=false`, `delete_branch_on_merge=false`. Repo publik milik
+  akun, bukan organisasi; metadata akun menunjukkan ADMIN, tetapi bukan hak
+  token.
+- Lima pendekatan yang dihitung terpisah: REST `PATCH /repos` meminta
+  `administration=write` dan memberi 403; GraphQL `UpdateRepositoryInput`
+  tidak memiliki field metode merge/auto-merge; branch-protection `PUT`
+  memberi 403; pembuatan ruleset disabled memberi 403; squash manual per-PR
+  berhasil pada #55/#56/#57, tetapi tak mengubah default atau auto-merge.
+  Actions workflow-permission GET/PUT juga memberi 403 sebagai bukti izin
+  tambahan, bukan pendekatan keenam. Detail ada di `docs/blockers/platform.md`.
+- `GH_TOKEN` dan `GITHUB_TOKEN` hadir tetapi sama; nilai rahasia tidak dibaca
+  atau dicetak. Tidak ada token/kunci alternatif yang tersedia. CLI `gh repo
+  edit` dan variasi REST satu-field tidak dihitung sebagai jalur berbeda.
+- Auto-delete tidak dicoba karena bertentangan dengan branch sesi wajib.
+- Lima pendekatan berbeda telah didokumentasikan. P-003 dikembalikan ke
+  `BLOCKED_EXTERNAL` hanya untuk pengaturan global yang perlu izin admin;
+  Issue #49 akan ditutup setelah bukti ini masuk ke `main`.
