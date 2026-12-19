@@ -48,10 +48,13 @@ class ComponentFocusUiTest {
         }
 
         composeRule.onRoot().performKeyInput { pressKey(Key.Tab) }
+        composeRule.waitForIdle()
         composeRule.onNodeWithText(FirstLabel).assertIsFocused()
         composeRule.onRoot().performKeyInput { pressKey(Key.Tab) }
+        composeRule.waitForIdle()
         composeRule.onNodeWithText(SecondLabel).assertIsFocused()
         composeRule.onRoot().performKeyInput { pressKey(Key.Tab) }
+        composeRule.waitForIdle()
         composeRule.onNodeWithText(FirstLabel).assertIsFocused()
         composeRule.onNodeWithText(SecondLabel).assertIsNotFocused()
     }
@@ -70,6 +73,7 @@ class ComponentFocusUiTest {
 
         val button = composeRule.onNodeWithText(FirstLabel)
         button.requestFocus()
+        composeRule.waitForIdle()
         button.assertIsFocused()
         button.performKeyInput { pressKey(Key.Enter) }
         composeRule.waitForIdle()
@@ -95,6 +99,7 @@ class ComponentFocusUiTest {
         }
 
         composeRule.onRoot().performKeyInput { pressKey(Key.Tab) }
+        composeRule.waitForIdle()
 
         composeRule.onNodeWithText(FirstLabel).assertIsNotFocused()
         composeRule.onNodeWithText(SecondLabel).assertIsFocused()
@@ -116,11 +121,13 @@ class ComponentFocusUiTest {
 
         val leading = composeRule.onNodeWithText(FirstLabel)
         leading.requestFocus()
+        composeRule.waitForIdle()
         leading.assertIsFocused()
         leading.performKeyInput { pressKey(Key.Enter) }
         composeRule.waitForIdle()
         val trailing = composeRule.onNodeWithText(SecondLabel)
         trailing.requestFocus()
+        composeRule.waitForIdle()
         trailing.assertIsFocused()
         trailing.performKeyInput { pressKey(Key.Spacebar) }
         composeRule.waitForIdle()
@@ -162,11 +169,13 @@ class ComponentFocusUiTest {
 
         val destination = composeRule.onNodeWithTag("destination-item-second")
         destination.requestFocus()
+        composeRule.waitForIdle()
         destination.assertIsFocused()
         destination.performKeyInput { pressKey(Key.Enter) }
         composeRule.waitForIdle()
         val profile = composeRule.onNodeWithTag("profile-item-second")
         profile.requestFocus()
+        composeRule.waitForIdle()
         profile.assertIsFocused()
         profile.performKeyInput { pressKey(Key.Spacebar) }
         composeRule.waitForIdle()
