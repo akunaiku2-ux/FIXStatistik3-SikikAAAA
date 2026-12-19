@@ -189,6 +189,24 @@ internal fun splitButtonBorder(colors: ResolvedColors, enabled: Boolean): Border
     color = if (enabled) colors.colorScheme.outline else colors.extensions.disabledContent,
 )
 
+internal fun filterChipBorder(
+    colors: ResolvedColors,
+    enabled: Boolean,
+    selected: Boolean,
+): BorderStroke = BorderStroke(
+    width = if (selected) 0.dp else 1.dp,
+    color = when {
+        enabled && selected -> Color.Transparent
+        !enabled -> colors.extensions.disabledContent
+        else -> colors.colorScheme.outline
+    },
+)
+
+internal fun assistChipBorder(colors: ResolvedColors, enabled: Boolean): BorderStroke = BorderStroke(
+    width = 1.dp,
+    color = if (enabled) colors.colorScheme.outline else colors.extensions.disabledContent,
+)
+
 /** A primary action and a distinct contextual action, using the pinned stable split layout. */
 @Composable
 fun StatForgeSplitButton(
@@ -264,6 +282,7 @@ fun StatForgeFilterChip(
             Text(if (selected) "✓" else "○", style = typography.labelSmall)
         },
         shape = LocalStatForgeShapes.current.small,
+        border = filterChipBorder(colors, enabled, selected),
         colors = FilterChipDefaults.filterChipColors(
             containerColor = scheme.surfaceContainer,
             labelColor = scheme.onSurface,
@@ -303,6 +322,7 @@ fun StatForgeIssueChip(
         enabled = enabled,
         leadingIcon = { Text(symbol, style = LocalStatForgeTypography.current.labelSmall) },
         shape = LocalStatForgeShapes.current.small,
+        border = assistChipBorder(colors, enabled),
         colors = AssistChipDefaults.assistChipColors(
             containerColor = container,
             labelColor = content,

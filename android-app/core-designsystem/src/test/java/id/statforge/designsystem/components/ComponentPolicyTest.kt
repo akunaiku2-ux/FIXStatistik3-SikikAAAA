@@ -3,6 +3,7 @@ package id.statforge.designsystem.components
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.unit.dp
 import id.statforge.designsystem.theme.AcademicContrastPolicy
 import id.statforge.designsystem.theme.AcademicPalette
 import id.statforge.designsystem.theme.ColorContrast
@@ -98,6 +99,48 @@ class ComponentPolicyTest {
                     ) >= ColorContrast.NORMAL_TEXT
                 )
             }
+        }
+    }
+
+    @Test
+    fun chipBoundariesUseReadableTokensOnTheirActualGrounds() {
+        listOf(AcademicPalette.light, AcademicPalette.dark, AcademicPalette.amoled).forEach { colors ->
+            val scheme = colors.colorScheme
+            val extensions = colors.extensions
+            val filterEnabled = filterChipBorder(colors, enabled = true, selected = false)
+            assertEquals(1.dp, filterEnabled.width)
+            assertEquals(scheme.outline, filterEnabled.color)
+            assertTrue(
+                ColorContrast.ratio(filterEnabled.color, scheme.surfaceContainer) >=
+                    ColorContrast.GRAPHICAL
+            )
+            val filterSelected = filterChipBorder(colors, enabled = true, selected = true)
+            assertEquals(0.dp, filterSelected.width)
+            assertEquals(Color.Transparent, filterSelected.color)
+            val filterDisabled = filterChipBorder(colors, enabled = false, selected = false)
+            assertEquals(extensions.disabledContent, filterDisabled.color)
+            assertTrue(
+                ColorContrast.ratio(filterDisabled.color, extensions.disabledContainer) >=
+                    ColorContrast.GRAPHICAL
+            )
+            assertEquals(
+                0.dp,
+                filterChipBorder(colors, enabled = false, selected = true).width,
+            )
+
+            val issueEnabled = assistChipBorder(colors, enabled = true)
+            assertEquals(scheme.outline, issueEnabled.color)
+            listOf(scheme.errorContainer, extensions.warningContainer).forEach { ground ->
+                assertTrue(
+                    ColorContrast.ratio(issueEnabled.color, ground) >= ColorContrast.GRAPHICAL
+                )
+            }
+            val issueDisabled = assistChipBorder(colors, enabled = false)
+            assertEquals(extensions.disabledContent, issueDisabled.color)
+            assertTrue(
+                ColorContrast.ratio(issueDisabled.color, extensions.disabledContainer) >=
+                    ColorContrast.GRAPHICAL
+            )
         }
     }
 

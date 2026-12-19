@@ -89,6 +89,16 @@ object AcademicContrastPolicy {
         return pairs
     }
 
+    /** Actual opaque boundaries used by basic components on standard/Academic grounds. */
+    fun componentBoundaryPairs(colors: ResolvedColors): List<ContrastPair> {
+        val scheme = colors.colorScheme
+        val ext = colors.extensions
+        return listOf(
+            graphic("outline/errorContainer", scheme.outline, scheme.errorContainer),
+            graphic("outline/warningContainer", scheme.outline, ext.warningContainer),
+        )
+    }
+
     /** The inner/outer pair and the best ring on each of the 24 specified adjacent grounds. */
     fun focusPairs(colors: ResolvedColors): List<ContrastPair> {
         val ext = colors.extensions
@@ -171,7 +181,8 @@ object AcademicContrastPolicy {
     }
 
     fun allRequiredPairs(colors: ResolvedColors): List<ContrastPair> =
-        baselinePairs(colors) + supplementalPairs(colors) + focusPairs(colors) + supplementalFocusPairs(colors)
+        baselinePairs(colors) + supplementalPairs(colors) + componentBoundaryPairs(colors) +
+            focusPairs(colors) + supplementalFocusPairs(colors)
 
     fun failures(colors: ResolvedColors): List<ContrastPair> =
         allRequiredPairs(colors).filterNot { it.passes }

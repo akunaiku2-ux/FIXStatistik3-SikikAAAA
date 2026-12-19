@@ -69,6 +69,37 @@ class ComponentPrimitivesUiTest {
     }
 
     @Test
+    fun chipsDisabledStateBlocksCallbacks() {
+        var calls = 0
+        composeRule.setContent {
+            ComponentTestTheme {
+                Column {
+                    StatForgeFilterChip(
+                        label = FilterLabel,
+                        selected = true,
+                        onClick = { calls++ },
+                        enabled = false,
+                    )
+                    StatForgeIssueChip(
+                        label = IssueLabel,
+                        symbol = "!",
+                        onClick = { calls++ },
+                        enabled = false,
+                    )
+                }
+            }
+        }
+
+        listOf(FilterLabel, IssueLabel).forEach { label ->
+            val node = composeRule.onNodeWithText(label)
+            node.assertIsDisplayed().assertIsNotEnabled()
+            node.performClick()
+            composeRule.waitForIdle()
+        }
+        assertEquals(0, calls)
+    }
+
+    @Test
     fun splitButtonDispatchesBothActionsAndMeetTouchMinimum() {
         val events = mutableListOf<String>()
         composeRule.setContent {

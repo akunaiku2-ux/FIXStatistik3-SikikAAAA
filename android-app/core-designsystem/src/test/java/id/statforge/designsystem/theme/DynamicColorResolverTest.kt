@@ -100,6 +100,7 @@ class DynamicColorResolverTest {
         assertEquals(ColorFallbackReason.CONTRAST_REJECTED, resolution.fallbackReason)
         assertTrue(resolution.rejectedPairs.any { it.name == "success/surface" })
         assertTrue(resolution.rejectedPairs.any { it.name == "warning/surface" })
+        assertTrue(resolution.rejectedPairs.any { it.name == "outline/warningContainer" })
         resolution.rejectedPairs.forEach { pair ->
             assertFalse(pair.passes)
             assertEquals(
@@ -108,6 +109,23 @@ class DynamicColorResolverTest {
                 0.0,
             )
         }
+    }
+
+    @Test
+    fun componentBoundaryFailureRejectsAnOtherwiseCoherentDynamicScheme() {
+        val dynamic = AcademicPalette.light.colorScheme.copy(
+            outline = Color.Black,
+            errorContainer = Color.Black,
+            onErrorContainer = Color.White,
+        )
+        val resolution = DynamicColorResolver.resolve(
+            ColorRequest(dynamicColor = true),
+            DynamicColorInput(supported = true, lightScheme = dynamic),
+        )
+
+        assertEquals(ColorFallbackReason.CONTRAST_REJECTED, resolution.fallbackReason)
+        assertEquals(listOf("outline/errorContainer"), resolution.rejectedPairs.map { it.name })
+        assertSame(AcademicPalette.light, resolution.colors)
     }
 
     @Test
