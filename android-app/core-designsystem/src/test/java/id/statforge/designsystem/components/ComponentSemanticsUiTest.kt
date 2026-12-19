@@ -107,11 +107,15 @@ class ComponentSemanticsUiTest {
                 dynamicInput = DynamicColorInput(),
                 typography = typography,
             ) {
+                val resolvedSemanticTypography = LocalStatForgeTypography.current
+                val resolvedMaterialTypography = MaterialTheme.typography
+                val resolvedColors = LocalStatForgeColors.current
+                val resolvedChartColors = LocalStatForgeChartColors.current
                 SideEffect {
-                    semanticTypography = LocalStatForgeTypography.current
-                    materialTypography = MaterialTheme.typography
-                    semanticColors = LocalStatForgeColors.current
-                    chartColors = LocalStatForgeChartColors.current
+                    semanticTypography = resolvedSemanticTypography
+                    materialTypography = resolvedMaterialTypography
+                    semanticColors = resolvedColors
+                    chartColors = resolvedChartColors
                 }
                 Text("Theme probe")
             }
