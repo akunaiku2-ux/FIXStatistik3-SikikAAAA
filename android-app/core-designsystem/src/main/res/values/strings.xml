@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="statforge_working">Working…</string>
+    <string name="statforge_cancel">Cancel</string>
+    <string name="statforge_loading_indeterminate">Loading; duration unknown</string>
+    <string name="statforge_progress_percent">Progress %1$d%%</string>
+    <string name="statforge_more_destinations">More destinations</string>
+    <string name="statforge_more_profiles">More profiles</string>
+    <string name="statforge_selected_label">Selected · %1$s</string>
+    <string name="statforge_show_details">Show details</string>
+    <string name="statforge_hide_details">Hide details</string>
+    <string name="statforge_expanded">Expanded</string>
+    <string name="statforge_collapsed">Collapsed</string>
+    <string name="statforge_destination_data_studio">Data Studio</string>
+    <string name="statforge_destination_analyze_console">Analyze Console</string>
+    <string name="statforge_destination_model_canvas">Model Canvas</string>
+    <string name="statforge_destination_output_studio">Output Studio</string>
+    <string name="statforge_profile_spss" translatable="false">SPSS</string>
+    <string name="statforge_profile_stata" translatable="false">Stata</string>
+    <string name="statforge_profile_eviews" translatable="false">EViews</string>
+    <string name="statforge_profile_smartpls" translatable="false">SmartPLS</string>
+    <string name="statforge_profile_neutral">Neutral</string>
+    <string name="statforge_color_status_honored_title">Color preference honored</string>
+    <string name="statforge_color_status_fallback_title">Academic color fallback active</string>
+    <string name="statforge_color_status_dynamic_message">The resolver accepted dynamic colors after its required contrast checks. Academic chart roles remain unchanged.</string>
+    <string name="statforge_color_status_academic_message">Academic colors are active. No dynamic-color fallback was needed.</string>
+    <string name="statforge_color_status_unsupported_message">Dynamic color requires Android 12 or newer. The complete Academic palette is active.</string>
+    <string name="statforge_color_status_unavailable_message">The dynamic color scheme could not be resolved. The complete Academic palette is active.</string>
+    <string name="statforge_color_status_high_contrast_unavailable_message">An actual high-contrast scheme could not be verified. The complete Academic palette is active.</string>
+    <string name="statforge_color_status_rejected_message">At least one required color pair failed its contrast check. The complete Academic palette is active.</string>
+    <string name="statforge_color_status_high_contrast_honored">High-contrast preference honored by the resolved scheme.</string>
+    <string name="statforge_color_status_high_contrast_not_honored">High-contrast preference not honored; no enhanced-contrast claim is made.</string>
+</resources>
