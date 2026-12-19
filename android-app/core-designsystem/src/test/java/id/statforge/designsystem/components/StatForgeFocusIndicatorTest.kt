@@ -1,0 +1,64 @@
+package id.statforge.designsystem.components
+
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+class StatForgeFocusIndicatorTest {
+    @Test
+    fun ringSpecUsesTwoDpRingsAndOneDpTransparentGap() {
+        assertEquals(2.dp, StatForgeFocusRingSpec.outerRingWidth)
+        assertEquals(1.dp, StatForgeFocusRingSpec.ringGapWidth)
+        assertEquals(2.dp, StatForgeFocusRingSpec.innerRingWidth)
+        assertEquals(1.dp, StatForgeFocusRingSpec.outerRingCenterInset)
+        assertEquals(4.dp, StatForgeFocusRingSpec.innerRingCenterInset)
+        assertEquals(5.dp, StatForgeFocusRingSpec.totalRingWidth)
+    }
+
+    @Test
+    fun roundedInsetPreservesConnectedCornerGeometry() {
+        val shape = RoundedCornerShape(
+            topStart = 12.dp,
+            topEnd = 8.dp,
+            bottomEnd = 12.dp,
+            bottomStart = 8.dp,
+        )
+        val outline = shape.createOutline(
+            size = Size(120f, 48f),
+            layoutDirection = LayoutDirection.Ltr,
+            density = Density(density = 1f),
+        )
+
+        val inset = outline.insetForStatForgeFocus(4f)
+
+        assertNotNull(inset)
+        val rounded = inset as Outline.Rounded
+        assertEquals(4f, rounded.roundRect.left, 0f)
+        assertEquals(4f, rounded.roundRect.top, 0f)
+        assertEquals(116f, rounded.roundRect.right, 0f)
+        assertEquals(44f, rounded.roundRect.bottom, 0f)
+        assertEquals(CornerRadius(8f), rounded.roundRect.topLeftCornerRadius)
+        assertEquals(CornerRadius(4f), rounded.roundRect.topRightCornerRadius)
+        assertEquals(CornerRadius(8f), rounded.roundRect.bottomRightCornerRadius)
+        assertEquals(CornerRadius(4f), rounded.roundRect.bottomLeftCornerRadius)
+    }
+
+    @Test
+    fun insetReturnsNullWhenTheRingCannotFitInsideBounds() {
+        val outline = RoundedCornerShape(0.dp).createOutline(
+            size = Size(8f, 8f),
+            layoutDirection = LayoutDirection.Ltr,
+            density = Density(density = 1f),
+        )
+
+        assertNull(outline.insetForStatForgeFocus(4f))
+    }
+}

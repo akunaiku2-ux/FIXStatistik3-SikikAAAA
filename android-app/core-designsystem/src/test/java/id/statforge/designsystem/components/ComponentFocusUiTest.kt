@@ -1,0 +1,157 @@
+package id.statforge.designsystem.components
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotFocused
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.requestFocus
+import androidx.compose.ui.unit.dp
+import id.statforge.designsystem.theme.ColorRequest
+import id.statforge.designsystem.theme.DynamicColorInput
+import id.statforge.designsystem.theme.StatForgeTheme
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class ComponentFocusUiTest {
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    @Test
+    fun tabCyclesThroughBasicActionsWithoutDuplicateFocusStops() {
+        composeRule.setContent {
+            ComponentFocusTheme {
+                Column {
+                    StatForgeButton(label = FirstLabel, onClick = {})
+                    StatForgeFilterChip(
+                        label = SecondLabel,
+                        selected = false,
+                        onClick = {},
+                    )
+                }
+            }
+        }
+
+        composeRule.onRoot().performKeyInput { pressKey(Key.Tab) }
+        composeRule.onNodeWithText(FirstLabel).assertIsFocused()
+        composeRule.onRoot().performKeyInput { pressKey(Key.Tab) }
+        composeRule.onNodeWithText(SecondLabel).assertIsFocused()
+        composeRule.onRoot().performKeyInput { pressKey(Key.Tab) }
+        composeRule.onNodeWithText(FirstLabel).assertIsFocused()
+        composeRule.onNodeWithText(SecondLabel).assertIsNotFocused()
+    }
+
+    @Test
+    fun enterAndSpaceActivateTheFocusedButton() {
+        var activations = 0
+        composeRule.setContent {
+            ComponentFocusTheme {
+                StatForgeButton(
+                    label = FirstLabel,
+                    onClick = { activations++ },
+                )
+            }
+        }
+
+        val button = composeRule.onNodeWithText(FirstLabel)
+        button.requestFocus()
+        button.assertIsFocused()
+        button.performKeyInput { pressKey(Key.Enter) }
+        composeRule.waitForIdle()
+        assertEquals(1, activations)
+        button.performKeyInput { pressKey(Key.Spacebar) }
+        composeRule.waitForIdle()
+        assertEquals(2, activations)
+    }
+
+    @Test
+    fun disabledButtonIsSkippedByTab() {
+        composeRule.setContent {
+            ComponentFocusTheme {
+                Column {
+                    StatForgeButton(
+                        label = FirstLabel,
+                        onClick = {},
+                        enabled = false,
+                    )
+                    StatForgeButton(label = SecondLabel, onClick = {})
+                }
+            }
+        }
+
+        composeRule.onRoot().performKeyInput { pressKey(Key.Tab) }
+
+        composeRule.onNodeWithText(FirstLabel).assertIsNotFocused()
+        composeRule.onNodeWithText(SecondLabel).assertIsFocused()
+    }
+
+    @Test
+    fun navigationAndProfileActionsKeepKeyboardCallbacks() {
+        val events = mutableListOf<String>()
+        val destinations = listOf(
+            StatForgeDestination("first", "First destination"),
+            StatForgeDestination("second", "Second destination"),
+        )
+        val profiles = listOf(
+            StatForgeProfileOption("first", "First profile"),
+            StatForgeProfileOption("second", "Second profile"),
+        )
+        composeRule.setContent {
+            ComponentFocusTheme {
+                Box(Modifier.width(480.dp)) {
+                    Column {
+                        StatForgeHorizontalNavigation(
+                            selectedId = "first",
+                            onNavigate = { events += "navigation:$it" },
+                            destinations = destinations,
+                            overflowLabel = "More destinations",
+                        )
+                        StatForgeProfileGroup(
+                            selectedId = "first",
+                            onSelected = { events += "profile:$it" },
+                            options = profiles,
+                            overflowLabel = "More profiles",
+                        )
+                    }
+                }
+            }
+        }
+
+        val destination = composeRule.onNodeWithTag("destination-item-second")
+        destination.requestFocus()
+        destination.assertIsFocused()
+        destination.performKeyInput { pressKey(Key.Enter) }
+        composeRule.waitForIdle()
+        val profile = composeRule.onNodeWithTag("profile-item-second")
+        profile.requestFocus()
+        profile.assertIsFocused()
+        profile.performKeyInput { pressKey(Key.Spacebar) }
+        composeRule.waitForIdle()
+
+        assertEquals(listOf("navigation:second", "profile:second"), events)
+    }
+}
+
+@Composable
+private fun ComponentFocusTheme(content: @Composable () -> Unit) {
+    StatForgeTheme(
+        request = ColorRequest(),
+        dynamicInput = DynamicColorInput(),
+        content = content,
+    )
+}
