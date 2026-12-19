@@ -579,3 +579,53 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   dibaca karena GitHub API mengembalikan HTTP 403 rate limit pada endpoint
   Actions. Karena itu catatan ini hanya mengklaim hasil PR CI di atas, bukan
   status run `main` pasca-merge. Issue #48/enforcement tidak berubah.
+
+## 2026-12-19 — P-009 dimulai
+
+- P-008 telah digabung ke `main`; branch sesi disinkronkan dengan commit
+  `main` `e390456` melalui merge `250de10`. Tidak ada PR terbuka untuk branch
+  saat audit GitHub; draft P-009 akan dibuat setelah implementasi siap.
+- Audit kontrak: `rust-core/stat-ffi` sudah menyediakan semua entry point
+  A.7.1; `:engine-api` sudah memiliki antarmuka A.7.2 dan `EngineException`.
+  Root Gradle mengaktifkan bridge berdasarkan keberadaan direktori, dan modul
+  aplikasi bergantung padanya secara kondisional. Perubahan kode dibatasi ke
+  `android-app/engine-bridge/`.
+- Sumber nyata diverifikasi: UniFFI tag `v0.33.0` (sama dengan pin eksplisit
+  `=0.33.0` di workspace); `cargo-ndk` tag `v4.1.2` mendukung target ABI
+  Android dan menambahkan linker flags 16 KB untuk ABI 64-bit bila diperlukan;
+  JNA `net.java.dev.jna:jna:5.18.1@aar` dipakai fixture Android upstream
+  UniFFI 0.33 dan sumber JNA 5.18.1 menetapkan `max-page-size` serta
+  `common-page-size` 16384.
+- `rust-core/Cargo.lock` tidak ada di `main`; PLATFORM tidak akan menulis ke
+  wilayah CORE. Implementasi akan memverifikasi versi lock bila file tersedia,
+  memakai pin Cargo yang eksak sebagai fallback build sementara, dan
+  melaporkan batas verifikasi ini secara eksplisit. Issue #26 tetap terbuka
+  untuk pekerjaan workflow Rust/NDK; bukan alasan menunda bridge.
+- Rencana: modul Android library memakai alias plugin APP yang sudah ada,
+  membaca SDK properties, membangun arm64 `libstatforge.so` dengan cargo-ndk,
+  menghasilkan binding UniFFI ke `build/`, dan menyertakan gateway hanya ketika
+  kedua dependensi (`rust-core` dan `:engine-api`) tersedia. Tambahkan tes
+  adapter, verifikasi alignment build-time, lalu jalankan `dev-android` di
+  GitHub; bukti sandbox tidak dianggap sebagai verifikasi build.
+- Lingkungan sandbox belum menyediakan Java/Rust/Cargo/NDK/`cargo-ndk`/
+  `uniffi-bindgen`; tidak ada build produk lokal yang diklaim. Issue terbuka
+  `for:platform` saat batas awal: #5, #8, #26, #39, #48, #50.
+- Implementasi awal kini tersedia di `android-app/engine-bridge/`: library
+  Android membaca SDK bersama, membangun `stat-ffi` untuk `arm64-v8a`, menjaga
+  Cargo output dan lock sementara di `build/`, membuat binding UniFFI, dan
+  memeriksa setiap LOAD segment `libstatforge.so` terhadap alignment `0x4000`.
+  Task Rust dan source adapter tetap kondisional pada keberadaan `rust-core/`.
+- Adapter memetakan seluruh 15 metode sesi dari Rust ke `:engine-api`, termasuk
+  konversi unsigned, dataset script opsional, lifecycle Job/Session, dan
+  `BridgeError` ke `EngineException`. Test seam menghindari pemanggilan native
+  code saat menguji konversi.
+- Pemeriksaan lokal lulus: hygiene, 9 tes ownership, 36 tes repo-hygiene, 11
+  tes Markdown, parsing 36 YAML/JSON, TOML bridge/workspace, dan kecocokan
+  statis 15 metode API. Kebijakan yang memerlukan `GITHUB_EVENT_PATH` menunggu
+  konteks PR. JNA 5.18.1 adalah kandidat dari fixture UniFFI upstream; resolusi
+  artefak Maven belum dibuktikan.
+- Android build, kompilasi binding yang dihasilkan, tes adapter, verifikasi
+  ELF nyata, dan resolusi Maven masih menunggu Android CI; P-009 tetap
+  `IN_PROGRESS` sampai hasil CI diverifikasi. Skrip lintas artefak
+  `scripts/verify_elf_alignment.sh` belum ada; pemeriksaan Gradle P-009 saat ini
+  menilai `.so` hasil build, sementara gate APK/AAB reusable tetap di P-010.
