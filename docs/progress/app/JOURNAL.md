@@ -991,3 +991,50 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   TRACEABILITY
   `e56ab567232118bdf0c80e9610cd41eefddcd463641bf93ab85ececf1b5b9f9f`;
   blockers `588e152c38ffaea92b530a5492cfc4c213b38030b2c569c76836ccb0802d0287`.
+
+## 2026-12-19T14:59:57Z — A-011: kontrol Escape dan focus restoration
+
+- Readback setelah pembaruan body PR menemukan guard baru `50501690597` pada
+  HEAD docs `fc110a57506888887561c6dc8506ab7fb4a6d70d`, selain run
+  `50501525646` yang sudah dicatat. Guard terbaru selesai FAILURE dengan tujuh
+  job SUCCESS: EditorConfig `155826251221`, trusted-ownership `155826251409`,
+  hygiene `155826251410`, contract-schemas `155826251433`, ownership
+  `155826251455`, typos `155826251478`, dan links-local `155826251508`.
+  Markdown `155826251459` masih base/head mismatch; pr-title `155826251482`
+  masih tepat sepuluh subjek historis tanpa `fc110a5`. Startup `50501690809`
+  pada HEAD sama berstatus startup_failure dengan nol job. Tidak ada hasil
+  hijau atau penyebab startup yang direka dari readback ini.
+- Release notes resmi Material3 `1.5.0` menunjuk range yang berakhir pada
+  commit `919e948eaa351c590e7e6fc89d4014fad7a6e78c`; commit tersebut
+  diverifikasi melalui GitHub. Source ter-pin `AppBarRow`, `AppBarColumn`, dan
+  `ButtonGroup` meneruskan dismissal menu ke `menuState.dismiss()`, sedangkan
+  `MenuDefaults.DefaultMenuProperties` memakai `PopupProperties(focusable =
+  true)`. Source Compose UI `1.13.1` pada commit
+  `baec1a2224f4776c726619546fdf561d8ea17fa0` menangani
+  `KEYCODE_BACK`/`KEYCODE_ESCAPE` melalui `dispatchKeyEvent` ketika
+  `dismissOnBackPress` aktif. Ini menjelaskan owner dismissal, tetapi tidak
+  membuktikan Escape atau pemulihan focus pada StatForge/Robolectric.
+- Implementasi `customItem` Material3 yang diperiksa tidak mendefinisikan
+  handler arrow-group untuk pilihan StatForge. Default spatial navigation
+  maupun kebutuhan semantics/grouping tidak boleh diasumsikan sama dengan
+  kontrak arrow-key; pengujian terpisah masih diperlukan sebelum mengubah
+  produksi.
+- Checkpoint test-only menambah satu kontrol raw Material3 untuk membuka menu
+  dengan Enter, memfokuskan item, menekan Escape, lalu menassert satu
+  `onDismissRequest`, nol aktivasi item, node menu nol, dan focus kembali ke
+  overflow. Diagnostik memuat keempat nilai agar kegagalan dapat diatribusi.
+  Belum ada test Escape/focus restoration StatForge atau perubahan produksi
+  pada checkpoint ini; hasil exact-HEAD belum diklaim.
+- Inventaris source sementara menjadi 91 `@Test` dalam 21 file tanpa
+  `@Ignore`/`@Disabled`, bukan XML atau klaim `91/91`. B-APP-004 tetap
+  RESOLVED_HOST hanya untuk fokus/Enter/Space/callback/disposal yang telah
+  dibuktikan pada `ca28395`; Escape, focus restoration, arrow-group, V-07,
+  runtime/device, dan A-011 tetap terbuka/IN_PROGRESS. A-009.1 tetap
+  BLOCKED_EXTERNAL hanya untuk closeout lint, A-012 s.d. A-040 TODO, dan PR
+  #46 tetap OPEN/non-draft tanpa merge/DONE. Prefix pada pushed HEAD sebelum
+  pembaruan: JOURNAL
+  `1a0a1418066fea492a841136614584b8a1f0bb66dcfbfd455594b410a178a0b8`;
+  LEDGER `979b05032967971d191f150fd23812d0fc041982136ce5f6f44184368c58f6f2`;
+  TRACEABILITY
+  `2d7adeaf588c4f248eb6e114d460627ff6df218fab813a324caac6456d9a7747`;
+  blockers `eba191a6d05a3849f3c274d9dfa57725e7718ce48dc114a227d1d1fc292cf45c`.

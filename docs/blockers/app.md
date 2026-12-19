@@ -311,6 +311,16 @@ memakai subjek lowercase untuk setiap commit baru.
     Ini memenuhi kondisi host blocker tanpa production workaround; workflow
     tidak mengekspor XML sehingga inventaris 90 `@Test`/21 file tetap source
     count, bukan klaim `90/90` atau hasil keyboard fisik/device.
+14. Guard terbaru `50501690597` pada docs HEAD `fc110a5` mengulang tujuh
+    SUCCESS/dua FAIL policy; startup `50501690809` mempunyai nol job. Source
+    ter-pin Material3 `1.5.0` commit
+    `919e948eaa351c590e7e6fc89d4014fad7a6e78c` dan Compose UI `1.13.1` commit
+    `baec1a2224f4776c726619546fdf561d8ea17fa0` memisahkan owner menu dismissal
+    dan Popup Back/Escape, tetapi tidak membuktikan focus restoration.
+    Checkpoint test-only berikutnya menambah satu kontrol raw Escape dengan
+    assertion dismissal/nol callback/node menu nol/focus trigger. Inventaris
+    source sementara menjadi 91 `@Test`/21 file tanpa ignored; hasil
+    exact-HEAD belum diklaim dan produksi tidak berubah.
 
 ### B-APP-004: Pendekatan yang sudah dicoba
 
@@ -329,7 +339,10 @@ Keyboard focus, activation, callback, dan disposal menu overflow StatForge
 terverifikasi pada host Robolectric exact HEAD `ca28395` melalui run
 `50500971728`. Hasil ini menggantikan status unverified sebelumnya hanya untuk
 lingkup host; kontrol raw tidak dipakai sebagai pengganti komponen StatForge.
-Touch callback/disposal dan focus non-popup tetap bukti terpisah. Penarikan/
+Bukti tersebut tidak mencakup Escape, focus restoration, atau arrow-group;
+kontrol raw Escape pada checkpoint berikutnya belum dieksekusi dan tidak
+mengubah batas ini. Touch callback/disposal dan focus non-popup tetap bukti
+terpisah. Penarikan/
 penggantian probe bukan penghapusan bukti merah. Tidak ada keyboard fisik/
 Switch Access/TalkBack/device, pixel ring, atau A-011 DONE yang diklaim.
 

@@ -127,6 +127,73 @@ class PopupFocusDiagnosticsUiTest {
     }
 
     @Test
+    fun rawDropdownMenuEscapeDismissesAndRestoresTriggerFocus() {
+        val expanded = mutableStateOf(false)
+        var activations = 0
+        var dismissRequests = 0
+        composeRule.setContent {
+            StatForgeTheme(
+                request = ColorRequest(),
+                dynamicInput = DynamicColorInput(),
+            ) {
+                Box(Modifier.width(280.dp).height(180.dp)) {
+                    Button(
+                        onClick = { expanded.value = true },
+                        modifier = Modifier.testTag(RawOverflowTag),
+                    ) {
+                        Text("Open raw menu")
+                    }
+                    DropdownMenu(
+                        expanded = expanded.value,
+                        onDismissRequest = {
+                            dismissRequests++
+                            expanded.value = false
+                        },
+                    ) {
+                        DropdownMenuItem(
+                            modifier = Modifier.testTag(RawItemTag),
+                            text = { Text("Raw item") },
+                            onClick = {
+                                activations++
+                                expanded.value = false
+                            },
+                        )
+                    }
+                }
+            }
+        }
+
+        val overflow = composeRule.onNodeWithTag(RawOverflowTag)
+        overflow.requestFocus()
+        composeRule.waitForIdle()
+        overflow.assertIsFocused()
+        overflow.performKeyInput { pressKey(Key.Enter) }
+        composeRule.waitForIdle()
+
+        val item = composeRule.onNodeWithTag(RawItemTag)
+        item.performScrollTo()
+        composeRule.waitForIdle()
+        item.assertIsDisplayed()
+        item.requestFocus()
+        composeRule.waitForIdle()
+        item.assertIsFocused()
+        item.performKeyInput { pressKey(Key.Escape) }
+        composeRule.waitForIdle()
+
+        val menuNodes = composeRule.onAllNodesWithTag(RawItemTag).fetchSemanticsNodes().size
+        val triggerFocused = overflow.fetchSemanticsNode().config
+            .getOrElseNullable(SemanticsProperties.Focused) { false }
+        val diagnostic =
+            "dismissRequests=$dismissRequests activations=$activations " +
+                "menuNodes=$menuNodes triggerFocused=$triggerFocused"
+        assertEquals(diagnostic, 1, dismissRequests)
+        assertEquals(diagnostic, 0, activations)
+        assertEquals(diagnostic, 0, menuNodes)
+        assertEquals(diagnostic, true, triggerFocused)
+        overflow.assertIsFocused()
+    }
+
+    @Test
     fun verticalOverflowSupportsKeyboardOpenActivationAndDisposal() {
         val navigations = mutableListOf<String>()
         composeRule.setContent {
