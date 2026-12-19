@@ -4,11 +4,25 @@ Log bukti kerja. Hanya ditambah di akhir setiap unit kerja. Bahasa Indonesia unt
 
 ## 2026-12-18 — C-002 walking skeleton ditulis (branch `arena/18c666af-fixstatistik3-sikikaaaa`)
 
-- Branch `arena/e09150ce-…` pr_merged ke main (`4266394`, PR #52); sesi dipindahkan ke branch baru dari main. Artefak C-002 yang tertulis sebelum wipe dipulihkan: `docs/literature/skeleton.md`, `rust-core/` root, `stat-linalg`, `stat-data`.
-- Ditulis pada unit ini: `stat-engine` (error, catalog berisi 291 ID hasil ekspansi A.8, request/result/job/validate/export, `methods/{mod,summary,ols}`), `stat-lang` (kontrak jujur: bahasa dikenal → `E_METHOD_NOT_IMPLEMENTED` subset), `stat-ffi` (UniFFI 0.33 proc-macro: `setup_scaffolding!`, `Session`/`Job`, `catch_unwind` → `E_INTERNAL`), `lib.rs`, serta tes: known-answer Longley (NIST Stata do-file), SPSS descriptives, completeness katalog vs tabel A.8, validate/export, kontrak FFI.
-- Riset tercatat di `docs/literature/skeleton.md` baris 3 (3 pencarian web: API proc-macro uniffi 0.33, nilai bersertifikat NIST Longley, formula descriptives SPSS).
-- ID metode mengikuti tabel A.8: `general.descriptives.summary` dan `general.reg.ols` (dicek ulang terhadap MASTER_PROMPT L239/L254).
-- Belum diverifikasi lokal (sandbox tanpa cargo); verifikasi pertama = dispatch `dev-rust` di GitHub (B.11). Menunggu commit + Draft PR + run CI.
+- Branch `arena/e09150ce-…` pr_merged ke main (`4266394`, PR #52); sesi
+  dipindahkan ke branch baru dari main. Artefak C-002 yang tertulis sebelum
+  wipe dipulihkan: `docs/literature/skeleton.md`, `rust-core/` root,
+  `stat-linalg`, `stat-data`.
+- Ditulis pada unit ini: `stat-engine` (error, catalog berisi 292 ID hasil
+  ekspansi A.8, request/result/job/validate/export,
+  `methods/{mod,summary,ols}`), `stat-lang` (kontrak jujur: bahasa dikenal →
+  `E_METHOD_NOT_IMPLEMENTED` subset), `stat-ffi` (UniFFI 0.33 proc-macro:
+  `setup_scaffolding!`, `Session`/`Job`, `catch_unwind` → `E_INTERNAL`),
+  `lib.rs`, serta tes: known-answer Longley (NIST Stata do-file), SPSS
+  descriptives, completeness katalog vs tabel A.8, validate/export, kontrak
+  FFI.
+- Riset tercatat di `docs/literature/skeleton.md` baris 3 (3 pencarian web:
+  API proc-macro uniffi 0.33, nilai bersertifikat NIST Longley, formula
+  descriptives SPSS).
+- ID metode mengikuti tabel A.8: `general.descriptives.summary` dan
+  `general.reg.ols` (dicek ulang terhadap MASTER_PROMPT L239/L254).
+- Belum diverifikasi lokal (sandbox tanpa cargo); verifikasi pertama =
+  dispatch `dev-rust` di GitHub (B.11). Menunggu commit + Draft PR + run CI.
 
 ## 2026-12-18 — Sesi lanjutan (branch `arena/e09150ce-fixstatistik3-sikikaaaa`)
 

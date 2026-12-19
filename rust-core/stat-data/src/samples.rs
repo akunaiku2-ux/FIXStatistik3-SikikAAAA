@@ -48,7 +48,7 @@ const SAMPLES: &[SampleInfo] = &[
         id: "sample.timeseries_finance",
         title_id: "Deret waktu keuangan (sintetis)",
         title_en: "Synthetic financial time series",
-        description_id: "Data sintetis edukatif: 30 periode hasil return dan volatilitas untuk uji unit root dan GARCH.",
+        description_id: "Data sintetis edukatif: hasil return dan volatilitas untuk uji unit root dan GARCH.",
         description_en: "Synthetic educational data: 30 periods of returns and volatility for unit-root and GARCH exercises.",
         suitable_for: &[
             "econ.ts.unitroot_adf",
