@@ -17,3 +17,11 @@ path = "tests/general/descriptives/explore_test.rs"
 [[test]]
 name = "frequencies_test"
 path = "tests/general/descriptives/frequencies_test.rs"
+
+[[test]]
+name = "association_chi_square_test"
+path = "tests/general/crosstabs/association_chi_square_test.rs"
+
+[[test]]
+name = "association_fisher_test"
+path = "tests/general/crosstabs/association_fisher_test.rs"
