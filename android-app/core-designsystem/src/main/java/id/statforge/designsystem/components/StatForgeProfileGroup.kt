@@ -15,14 +15,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import id.statforge.core.designsystem.R
 import id.statforge.designsystem.theme.LocalStatForgeColors
 import id.statforge.designsystem.theme.LocalStatForgeShapes
 import id.statforge.designsystem.theme.LocalStatForgeSpacing
 import id.statforge.designsystem.theme.LocalStatForgeTypography
 
 /** Stable profile IDs are contract data; list position is never used as selection state. */
-data class StatForgeProfileOption(val id: String, val label: String) {
+data class StatForgeProfileOption(
+    val id: String,
+    val label: String,
+    val labelResource: Int? = null,
+) {
     init {
         require(id.isNotBlank()) { "Profile ID must not be blank" }
         require(label.isNotBlank()) { "Profile label must not be blank" }
@@ -30,11 +36,11 @@ data class StatForgeProfileOption(val id: String, val label: String) {
 
     companion object {
         val Default: List<StatForgeProfileOption> = listOf(
-            StatForgeProfileOption("spss", "SPSS"),
-            StatForgeProfileOption("stata", "Stata"),
-            StatForgeProfileOption("eviews", "EViews"),
-            StatForgeProfileOption("smartpls", "SmartPLS"),
-            StatForgeProfileOption("neutral", "Neutral"),
+            StatForgeProfileOption("spss", "SPSS", R.string.statforge_profile_spss),
+            StatForgeProfileOption("stata", "Stata", R.string.statforge_profile_stata),
+            StatForgeProfileOption("eviews", "EViews", R.string.statforge_profile_eviews),
+            StatForgeProfileOption("smartpls", "SmartPLS", R.string.statforge_profile_smartpls),
+            StatForgeProfileOption("neutral", "Neutral", R.string.statforge_profile_neutral),
         )
     }
 }
@@ -49,9 +55,10 @@ fun StatForgeProfileGroup(
     onSelected: (String) -> Unit,
     modifier: Modifier = Modifier,
     options: List<StatForgeProfileOption> = StatForgeProfileOption.Default,
-    overflowLabel: String = "More profiles",
+    overflowLabel: String? = null,
     pillPreferred: Boolean = false,
 ) {
+    val resolvedOverflowLabel = overflowLabel ?: stringResource(R.string.statforge_more_profiles)
     require(options.isNotEmpty()) { "At least one profile option is required" }
     require(options.map { it.id }.distinct().size == options.size) { "Profile IDs must be unique" }
     require(options.any { it.id == selectedId }) { "selectedId must identify a supplied option" }
@@ -60,7 +67,7 @@ fun StatForgeProfileGroup(
     ButtonGroup(
         overflowIndicator = { menuState ->
             StatForgeButton(
-                label = overflowLabel,
+                label = resolvedOverflowLabel,
                 onClick = { menuState.show() },
                 modifier = Modifier.testTag("profile-overflow"),
                 tone = StatForgeButtonTone.TEXT,
@@ -76,7 +83,7 @@ fun StatForgeProfileGroup(
                 buttonGroupContent = {
                     ProfileChoice(
                         id = option.id,
-                        label = option.label,
+                        label = profileLabel(option, selected),
                         selected = selected,
                         onClick = { onSelected(option.id) },
                         shape = shapes.connected(
@@ -91,7 +98,7 @@ fun StatForgeProfileGroup(
                         modifier = Modifier.testTag("profile-menu-${option.id}"),
                         text = {
                             Text(
-                                if (selected) "Selected · ${option.label}" else option.label,
+                                profileLabel(option, selected),
                                 style = LocalStatForgeTypography.current.label,
                                 softWrap = true,
                             )
@@ -106,6 +113,12 @@ fun StatForgeProfileGroup(
             )
         }
     }
+}
+
+@Composable
+private fun profileLabel(option: StatForgeProfileOption, selected: Boolean): String {
+    val label = option.labelResource?.let { stringResource(it) } ?: option.label
+    return if (selected) stringResource(R.string.statforge_selected_label, label) else label
 }
 
 @Composable
@@ -137,7 +150,7 @@ private fun ProfileChoice(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = if (selected) "Selected · $label" else label,
+            text = label,
             style = typography.labelSmall,
             color = if (selected) colors.onPrimaryContainer else colors.onSurface,
             softWrap = true,

@@ -77,7 +77,6 @@ fun StatForgeAsyncStatePanel(
                 StatForgeLoadingIndicator(
                     progress = progress,
                     reducedMotion = reducedMotion,
-                    label = if (progress == null) "Loading; duration unknown" else null,
                 )
             }
             if (actionLabel != null && onAction != null) {

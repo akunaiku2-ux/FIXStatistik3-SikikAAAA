@@ -9,7 +9,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import id.statforge.core.designsystem.R
 import id.statforge.designsystem.theme.LocalStatForgeColors
 import id.statforge.designsystem.theme.LocalStatForgeShapes
 import id.statforge.designsystem.theme.LocalStatForgeSpacing
@@ -26,8 +28,8 @@ fun StatForgeResultCard(
     expanded: Boolean,
     onExpandedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
-    expandLabel: String = "Show details",
-    collapseLabel: String = "Hide details",
+    expandLabel: String? = null,
+    collapseLabel: String? = null,
     compareLabel: String? = null,
     onCompare: (() -> Unit)? = null,
     evidence: (@Composable () -> Unit)? = null,
@@ -38,6 +40,8 @@ fun StatForgeResultCard(
     }
     val colors = LocalStatForgeColors.current
     val typography = LocalStatForgeTypography.current
+    val resolvedExpandLabel = expandLabel ?: stringResource(R.string.statforge_show_details)
+    val resolvedCollapseLabel = collapseLabel ?: stringResource(R.string.statforge_hide_details)
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = LocalStatForgeShapes.current.large,
@@ -67,7 +71,7 @@ fun StatForgeResultCard(
                 modifier = Modifier.padding(top = LocalStatForgeSpacing.current.sm),
             )
             StatForgeButton(
-                label = if (expanded) collapseLabel else expandLabel,
+                label = if (expanded) resolvedCollapseLabel else resolvedExpandLabel,
                 onClick = { onExpandedChange(!expanded) },
                 tone = StatForgeButtonTone.TEXT,
                 modifier = Modifier

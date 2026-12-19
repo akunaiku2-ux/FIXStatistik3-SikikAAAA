@@ -21,14 +21,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import id.statforge.core.designsystem.R
 import id.statforge.designsystem.theme.LocalStatForgeColors
 import id.statforge.designsystem.theme.LocalStatForgeShapes
 import id.statforge.designsystem.theme.LocalStatForgeSpacing
 import id.statforge.designsystem.theme.LocalStatForgeTypography
 
 /** Destination identity is stable across rail, pill, overflow, and deep-link presentations. */
-data class StatForgeDestination(val id: String, val label: String) {
+data class StatForgeDestination(
+    val id: String,
+    val label: String,
+    val labelResource: Int? = null,
+) {
     init {
         require(id.isNotBlank()) { "Destination ID must not be blank" }
         require(label.isNotBlank()) { "Destination label must not be blank" }
@@ -36,10 +42,26 @@ data class StatForgeDestination(val id: String, val label: String) {
 
     companion object {
         val Default: List<StatForgeDestination> = listOf(
-            StatForgeDestination("data-studio", "Data Studio"),
-            StatForgeDestination("analyze-console", "Analyze Console"),
-            StatForgeDestination("model-canvas", "Model Canvas"),
-            StatForgeDestination("output-studio", "Output Studio"),
+            StatForgeDestination(
+                "data-studio",
+                "Data Studio",
+                R.string.statforge_destination_data_studio,
+            ),
+            StatForgeDestination(
+                "analyze-console",
+                "Analyze Console",
+                R.string.statforge_destination_analyze_console,
+            ),
+            StatForgeDestination(
+                "model-canvas",
+                "Model Canvas",
+                R.string.statforge_destination_model_canvas,
+            ),
+            StatForgeDestination(
+                "output-studio",
+                "Output Studio",
+                R.string.statforge_destination_output_studio,
+            ),
         )
     }
 }
@@ -51,8 +73,9 @@ fun StatForgeHorizontalNavigation(
     onNavigate: (String) -> Unit,
     modifier: Modifier = Modifier,
     destinations: List<StatForgeDestination> = StatForgeDestination.Default,
-    overflowLabel: String = "More destinations",
+    overflowLabel: String? = null,
 ) {
+    val resolvedOverflowLabel = overflowLabel ?: stringResource(R.string.statforge_more_destinations)
     validateDestinations(destinations, selectedId)
     HorizontalFloatingToolbar(
         expanded = true,
@@ -65,7 +88,7 @@ fun StatForgeHorizontalNavigation(
             overflowIndicator = { menuState ->
                 NavigationOverflow(
                     menuState = menuState,
-                    label = overflowLabel,
+                    label = resolvedOverflowLabel,
                     testTag = "horizontal-navigation-overflow",
                 )
             },
@@ -86,8 +109,9 @@ fun StatForgeVerticalNavigation(
     onNavigate: (String) -> Unit,
     modifier: Modifier = Modifier,
     destinations: List<StatForgeDestination> = StatForgeDestination.Default,
-    overflowLabel: String = "More destinations",
+    overflowLabel: String? = null,
 ) {
+    val resolvedOverflowLabel = overflowLabel ?: stringResource(R.string.statforge_more_destinations)
     validateDestinations(destinations, selectedId)
     VerticalFloatingToolbar(
         expanded = true,
@@ -100,7 +124,7 @@ fun StatForgeVerticalNavigation(
             overflowIndicator = { menuState ->
                 NavigationOverflow(
                     menuState = menuState,
-                    label = overflowLabel,
+                    label = resolvedOverflowLabel,
                     testTag = "vertical-navigation-overflow",
                 )
             },
@@ -202,8 +226,11 @@ private fun NavigationOverflow(menuState: AppBarMenuState, label: String, testTa
     )
 }
 
-private fun navigationLabel(destination: StatForgeDestination, selected: Boolean): String =
-    if (selected) "Selected · ${destination.label}" else destination.label
+@Composable
+private fun navigationLabel(destination: StatForgeDestination, selected: Boolean): String {
+    val label = destination.labelResource?.let { stringResource(it) } ?: destination.label
+    return if (selected) stringResource(R.string.statforge_selected_label, label) else label
+}
 
 /** Validates the single supplied destination state before any orientation renders it. */
 fun validateDestinations(destinations: List<StatForgeDestination>, selectedId: String) {

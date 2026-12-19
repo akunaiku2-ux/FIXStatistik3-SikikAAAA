@@ -17,7 +17,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import id.statforge.core.designsystem.R
 import id.statforge.designsystem.theme.LocalStatForgeColors
 import id.statforge.designsystem.theme.LocalStatForgeShapes
 import id.statforge.designsystem.theme.LocalStatForgeSpacing
@@ -134,25 +136,27 @@ fun StatForgeSubmitButton(
     onClick: () -> Unit,
     busy: Boolean,
     modifier: Modifier = Modifier,
-    busyLabel: String = "Working…",
-    cancelLabel: String = "Cancel",
+    busyLabel: String? = null,
+    cancelLabel: String? = null,
     onCancel: (() -> Unit)? = null,
     tone: StatForgeButtonTone = StatForgeButtonTone.PRIMARY,
 ) {
     val policy = StatForgeActionPolicy(busy = busy, cancelSupported = onCancel != null)
+    val resolvedBusyLabel = busyLabel ?: stringResource(R.string.statforge_working)
+    val resolvedCancelLabel = cancelLabel ?: stringResource(R.string.statforge_cancel)
     Row(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(LocalStatForgeSpacing.current.sm),
     ) {
         StatForgeButton(
-            label = if (busy) busyLabel else label,
+            label = if (busy) resolvedBusyLabel else label,
             onClick = { if (policy.canSubmit) onClick() },
             enabled = policy.canSubmit,
             tone = tone,
         )
         if (policy.showsCancel && onCancel != null) {
             StatForgeButton(
-                label = cancelLabel,
+                label = resolvedCancelLabel,
                 onClick = onCancel,
                 enabled = policy.canCancel,
                 tone = StatForgeButtonTone.TEXT,

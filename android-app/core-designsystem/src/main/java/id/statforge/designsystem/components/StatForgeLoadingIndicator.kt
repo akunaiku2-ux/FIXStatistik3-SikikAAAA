@@ -8,8 +8,10 @@ import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import id.statforge.core.designsystem.R
 import id.statforge.designsystem.theme.LocalStatForgeColors
 import id.statforge.designsystem.theme.LocalStatForgeReducedMotion
 import id.statforge.designsystem.theme.LocalStatForgeSpacing
@@ -26,16 +28,21 @@ fun StatForgeLoadingIndicator(
     progress: NormalizedProgress?,
     modifier: Modifier = Modifier,
     label: String? = null,
-    indeterminateLabel: String = "Loading; duration unknown",
+    indeterminateLabel: String? = null,
     reducedMotion: Boolean? = null,
 ) {
     val reduced = reducedMotion ?: LocalStatForgeReducedMotion.current
     val colors = LocalStatForgeColors.current.colorScheme
     val typography = LocalStatForgeTypography.current
+    val resolvedIndeterminateLabel = indeterminateLabel
+        ?: stringResource(R.string.statforge_loading_indeterminate)
     val visibleLabel = label ?: if (progress == null) {
-        indeterminateLabel
+        resolvedIndeterminateLabel
     } else {
-        "Progress ${(progress.value * 100).toInt()}%"
+        stringResource(
+            R.string.statforge_progress_percent,
+            (progress.value * 100).toInt(),
+        )
     }
     Column(modifier.padding(top = LocalStatForgeSpacing.current.xs)) {
         Text(visibleLabel, style = typography.bodyCompact, softWrap = true)

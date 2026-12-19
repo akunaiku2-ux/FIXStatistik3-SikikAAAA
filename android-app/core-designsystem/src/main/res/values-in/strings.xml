@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="statforge_working">Memproses…</string>
+    <string name="statforge_cancel">Batal</string>
+    <string name="statforge_loading_indeterminate">Memuat; durasi tidak diketahui</string>
+    <string name="statforge_progress_percent">Progres %1$d%%</string>
+    <string name="statforge_more_destinations">Destinasi lainnya</string>
+    <string name="statforge_more_profiles">Profil lainnya</string>
+    <string name="statforge_selected_label">Dipilih · %1$s</string>
+    <string name="statforge_show_details">Tampilkan detail</string>
+    <string name="statforge_hide_details">Sembunyikan detail</string>
+    <string name="statforge_destination_data_studio">Studio Data</string>
+    <string name="statforge_destination_analyze_console">Konsol Analisis</string>
+    <string name="statforge_destination_model_canvas">Kanvas Model</string>
+    <string name="statforge_destination_output_studio">Studio Keluaran</string>
+    <string name="statforge_profile_neutral">Netral</string>
+</resources>
