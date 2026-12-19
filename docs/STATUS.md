@@ -1,7 +1,7 @@
 <!-- Dihasilkan oleh scripts/status.sh; ubah sumber data, bukan laporan ini. -->
 # Status repositori StatForge
 
-*Dibuat otomatis (UTC): `2026-12-19T05:48:11Z`*
+*Dibuat otomatis (UTC): `2026-12-19T05:58:15Z`*
 
 Ringkasan ini membaca `LEDGER.md` dan entri `JOURNAL.md` CORE, APP, dan
 PLATFORM dari worktree saat ini, serta Issue terbuka repository melalui
@@ -21,7 +21,7 @@ tersedia; fixture tes tidak dihitung sebagai hasil produk.
 
 - **CORE** — `2026-12-18 — Inisialisasi sesi (A.0)`.
 - **APP** — `2026-12-18T17:01:52Z — Batas A-010/A-011; core-designsystem diaktifkan`.
-- **PLATFORM** — `2026-12-19 — Implementasi P-008 menunggu CI`.
+- **PLATFORM** — `2026-12-19 — Pemeriksaan CI P-008 lulus`.
 
 ## Issue GitHub terbuka per label
 

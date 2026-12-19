@@ -551,3 +551,16 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   nyata; integrasi terhadap payload produksi belum dapat diklaim. Kesetaraan
   panjang array, dimensi tabel/grafik, dan relasi graf model memerlukan validasi
   runtime di luar JSON Schema.
+
+## 2026-12-19 — Pemeriksaan CI P-008 lulus
+
+- Run awal `50450907596` menolak indentasi JavaScript; `test/bridge-contract.test.cjs`
+  disesuaikan ke empat spasi sesuai EditorConfig. Run `50451465286` kemudian
+  menolak tipe commit `style` yang tidak diizinkan kebijakan judul; commit
+  terakhir diamend ke `fix(platform): ...` dan didorong dengan lease pada branch
+  Arena yang sama. Tidak ada file kerja lain yang diubah.
+- Pada head `b483d34`, seluruh job `ci-guard` lulus di run `50451560290`, termasuk
+  `contract-schemas`, `ownership`, `pr-title`, `editorconfig`, `markdown`, dan
+  pemeriksaan tautan; audit PLATFORM lulus di run `50451560267`, dan `actionlint`
+  lulus di run `50451560231`. PR #64 masih menunggu merge; P-008 tetap
+  `IN_PROGRESS` hingga artefak masuk ke `main`.
