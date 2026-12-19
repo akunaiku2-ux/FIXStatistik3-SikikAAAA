@@ -49,6 +49,10 @@ def valid_trailer(message, agent):
     return bool(lines) and lines[-1] == f"Agent: {agent}"
 
 
+def display_path(path):
+    return repr(path)
+
+
 def git(*args):
     return subprocess.check_output(["git", *args])
 
@@ -73,7 +77,7 @@ def main():
     )]
     if violations or invalid:
         for path in violations:
-            print(f"ERROR: {agent} cannot change {path}; open an issue for the owning agent.")
+            print(f"ERROR: {agent} cannot change {display_path(path)}; open an issue for the owning agent.")
         for commit in invalid:
             print(f"ERROR: commit {commit} must end with Agent: {agent}.")
         return 1
