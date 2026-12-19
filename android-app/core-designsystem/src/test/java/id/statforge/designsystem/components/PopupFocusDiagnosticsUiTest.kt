@@ -4,7 +4,6 @@ import android.view.KeyEvent
 import android.view.View
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
@@ -35,8 +34,6 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Popup
-import androidx.compose.ui.window.PopupProperties
 import id.statforge.designsystem.theme.ColorRequest
 import id.statforge.designsystem.theme.DynamicColorInput
 import id.statforge.designsystem.theme.StatForgeTheme
@@ -418,93 +415,6 @@ class PopupFocusDiagnosticsUiTest {
         overflow.assertIsFocused()
     }
 
-    @Test
-    fun multiplePopupsEscapeRequiresIdentifiedTopmostWindowOwner() {
-        val showFirst = mutableStateOf(true)
-        val showSecond = mutableStateOf(true)
-        var firstDismissals = 0
-        var secondDismissals = 0
-        var parentView: View? = null
-        var firstView: View? = null
-        var secondView: View? = null
-        composeRule.setContent {
-            parentView = LocalView.current
-            StatForgeTheme(
-                request = ColorRequest(),
-                dynamicInput = DynamicColorInput(),
-            ) {
-                Box(Modifier.width(280.dp).height(180.dp)) {
-                    if (showFirst.value) {
-                        Popup(
-                            properties = PopupProperties(focusable = true),
-                            onDismissRequest = {
-                                firstDismissals++
-                                showFirst.value = false
-                            },
-                        ) {
-                            firstView = LocalView.current
-                            Box(Modifier.size(50.dp).testTag(FirstPopupTag))
-                        }
-                    }
-                    if (showSecond.value) {
-                        Popup(
-                            properties = PopupProperties(focusable = true),
-                            onDismissRequest = {
-                                secondDismissals++
-                                showSecond.value = false
-                            },
-                        ) {
-                            secondView = LocalView.current
-                            Box(Modifier.size(50.dp).testTag(SecondPopupTag))
-                        }
-                    }
-                }
-            }
-        }
-
-        composeRule.onNodeWithTag(FirstPopupTag).assertIsDisplayed()
-        composeRule.onNodeWithTag(SecondPopupTag).assertIsDisplayed()
-        var focusedOwnerNames = emptyList<String>()
-        var ownerDiagnostic = ""
-        var dispatchDiagnostic = ""
-        composeRule.runOnIdle {
-            val owners = listOf(
-                "parent" to requireNotNull(parentView),
-                "first" to requireNotNull(firstView),
-                "second" to requireNotNull(secondView),
-            )
-            val focusedOwners = owners.filter { owner -> owner.second.rootView.hasWindowFocus() }
-            focusedOwnerNames = focusedOwners.map { owner -> owner.first }
-            ownerDiagnostic = owners.joinToString(" ") { owner ->
-                val view = owner.second
-                "${owner.first}(rootId=${System.identityHashCode(view.rootView)} " +
-                    "windowFocus=${view.rootView.hasWindowFocus()} " +
-                    "viewFocus=${view.hasFocus()} rootFocus=${view.rootView.hasFocus()} " +
-                    "hierarchy=${view.hierarchyDiagnostic()})"
-            }
-            dispatchDiagnostic = if (focusedOwners.size == 1) {
-                focusedOwners.single().second.dispatchKeyThroughWindowAncestor(
-                    KeyEvent.KEYCODE_ESCAPE,
-                )
-            } else {
-                "not-dispatched focusedWindowOwners=$focusedOwnerNames"
-            }
-        }
-        composeRule.waitForIdle()
-
-        val firstNodes = composeRule.onAllNodesWithTag(FirstPopupTag).fetchSemanticsNodes().size
-        val secondNodes = composeRule.onAllNodesWithTag(SecondPopupTag).fetchSemanticsNodes().size
-        val diagnostic =
-            "firstDismissals=$firstDismissals secondDismissals=$secondDismissals " +
-                "firstNodes=$firstNodes secondNodes=$secondNodes " +
-                "focusedOwnerNames=$focusedOwnerNames $ownerDiagnostic $dispatchDiagnostic"
-        assertEquals(diagnostic, listOf("second"), focusedOwnerNames)
-        assertEquals(diagnostic, 0, firstDismissals)
-        assertEquals(diagnostic, 1, secondDismissals)
-        assertEquals(diagnostic, 1, firstNodes)
-        assertEquals(diagnostic, 0, secondNodes)
-    }
-
     private fun SemanticsNodeInteraction.dispatchEscapeThroughWindowAncestor(): String {
         val root = checkNotNull(fetchSemanticsNode().root)
         val view = (root as ViewRootForTest).view
@@ -544,7 +454,5 @@ class PopupFocusDiagnosticsUiTest {
     private companion object {
         const val RawOverflowTag = "raw-popup-overflow"
         const val RawItemTag = "raw-popup-item"
-        const val FirstPopupTag = "first-popup"
-        const val SecondPopupTag = "second-popup"
     }
 }

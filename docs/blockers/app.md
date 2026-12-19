@@ -362,6 +362,21 @@ memakai subjek lowercase untuk setiap commit baru.
     hasil exact-HEAD baru belum diklaim. Green terakhir tetap `28028be`/
     `50503086824`; seluruh acceptance di atas tetap terbuka.
 
+18. Exact HEAD `070724b3b6bb4e2683d69ed0f0c864975a87e656` product/debug
+    `50504111186` job `155833687967` dengan FILTER kosong FAIL: raw chunk 2
+    mencatat 97 test dan tepat satu failure pada probe dua-popup. Owner aktual
+    adalah parent (`focusedOwnerNames=[parent]`, `windowFocus=true`), sedangkan
+    first/second `windowFocus=false`; event mengenai parent DecorView dengan
+    down/up `false` dan dismissal `0/0`. Ini adalah host limitation untuk
+    topmost, bukan bukti Escape-LIFO atau defek produksi. Probe ditarik tanpa
+    ignore/filter/perubahan produksi; run merah tetap pada pushed history.
+    Lima diagnostik lain tetap dalam source dan inventaris menjadi 96 `@Test`/
+    21 file sebagai source count, bukan XML. Run exact-HEAD pengganti belum
+    diklaim; green terakhir tetap `28028be`/`50503086824`. Guard `50504114650`
+    tujuh SUCCESS/dua FAIL policy dan startup `50504110906` nol job. B-APP-004
+    tetap RESOLVED_HOST hanya untuk lingkup `ca28395`; topmost/V-07/device dan
+    A-011 tetap terbuka/IN_PROGRESS tanpa merge/DONE.
+
 ### B-APP-004: Pendekatan yang sudah dicoba
 
 - Memfokuskan overflow dengan Enter/Space, membuka menu, melakukan

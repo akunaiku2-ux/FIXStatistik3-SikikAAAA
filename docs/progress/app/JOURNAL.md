@@ -1182,3 +1182,48 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   TRACEABILITY
   `024e17cd9268916a393f7001d71f727c1a5b3b66a6765ea8799c804613a11701`;
   blockers `09344c1b31979e9d7277ea888bec7ebcdadea59d79273ec4eabfdafe34336a27`.
+
+## 2026-12-19T15:28:25Z — A-011: topmost host limitation dan probe ditarik
+
+- Exact HEAD `070724b3b6bb4e2683d69ed0f0c864975a87e656` menjalankan
+  product/debug `50504111186`, job `155833687967`, dengan FILTER kosong.
+  Raw official chunk 0 membuktikan `WORKSPACE=product`, `VARIANT=debug`, dan
+  FILTER kosong; chunk 2 membuktikan compile test Kotlin dan eksekusi
+  `:core-designsystem:testDebugUnitTest`, lalu `97 tests completed, 1 failed`.
+  Build FAIL dalam 2m5s dan assemble tidak tercapai. Chunk 0/1/2 telah dibaca
+  untuk checkpoint ini; tidak ada XML atau artifact yang diekspor workflow.
+- Satu-satunya failure yang dilaporkan adalah
+  `multiplePopupsEscapeRequiresIdentifiedTopmostWindowOwner` pada baris 501:
+  `expected:<[second]> but was:<[parent]>`. Diagnosis mencatat
+  `focusedOwnerNames=[parent]`, parent `windowFocus=true`, first dan second
+  `windowFocus=false`, serta target `com.android.internal.policy.DecorView`.
+  Root parent/first/second adalah `253106156`/`1650752756`/`495669405`;
+  `downResult=false`, `tracking=false`, `upResult=false`, dan dismissal
+  first/second tetap `0/0` dengan node `1/1`. Ini membuktikan owner aktual
+  pada host, bukan Escape-LIFO, defek produksi, atau keyboard fisik.
+- Source Robolectric `4.18.1` yang diperiksa mempunyai
+  `ShadowViewRootImpl.callWindowFocusChanged`, tetapi pada fixture/run ini
+  tidak terjadi perpindahan window focus ke `PopupLayout`. Memaksa focus ke
+  second hanya akan memilih target tes, sehingga tidak digunakan untuk
+  mengklaim topmost. Probe dua-popup ditarik dari suite default tanpa
+  `@Ignore`, `@Disabled`, filter, amend, rebase, atau perubahan produksi;
+  SHA/run merah tetap ada pada pushed history. Lima diagnostik lain tetap
+  dalam source: dua Escape overflow StatForge dan tiga Direction-key interior
+  dengan nol callback.
+- Inventaris source setelah penarikan menjadi 96 `@Test` dalam 21 file
+  `core-designsystem/src/test` tanpa `@Ignore`/`@Disabled`; ini bukan XML
+  `96/96` dan run exact-HEAD pengganti masih wajib dibaca. Green execution
+  terakhir tetap `28028be`/product `50503086824`. Guard `50504114650` pada
+  `070724b` mempunyai tujuh SUCCESS (pr-title dan Markdown dua FAIL policy);
+  startup `50504110906` mempunyai nol job. Guard tambahan `50503768351` pada
+  docs HEAD `497dd1d` juga tujuh SUCCESS/dua FAIL dan bukan hasil HEAD baru.
+- B-APP-004 tetap RESOLVED_HOST hanya untuk lingkup `ca28395`; Escape
+  StatForge, topmost, restoration, Direction-key boundary, V-07, runtime/
+  device, dan A-011 tetap terbuka/IN_PROGRESS. A-009.1 tetap BLOCKED_EXTERNAL
+  hanya untuk closeout lint, A-012 s.d. A-040 TODO, dan PR #46 OPEN/non-draft
+  tanpa merge/DONE. Prefix pada pushed HEAD sebelum pembaruan: JOURNAL
+  `dab7c67eba8b0cd87c62038c8bc63e6d1dad127624a4adafeacca736e95b1811`;
+  LEDGER `4b24b2741bf5577a663044051c9dacb7327bb0b9b2782b00390db17d6bde123f`;
+  TRACEABILITY
+  `46995d4fb7806eb2cb02e2bb24d60e6d8267d216391036e908b0cc49d66447bc`;
+  blockers `5baeec915e4d0e6d569ebe025865df03f0c8ac4d92aecba597e7d12490ec0a5e`.
