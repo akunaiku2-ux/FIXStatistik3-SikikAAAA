@@ -75,7 +75,7 @@ fn stats(values: &[f64], n_missing: usize) -> Stats {
         };
     }
     let mut sorted = values.to_vec();
-    sorted.sort_by(|a, b| a.partial_cmp(b).expect("values are finite"));
+    sorted.sort_by(|a, b| a.total_cmp(b));
 
     let mean = kahan_sum(values) / n as f64;
     let min = sorted[0];

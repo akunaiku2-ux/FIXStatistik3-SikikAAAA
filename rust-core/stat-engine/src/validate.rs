@@ -81,6 +81,22 @@ pub fn validate_request_json(request_json: &str, dataset: Option<&Dataset>) -> V
         ));
     }
 
+    // The referenced dataset must be open in the session (if the request
+    // names one).
+    if let Some(id) = req.dataset_id.as_deref() {
+        let open = dataset.map(|ds| ds.id() == id).unwrap_or(false);
+        if !open {
+            issues.push(issue(
+                "error",
+                None,
+                None,
+                "E_DATASET_NOT_FOUND",
+                format!("Dataset `{id}` is not open in this session."),
+                None,
+            ));
+        }
+    }
+
     // Slot presence and column existence for implemented methods.
     if catalog::is_implemented(&req.method_id) {
         let Some((slots, _)) = catalog::implemented_meta(&req.method_id) else {

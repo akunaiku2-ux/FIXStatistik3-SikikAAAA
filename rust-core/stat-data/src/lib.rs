@@ -57,7 +57,7 @@ fn dtype_label(dt: &DataType) -> &'static str {
 impl Dataset {
     /// Wrap a frame; column metadata defaults to scale/numeric conventions.
     pub fn new(id: String, name: String, frame: DataFrame) -> Self {
-        let columns = vec![ColumnMeta::default(); frame.get_columns().len()];
+        let columns = vec![ColumnMeta::default(); frame.columns().len()];
         Self {
             id,
             name,
@@ -81,7 +81,7 @@ impl Dataset {
     }
 
     fn sync_meta_len(&mut self) {
-        let n = self.frame.get_columns().len();
+        let n = self.frame.columns().len();
         self.columns.resize(n, ColumnMeta::default());
     }
 
@@ -89,7 +89,7 @@ impl Dataset {
     pub fn info_json(&self) -> Value {
         let columns: Vec<Value> = self
             .frame
-            .get_columns()
+            .columns()
             .iter()
             .zip(&self.columns)
             .enumerate()
@@ -148,7 +148,7 @@ impl Dataset {
 
         let mut columns_out = Vec::with_capacity(selected.len());
         for &ci in &selected {
-            let col = &self.frame.get_columns()[ci];
+            let col = &self.frame.columns()[ci];
             let mut values = Vec::with_capacity((end - offset) as usize);
             let mut flags = Vec::with_capacity((end - offset) as usize);
             for row in offset..end {
@@ -182,6 +182,7 @@ impl Dataset {
         let ci = col as usize;
         let column = self
             .frame
+            .columns()
             .get(ci)
             .ok_or_else(|| DataError::InvalidRequest(format!("column index {col} out of range")))?;
         let n_missing = column.null_count();
@@ -190,6 +191,7 @@ impl Dataset {
         })?;
 
         let numeric: Vec<f64> = column
+            .as_materialized_series()
             .iter()
             .filter_map(|av| match av {
                 AnyValue::Float64(v) => Some(v),
@@ -300,7 +302,7 @@ impl Dataset {
                     .ok_or_else(|| DataError::InvalidRequest("rename_column needs `name`".into()))?;
                 let old = self
                     .frame
-                    .get_columns()
+                    .columns()
                     .get(index)
                     .ok_or_else(|| {
                         DataError::InvalidRequest(format!("column index {index} out of range"))
@@ -309,7 +311,7 @@ impl Dataset {
                     .to_string();
                 self.push_history();
                 self.frame
-                    .rename(&old.as_str().into(), new.into())
+                    .rename(old.as_str(), new.into())
                     .map_err(|e| DataError::InvalidRequest(format!("rename failed: {e}")))?;
                 Ok(self.info_json())
             }
@@ -321,7 +323,7 @@ impl Dataset {
                     as usize;
                 let name = self
                     .frame
-                    .get_columns()
+                    .columns()
                     .get(index)
                     .ok_or_else(|| {
                         DataError::InvalidRequest(format!("column index {index} out of range"))
@@ -329,9 +331,8 @@ impl Dataset {
                     .name()
                     .to_string();
                 self.push_history();
-                let name_pl: PlSmallStr = name.as_str().into();
                 self.frame
-                    .drop_columns([name_pl])
+                    .drop_in_place(name.as_str())
                     .map_err(|e| DataError::InvalidRequest(format!("drop failed: {e}")))?;
                 self.sync_meta_len();
                 Ok(self.info_json())
@@ -345,7 +346,7 @@ impl Dataset {
                 let descending = op.get("descending").and_then(Value::as_bool).unwrap_or(false);
                 let name = self
                     .frame
-                    .get_columns()
+                    .columns()
                     .get(index)
                     .ok_or_else(|| {
                         DataError::InvalidRequest(format!("column index {index} out of range"))
@@ -353,13 +354,12 @@ impl Dataset {
                     .name()
                     .to_string();
                 self.push_history();
-                let mut opts = SortMultipleOptions::default();
-                opts.set_missing_last(true);
+                let mut opts = SortMultipleOptions::default().with_nulls_last(true);
                 if descending {
-                    opts.set_order_descending(vec![true]);
+                    opts = opts.with_order_descending(true);
                 }
                 self.frame
-                    .sort_in_place([&name.as_str().into()], opts)
+                    .sort_in_place([name.as_str()], opts)
                     .map_err(|e| DataError::InvalidRequest(format!("sort failed: {e}")))?;
                 Ok(self.info_json())
             }

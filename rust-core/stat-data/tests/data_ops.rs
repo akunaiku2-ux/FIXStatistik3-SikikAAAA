@@ -39,9 +39,9 @@ fn all_embedded_samples_load_with_fixed_ids() {
 
 #[test]
 fn rows_window_paginates_and_encodes_nulls() {
-    let frame = DataFrame::new(vec![
-        Series::new("a".into(), &[Some(1.0f64), None, 3.0, 4.0]),
-        Series::new("b".into(), &["w", "x", "y", "z"]),
+    let frame = DataFrame::new_infer_height(vec![
+        Series::new("a".into(), &[Some(1.0f64), None, 3.0, 4.0]).into(),
+        Series::new("b".into(), &["w", "x", "y", "z"]).into(),
     ])
     .expect("frame");
     let ds = Dataset::new("ds-1".into(), "crafted".into(), frame);
@@ -59,10 +59,10 @@ fn rows_window_paginates_and_encodes_nulls() {
 
 #[test]
 fn column_profile_reports_missing_unique_and_bins() {
-    let frame = DataFrame::new(vec![Series::new(
+    let frame = DataFrame::new_infer_height(vec![Series::new(
         "x".into(),
         &[Some(1.0f64), Some(1.0), None, 3.0, 4.0, 5.0],
-    )])
+    ).into()])
     .expect("frame");
     let ds = Dataset::new("ds-2".into(), "crafted".into(), frame);
     let p = ds.column_profile_json(0).expect("profile");
@@ -75,9 +75,9 @@ fn column_profile_reports_missing_unique_and_bins() {
 
 #[test]
 fn ops_rename_drop_sort_undo_redo() {
-    let frame = DataFrame::new(vec![
-        Series::new("a".into(), &[3.0f64, 1.0, 2.0]),
-        Series::new("b".into(), &[30.0f64, 10.0, 20.0]),
+    let frame = DataFrame::new_infer_height(vec![
+        Series::new("a".into(), &[3.0f64, 1.0, 2.0]).into(),
+        Series::new("b".into(), &[30.0f64, 10.0, 20.0]).into(),
     ])
     .expect("frame");
     let mut ds = Dataset::new("ds-3".into(), "ops".into(), frame);
@@ -110,9 +110,9 @@ fn ops_rename_drop_sort_undo_redo() {
 
 #[test]
 fn csv_and_tsv_roundtrip_and_unsupported_format_is_honest() {
-    let frame = DataFrame::new(vec![
-        Series::new("v".into(), &[1.5f64, 2.5, 3.5]),
-        Series::new("g".into(), &["a", "b", "a"]),
+    let frame = DataFrame::new_infer_height(vec![
+        Series::new("v".into(), &[1.5f64, 2.5, 3.5]).into(),
+        Series::new("g".into(), &["a", "b", "a"]).into(),
     ])
     .expect("frame");
 

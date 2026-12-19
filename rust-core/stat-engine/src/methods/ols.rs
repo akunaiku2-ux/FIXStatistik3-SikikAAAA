@@ -407,7 +407,7 @@ pub(crate) fn run(
         .collect();
     let coef_cols = ["term", "b", "se", "t", "p"]
         .iter()
-        .map(|(k,)| json!({ "key": k, "label": k, "align": "r", "format": if *k == "term" { "text" } else { "num" }, "decimals": 6 }))
+        .map(|k| json!({ "key": k, "label": k, "align": "r", "format": if *k == "term" { "text" } else { "num" }, "decimals": 6 }))
         .collect::<Vec<_>>();
 
     let fit_rows = vec![json!([
@@ -416,7 +416,7 @@ pub(crate) fn run(
     ])];
     let fit_cols = ["n", "k", "df_model", "df_resid", "r2", "adj_r2", "sigma", "f", "rss", "tss", "n_dropped"]
         .iter()
-        .map(|(k,)| json!({ "key": k, "label": k, "align": "r", "format": "num", "decimals": 6 }))
+        .map(|k| json!({ "key": k, "label": k, "align": "r", "format": "num", "decimals": 6 }))
         .collect::<Vec<_>>();
 
     let options_effective = json!({

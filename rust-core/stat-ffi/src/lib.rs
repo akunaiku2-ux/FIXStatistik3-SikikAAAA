@@ -47,6 +47,7 @@ where
 }
 
 /// `engine_info()` (A.7.1); panics become an `E_INTERNAL` JSON payload.
+#[uniffi::export]
 pub fn engine_info() -> String {
     match std::panic::catch_unwind(engine_info_inner) {
         Ok(v) => v.to_string(),
@@ -55,6 +56,7 @@ pub fn engine_info() -> String {
 }
 
 /// `list_methods()` (A.7.4).
+#[uniffi::export]
 pub fn list_methods() -> String {
     match std::panic::catch_unwind(stat_engine::catalog::list_methods_json) {
         Ok(v) => v.to_string(),
@@ -63,6 +65,7 @@ pub fn list_methods() -> String {
 }
 
 /// `list_sample_datasets()` (A.7.1).
+#[uniffi::export]
 pub fn list_sample_datasets() -> String {
     match std::panic::catch_unwind(|| {
         let samples: Vec<Value> = stat_data::list_samples()
@@ -86,6 +89,7 @@ pub fn list_sample_datasets() -> String {
 }
 
 /// `new_session()` (A.7.1).
+#[uniffi::export]
 pub fn new_session() -> Arc<Session> {
     Arc::new(Session {
         inner: Mutex::new(SessionState {
@@ -174,7 +178,7 @@ impl Session {
             let mut state = self.inner.lock().expect("session lock");
             let id = format!("ds-{}", state.next_id);
             state.next_id += 1;
-            let ds = Dataset::new(id, info.title_en.clone(), frame);
+            let ds = Dataset::new(id, info.title_en.to_string(), frame);
             let payload = ds.info_json();
             state.datasets.insert(ds.id().to_string(), ds);
             Ok(payload.to_string())

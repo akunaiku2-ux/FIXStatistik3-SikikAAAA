@@ -10,11 +10,10 @@ use polars::prelude::*;
 use crate::{DataError, Dataset};
 
 fn read_delimited(text: &str, separator: u8) -> PolarsResult<DataFrame> {
-    let mut reader = CsvReader::new(Cursor::new(text.as_bytes()));
-    if separator != b',' {
-        reader = reader.with_separator(separator);
-    }
-    reader.finish()
+    CsvReadOptions::default()
+        .with_separator(separator)
+        .into_reader_with_file_handle(Cursor::new(text.as_bytes()))
+        .finish()
 }
 
 /// Open `path` as `format` (`csv|tsv|xlsx|parquet|sav|zsav|dta|sforge`).

@@ -100,5 +100,5 @@ pub fn load_sample(sample_id: &str) -> Result<(SampleInfo, DataFrame), DataError
     let frame = CsvReader::new(std::io::Cursor::new(text.as_bytes()))
         .finish()
         .map_err(|e| DataError::Io(format!("sample {sample_id}: {e}")))?;
-    Ok((*info, frame))
+    Ok((info.clone(), frame))
 }

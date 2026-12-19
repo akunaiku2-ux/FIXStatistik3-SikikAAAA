@@ -9,6 +9,7 @@ description = "StatForge engine: method catalog, request/result contracts, jobs,
 [dependencies]
 stat-linalg.workspace = true
 stat-data.workspace = true
+polars.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 

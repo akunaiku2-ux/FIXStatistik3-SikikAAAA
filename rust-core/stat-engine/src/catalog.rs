@@ -1,7 +1,7 @@
 //! Method catalog (A.7.4): every registry id from A.8 with honest status.
 //!
 //! The id list is the frozen contract (A.10: additive changes only).
-//! `tests/catalog.rs` re-parses the A.8 block of the master prompt and asserts
+//! `tests/catalog_completeness.rs` re-parses the A.8 block of the master prompt and asserts
 //! set equality with [`REGISTRY`], so the catalog cannot silently drift.
 
 use serde_json::{json, Value};
@@ -136,6 +136,7 @@ pub const REGISTRY: &[(&str, bool)] = &[
     ("general.meta.publication_bias", true),
     ("general.resampling.bootstrap_ci", true),
     ("general.resampling.permutation_test", true),
+    ("general.mediation.process_models", true),
     ("econ.ts.unitroot_adf", false),
     ("econ.ts.unitroot_pp", false),
     ("econ.ts.unitroot_kpss", false),

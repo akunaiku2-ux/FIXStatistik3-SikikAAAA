@@ -158,7 +158,12 @@ pub fn export_table(table_json: &str, format: &str) -> Result<String, EngineErro
             code: "E_FILE_FORMAT_UNSUPPORTED",
             message_id: "error.file_format_unsupported",
             message_en: format!("Export format `{other}` is not supported."),
-            suggested_actions: vec![],
+            suggested_actions: vec![crate::error::SuggestedAction {
+                action_id: "choose_export_format",
+                label_id: "action.choose_export_format",
+                label_en: "Choose a supported export format",
+                payload: serde_json::json!({ "formats": ["latex_booktabs", "csv", "html"] }),
+            }],
             details: serde_json::json!({ "format": other }),
             technical: format!("export format {other}"),
         }),

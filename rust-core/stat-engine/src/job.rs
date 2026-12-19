@@ -91,12 +91,16 @@ impl Job {
                     result: Some(value),
                     error: None,
                 },
-                (Err(e), _) if cancel && e.code == "E_INTERNAL" => Snapshot {
+                (Err(e), _) if cancel || e.code == "E_CANCELLED" => Snapshot {
                     state: "cancelled",
                     progress: 0,
                     stage: "cancelled".into(),
                     result: None,
-                    error: Some(EngineError::cancelled().to_json()),
+                    error: Some(if e.code == "E_CANCELLED" {
+                        e.to_json()
+                    } else {
+                        EngineError::cancelled().to_json()
+                    }),
                 },
                 (Err(e), _) => Snapshot {
                     state: "failed",

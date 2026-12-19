@@ -41,7 +41,7 @@ pub(crate) fn numeric_values(ds: &Dataset, name: &str) -> Result<(Vec<f64>, usiz
     }
     let mut values = Vec::with_capacity(col.len());
     let mut n_missing = 0usize;
-    for av in col.iter() {
+    for av in col.as_materialized_series().iter() {
         let v = match av {
             polars::prelude::AnyValue::Null => {
                 n_missing += 1;
@@ -94,4 +94,3 @@ pub(crate) fn execute(
     }
 }
 
-pub(crate) use check_cancel;

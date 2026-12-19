@@ -14,8 +14,8 @@ fn table() -> serde_json::Value {
             {"id": "p", "label_id": "label.p", "dtype": "number", "unit": null}
         ],
         "rows": [
-            {"a": 1.5, "b": 0.042},
-            {"a": -2.25, "b": 0.5}
+            {"coef": 1.5, "p": 0.042},
+            {"coef": -2.25, "p": 0.5}
         ],
         "metadata": {}
     })
