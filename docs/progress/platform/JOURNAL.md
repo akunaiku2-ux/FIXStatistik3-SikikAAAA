@@ -730,3 +730,22 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   memverifikasi `runMethod` mengembalikan wrapper job dan meneruskan poll,
   cancel, serta close. Tes belum dikompilasi/dijalankan karena Android build
   belum melewati konfigurasi Kotlin DSL.
+
+## 2026-12-19 — P-009: diagnosis source set berikutnya
+
+- `dev-android` [run 50491097291](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50491097291)
+  melewati assignment `compileSdk`, lalu gagal pada konfigurasi
+  `sourceSets.getByName("main").java.srcDir(generatedBindingsDirectory)`
+  (baris 187). Anotasi baru tetap mengirim marker `What went wrong` dan lokasi,
+  tetapi tidak menangkap baris penjelasan yang mengikutinya; penyebab belum
+  diketahui dan tidak ditebak.
+- Pada head `ef0e204`, `ci-guard` [50491093394](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50491093394),
+  `workflow-lint`/actionlint [50491093354](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50491093354),
+  dan audit [50491093356](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50491093356)
+  lulus.
+- Diagnostic workflow diperluas untuk memasukkan konteks setelah heading
+  kegagalan/exception, selain baris yang cocok regex. Setelah dicek lewat
+  `bash -n` dan mock Gradle, perubahan perlu dipush dan `dev-android` diulang
+  agar pesan akar error dapat dibaca.
+- P-009 tetap `IN_PROGRESS`: build/test adapter, resolusi JNA, ELF alignment,
+  dan parity lockfile belum lulus/verifikasi.

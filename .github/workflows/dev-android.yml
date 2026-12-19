@@ -92,10 +92,19 @@ jobs:
               "Caused by:", "error:", "error[E", "e: ",
               "No such file or directory", "FAILED",
           )
-          selected = [line[-600:] for line in lines if any(marker in line for marker in markers)]
+          selected_indexes = set()
+          context_markers = ("FAILURE:", "* What went wrong:", "* Exception is:", "Caused by:")
+          for index, line in enumerate(lines):
+              if any(marker in line for marker in markers):
+                  selected_indexes.add(index)
+              if any(marker in line for marker in context_markers):
+                  selected_indexes.update(range(index + 1, min(index + 8, len(lines))))
+          selected = [lines[index][-600:] for index in sorted(selected_indexes)]
           if not selected:
               selected = lines[-12:]
-          for line in selected[-24:]:
+          if len(selected) > 24:
+              selected = selected[:12] + selected[-12:]
+          for line in selected:
               message = line.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
               if message.strip():
                   print(f"::error::{message}")
