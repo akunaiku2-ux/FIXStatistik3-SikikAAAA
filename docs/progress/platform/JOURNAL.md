@@ -473,3 +473,19 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   gagal saat startup tanpa check. Ini bukan bukti enforcement; Issue #48 tetap
   terbuka. P-007 masih `IN_PROGRESS` sampai PR #62 digabung. PR #28 tetap
   read-only; tidak ada klaim tentang proteksi branch sisi server.
+
+### Addendum — status snapshot dan verifikasi head P-007
+
+- Setelah memperbarui JOURNAL, LEDGER dan TRACEABILITY, `./scripts/status.sh`
+  menghasilkan ulang `docs/STATUS.md`; `./scripts/status.sh --check` dan
+  `git diff --check` lulus. Snapshot tetap membedakan data oracle/katalog
+  yang tidak tersedia dari nilai nol.
+- Pada head `e86759cce43ad70b1101d0c4d133ce483d68df05`, pemeriksaan akhir
+  `ci-guard` [50449173845](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50449173845)
+  dan audit [50449173779](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50449173779)
+  sukses. CI mencakup status snapshot, catatan journal append-only, seluruh
+  tes generator, EditorConfig, lint, tautan, kepemilikan, dan kebijakan subjek.
+- `pull_request_target` [run 50449172583](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50449172583)
+  kembali gagal saat startup; ini bukan check enforcement dan tidak menutup
+  Issue #48. PR #62 masih draft/terbuka; P-007 tetap `IN_PROGRESS` sampai
+  penggabungan.
