@@ -8,8 +8,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -18,8 +18,6 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.height
-import androidx.compose.ui.unit.width
 import id.statforge.designsystem.theme.ColorRequest
 import id.statforge.designsystem.theme.DynamicColorInput
 import id.statforge.designsystem.theme.StatForgeTheme
@@ -81,7 +79,7 @@ class OverflowUiTest {
         val overflow = composeRule.onNodeWithTag(HorizontalOverflowTag)
         overflow.assertIsDisplayed()
         composeRule.onNodeWithText(MoreDestinations).assertIsDisplayed()
-        assertTouchTarget(HorizontalOverflowTag)
+        assertTouchTarget(composeRule.onNodeWithText(MoreDestinations))
         assertVisibleTouchTargets(ids, ::destinationItemTag)
 
         overflow.performClick()
@@ -114,7 +112,7 @@ class OverflowUiTest {
         assertTrue("The constrained column must omit a destination", visibleBefore < ids.size)
         val overflow = composeRule.onNodeWithTag(VerticalOverflowTag)
         overflow.assertIsDisplayed()
-        assertTouchTarget(VerticalOverflowTag)
+        assertTouchTarget(composeRule.onNodeWithText(MoreDestinations))
         assertVisibleTouchTargets(ids, ::destinationItemTag)
 
         overflow.performClick()
@@ -147,7 +145,7 @@ class OverflowUiTest {
         assertTrue("The narrow profile group must omit an option", visibleBefore < ids.size)
         val overflow = composeRule.onNodeWithTag(ProfileOverflowTag)
         overflow.assertIsDisplayed()
-        assertTouchTarget(ProfileOverflowTag)
+        assertTouchTarget(composeRule.onNodeWithText(MoreProfiles))
         assertVisibleTouchTargets(ids, ::profileItemTag)
 
         overflow.performClick()
@@ -189,11 +187,17 @@ class OverflowUiTest {
         assertEquals(ids.size - expectedVisible, menuNodeCount(ids, menuTag))
     }
 
-    private fun assertTouchTarget(tag: String) {
-        val bounds = composeRule.onNodeWithTag(tag).getUnclippedBoundsInRoot()
+    private fun assertTouchTarget(tag: String) =
+        assertTouchTarget(composeRule.onNodeWithTag(tag))
+
+    private fun assertTouchTarget(node: SemanticsNodeInteraction) {
+        val bounds = node.fetchSemanticsNode().touchBoundsInRoot
+        val width = with(composeRule.density) { bounds.width.toDp() }
+        val height = with(composeRule.density) { bounds.height.toDp() }
         assertTrue(
-            "$tag must have an effective 48dp touch target, bounds=$bounds",
-            bounds.width >= 48.dp && bounds.height >= 48.dp,
+            "Clickable node must have an effective 48dp touch target, " +
+                "bounds=$bounds width=$width height=$height",
+            width >= 48.dp && height >= 48.dp,
         )
     }
 

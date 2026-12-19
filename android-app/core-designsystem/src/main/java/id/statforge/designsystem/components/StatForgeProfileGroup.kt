@@ -120,7 +120,6 @@ private fun ProfileChoice(
     val typography = LocalStatForgeTypography.current
     Row(
         modifier = Modifier
-            .testTag("profile-item-$id")
             .minimumInteractiveComponentSize()
             .clip(shape)
             .background(if (selected) colors.primaryContainer else colors.surfaceContainer)
@@ -129,6 +128,7 @@ private fun ProfileChoice(
                 onClick = onClick,
                 role = Role.RadioButton,
             )
+            .testTag("profile-item-$id")
             .padding(
                 horizontal = LocalStatForgeSpacing.current.sm,
                 vertical = LocalStatForgeSpacing.current.xs,

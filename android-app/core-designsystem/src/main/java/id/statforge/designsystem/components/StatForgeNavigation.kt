@@ -171,11 +171,11 @@ private fun NavigationItem(
     val colors = LocalStatForgeColors.current.colorScheme
     Row(
         modifier = Modifier
-            .testTag("destination-item-${destination.id}")
             .minimumInteractiveComponentSize()
             .clip(LocalStatForgeShapes.current.pill)
             .background(if (selected) colors.primaryContainer else colors.surfaceContainer)
             .selectable(selected = selected, onClick = onClick, role = Role.Tab)
+            .testTag("destination-item-${destination.id}")
             .padding(
                 horizontal = LocalStatForgeSpacing.current.sm,
                 vertical = LocalStatForgeSpacing.current.xs,
