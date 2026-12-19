@@ -870,3 +870,37 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   TRACEABILITY
   `67f22912ad1630700b6357d78bf24cc1eeb49c2f4acc5a06962db0391ff732fd`;
   blockers `0e00110e081e0ff266ea6ef38e48d8b1b922289a6e3c0ba9d6a98a5a3937e7a7`.
+
+## 2026-12-19T14:39:51Z — A-011: RequestFocus ditolak host
+
+- Product/debug `50499734779`, job `155820189792`, pada
+  `43eefd724a11243ea915b7e7b90be3897e1f08c7` FAIL dengan raw FILTER kosong.
+  Kompilasi test berhasil, lalu raw chunk 2 mencatat tepat satu failure dari
+  88 test pada diagnostik baris 99: parentMode=Keyboard, focused=false, dan
+  return RequestFocus false alih-alih true; build FAIL dalam 2m 18s. Assertion
+  sebelumnya membuktikan request parent pada `runOnIdle` diterima, action
+  `RequestFocus` ada dan tidak null. Action tersebut mengembalikan false dan
+  item tetap tidak fokus. Callback/disposal sesudahnya tidak tercapai.
+- Hasil ini menolak hipotesis sederhana bahwa action absent atau parent masih
+  Touch. Ini belum membuktikan mode/owner popup maupun defek produksi. Guard
+  `50499737452` mempunyai tujuh job SUCCESS termasuk EditorConfig
+  `155820194140` nol annotation; Markdown `155820194268` dan pr-title
+  `155820194220` tetap FAIL pada base identity/sepuluh subjek historis, tanpa
+  SHA `43eefd7` dalam annotation.
+- Checkpoint berikutnya mengganti diagnostik StatForge sementara dengan dua
+  kontrol Material3 `DropdownMenu` mentah: parent keyboard saja versus request
+  keyboard dari composition local popup. Kontrol merekam mode parent/popup
+  sebelum dan sesudah request, identitas view dan InputModeManager, keberadaan/
+  return `RequestFocus`, serta `Focused`. Tujuannya memisahkan owner host dari
+  wiring StatForge tanpa Tab-only atau perubahan produksi. Run merah sebelumnya
+  tetap pada pushed history tanpa amend/rebase.
+- Inventaris sementara menjadi 89 `@Test` dalam 21 file tanpa ignored; hasil
+  kontrol belum diklaim. `ComponentFocusUiTest.kt` dan produksi tidak berubah.
+  B-APP-004 tetap OPEN, A-011 IN_PROGRESS, A-009.1 BLOCKED_EXTERNAL hanya untuk
+  closeout lint, dan A-012 s.d. A-040 TODO. Prefix pada pushed HEAD sebelum
+  pembaruan: JOURNAL
+  `0edb08fd10762814f288abdd2cd6874796cae3c420c988f5eade85ba5a30198e`;
+  LEDGER `b7ccd978955fdacdddf9f91eef7ac394305190c586414f5cc48a1da437088723`;
+  TRACEABILITY
+  `68a29412ffd300e1ba51b1f0120453c8f712d6ef8f7179cc291c17e14f3209bc`;
+  blockers `ce65770c9e68c1ee6bd3a9eb84adcc3deb843319e0e65516421b6bb62d8b8ed0`.

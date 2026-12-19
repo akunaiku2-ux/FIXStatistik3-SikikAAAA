@@ -1,14 +1,22 @@
 package id.statforge.designsystem.components
 
+import android.view.View
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Text
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.InputModeManager
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -42,22 +50,52 @@ class PopupFocusDiagnosticsUiTest {
     val composeRule = createComposeRule()
 
     private lateinit var inputModeManager: InputModeManager
+    private lateinit var parentView: View
+    private lateinit var popupInputModeManager: InputModeManager
+    private lateinit var popupView: View
 
     @Test
-    fun verticalOverflowFocusRequestFollowsVerifiedKeyboardMode() {
-        val navigations = mutableListOf<String>()
+    fun rawDropdownMenuWithParentKeyboardModeOnly() {
+        probeRawDropdownMenu(requestPopupKeyboard = false)
+    }
+
+    @Test
+    fun rawDropdownMenuWithPopupKeyboardRequest() {
+        probeRawDropdownMenu(requestPopupKeyboard = true)
+    }
+
+    private fun probeRawDropdownMenu(requestPopupKeyboard: Boolean) {
+        val expanded = mutableStateOf(false)
+        var activations = 0
         composeRule.setContent {
             inputModeManager = LocalInputModeManager.current
+            parentView = LocalView.current
             StatForgeTheme(
                 request = ColorRequest(),
                 dynamicInput = DynamicColorInput(),
             ) {
                 Box(Modifier.width(280.dp).height(180.dp)) {
-                    StatForgeVerticalNavigation(
-                        selectedId = "data-studio",
-                        onNavigate = { navigations += it },
-                        overflowLabel = "More destinations",
-                    )
+                    Button(
+                        onClick = { expanded.value = true },
+                        modifier = Modifier.testTag(RawOverflowTag),
+                    ) {
+                        Text("Open raw menu")
+                    }
+                    DropdownMenu(
+                        expanded = expanded.value,
+                        onDismissRequest = { expanded.value = false },
+                    ) {
+                        popupInputModeManager = LocalInputModeManager.current
+                        popupView = LocalView.current
+                        DropdownMenuItem(
+                            modifier = Modifier.testTag(RawItemTag),
+                            text = { Text("Raw item") },
+                            onClick = {
+                                activations++
+                                expanded.value = false
+                            },
+                        )
+                    }
                 }
             }
         }
@@ -71,7 +109,7 @@ class PopupFocusDiagnosticsUiTest {
             assertEquals(InputMode.Keyboard, inputModeManager.inputMode)
         }
 
-        val overflow = composeRule.onNodeWithTag("vertical-navigation-overflow")
+        val overflow = composeRule.onNodeWithTag(RawOverflowTag)
         overflow.assertIsDisplayed()
         overflow.requestFocus()
         composeRule.waitForIdle()
@@ -79,15 +117,32 @@ class PopupFocusDiagnosticsUiTest {
         overflow.performKeyInput { pressKey(Key.Enter) }
         composeRule.waitForIdle()
 
-        val item = composeRule.onNodeWithTag("destination-menu-output-studio")
+        val item = composeRule.onNodeWithTag(RawItemTag)
         item.performScrollTo()
         composeRule.waitForIdle()
         item.assertIsDisplayed()
 
+        val initialPopupMode = popupInputModeManager.inputMode
+        val sameView = parentView === popupView
+        val sameManager = inputModeManager === popupInputModeManager
+        var popupRequestResult: Boolean? = null
+        if (requestPopupKeyboard) {
+            composeRule.runOnIdle {
+                popupRequestResult = popupInputModeManager.requestInputMode(InputMode.Keyboard)
+            }
+        }
+        val resolvedPopupMode = popupInputModeManager.inputMode
+        val diagnosticBase =
+            "requestPopupKeyboard=$requestPopupKeyboard " +
+                "parentMode=${inputModeManager.inputMode} " +
+                "initialPopupMode=$initialPopupMode resolvedPopupMode=$resolvedPopupMode " +
+                "popupRequestResult=$popupRequestResult sameView=$sameView sameManager=$sameManager"
+
         val config = item.fetchSemanticsNode().config
-        assertTrue("RequestFocus action is absent", config.contains(SemanticsActions.RequestFocus))
+        val actionPresent = config.contains(SemanticsActions.RequestFocus)
+        assertTrue("$diagnosticBase actionPresent=$actionPresent", actionPresent)
         val requestAction = config[SemanticsActions.RequestFocus].action
-        assertNotNull(requestAction)
+        assertNotNull(diagnosticBase, requestAction)
         var requestResult: Boolean? = null
         composeRule.runOnIdle {
             requestResult = requestAction!!()
@@ -96,27 +151,19 @@ class PopupFocusDiagnosticsUiTest {
 
         val focused = item.fetchSemanticsNode().config
             .getOrElseNullable(SemanticsProperties.Focused) { false }
-        assertEquals(
-            "RequestFocus result; parentMode=${inputModeManager.inputMode} focused=$focused",
-            true,
-            requestResult,
-        )
-        assertEquals(
-            "Focused state; parentMode=${inputModeManager.inputMode} requestResult=$requestResult",
-            true,
-            focused,
-        )
+        val diagnostic = "$diagnosticBase requestResult=$requestResult focused=$focused"
+        assertEquals(diagnostic, true, requestResult)
+        assertEquals(diagnostic, true, focused)
         item.assertIsFocused()
         item.performKeyInput { pressKey(Key.Spacebar) }
         composeRule.waitForIdle()
 
-        assertEquals(listOf("output-studio"), navigations)
-        assertEquals(0, destinationMenuNodeCount())
+        assertEquals(1, activations)
+        assertEquals(0, composeRule.onAllNodesWithTag(RawItemTag).fetchSemanticsNodes().size)
     }
 
-    private fun destinationMenuNodeCount(): Int = StatForgeDestination.Default.sumOf { destination ->
-        composeRule.onAllNodesWithTag("destination-menu-${destination.id}")
-            .fetchSemanticsNodes()
-            .size
+    private companion object {
+        const val RawOverflowTag = "raw-popup-overflow"
+        const val RawItemTag = "raw-popup-item"
     }
 }

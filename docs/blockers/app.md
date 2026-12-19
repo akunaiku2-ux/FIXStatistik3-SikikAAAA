@@ -243,6 +243,17 @@ memakai subjek lowercase untuk setiap commit baru.
     dalam assertion untuk atribusi raw log. Produksi dan `ComponentFocusUiTest.kt`
     tidak berubah; inventaris sementara 88 `@Test`/21 file dan hasil CI belum
     diklaim pada checkpoint ini.
+8. Run `50499734779` job `155820189792` pada `43eefd7` FAIL dengan tepat satu
+    dari 88 test. Parent Keyboard sudah diverifikasi dan action `RequestFocus`
+    ada/tidak null, tetapi return action false serta `Focused=false`; build FAIL
+    dalam 2m 18s dengan FILTER kosong. Callback/disposal tidak tercapai. Ini
+    menolak action-absent/parent-Touch sebagai penjelasan tunggal, tetapi belum
+    membuktikan owner popup atau defek produksi.
+9. Checkpoint berikutnya mengganti diagnostik StatForge sementara dengan dua
+    kontrol raw Material3 `DropdownMenu`: parent-only versus popup-local keyboard
+    request. Mode parent/popup, identitas view/InputModeManager, return action,
+    dan `Focused` direkam dalam assertion. Inventaris sementara 89 `@Test`/21
+    file; hasil kontrol belum diklaim dan run merah sebelumnya tetap di history.
 
 ### B-APP-004: Pendekatan yang sudah dicoba
 
