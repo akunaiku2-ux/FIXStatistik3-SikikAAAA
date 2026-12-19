@@ -297,3 +297,107 @@ Hanya ditambah di akhir. Setiap entri: tanggal UTC, ID tugas, perintah + hasil n
   Issue #49 akan ditutup setelah bukti ini masuk ke `main`.
 - Catatan audit dikirim sebagai draft [PR #58](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/58).
   P-005 tetap `DONE` melalui PR #55/#56 dan tidak diubah oleh audit P-003.
+
+## 2026-12-19 — P-003 merged; P-006 dimulai
+
+- [PR #58](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/58)
+  squash-merged sebagai `775f67826ddec92ecf3fa78c9b6046e7ba530561`.
+  Ownership PR [50439501601](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50439501601),
+  audit PR [50439501615](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50439501615),
+  dan main audit [50439554055](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/actions/runs/50439554055)
+  lulus. GraphQL readback sesudah merge: squash `true`, merge commit `true`,
+  rebase `true`, auto-merge `false`, auto-delete `false`; tak ada setting
+  berubah. Issue #49 ditutup setelah bukti main tersedia. P-003 tetap
+  `BLOCKED_EXTERNAL`; P-005 tetap `DONE` melalui #55/#56.
+- P-006 sekarang satu-satunya tugas `IN_PROGRESS`. Audit mencakup Issue #39
+  (Markdown: prompt verbatim dikecualikan; JOURNAL append-only; MD013 80
+  untuk prosa, tabel/kode dikecualikan; MD034/060/024 aktif), #48 (trusted
+  base guard belum terbukti pada event target nyata), dan #50 (jangan tulis
+  ulang tiga commit `style(platform)` pada PR lama; tegakkan kebijakan untuk
+  commit baru). Tidak ada perubahan pada branch milik agen lain.
+- PR #28 pada branch Arena lama tetap open/conflicting; check `markdown` dan
+  `editorconfig` gagal atas temuan yang sudah ada. Tidak pindah atau push ke
+  branch itu. Implementasi P-006 akan dibuat pada branch sesi aktif ini,
+  memakai baseline/diff-aware checks agar temuan lama milik agen lain tidak
+  menghalangi lint baru, sambil tetap menolak temuan baru dan perubahan
+  riwayat JOURNAL.
+- Rencana: tambahkan pemeriksa A.12 untuk pola objektif, ukuran/secret,
+  Conventional Commit PR title dan commit subject, typos, EditorConfig,
+  Markdown/tautan, parsing data terstruktur; tulis tes unit/regresi; verifikasi
+  alat dan checksum; jalankan CI via GitHub Actions. Jangan menyatakan semua
+  sejarah bersih atau trusted server enforcement lulus tanpa event bukti.
+
+## 2026-12-19 — P-006 implementasi lokal
+
+- `ci-guard` kini memuat hygiene, validasi judul dan subjek Conventional
+  Commit, typos, EditorConfig untuk file berubah, Markdown/link, serta parser
+  YAML/JSON. Prompt verbatim dikecualikan hanya dari lint gaya; JOURNAL tetap
+  append-only; MD013 memakai 80 kolom untuk prosa dan mengecualikan tabel/kode;
+  MD034, MD060, dan MD024 tetap aktif.
+- Tiga subjek `style(platform)` pada PR #28 dicatat memakai SHA dan Issue #50.
+  Checker mengizinkan hanya tiga SHA/subjek tetap tersebut, hanya pada identitas
+  PLATFORM; tidak ada commit PR #28 yang ditulis ulang atau diubah.
+- Uji lokal: `qa/ownership` 9 tes; `qa/repo-hygiene` 21 tes; Node 10 tes;
+  parser terstruktur membaca 18 file tanpa gagal. Pemeriksaan Markdown lokal
+  melaporkan 0 temuan baru dan 1.237 temuan baseline yang tetap tercatat.
+  Scanner hygiene melaporkan 0 pelanggaran; mode lokal melewati scan commit,
+  yang hanya dapat dibuktikan dengan payload event GitHub.
+- API GitHub Releases mengonfirmasi digest arsip typos, EditorConfig, dan
+  lychee sesuai nilai yang diverifikasi workflow. PR [#59](https://github.com/akunaiku2-ux/FIXStatistik3-SikikAAAA/pull/59)
+  kini berlabel `for:platform`; perubahan ini belum dipush, sehingga Actions
+  untuk implementasi P-006 belum berjalan.
+- Issue #48 tetap terbuka: uji lokal membedakan guard/base dari head berbahaya,
+  tetapi event `pull_request_target` nyata belum memiliki bukti pasca-merge.
+  PR #28 tidak disentuh. P-006 tetap `IN_PROGRESS` sampai pemeriksaan Actions
+  dan bukti merge tersedia; tidak ada klaim gate hijau atau kesiapan rilis.
+
+### Addendum — uji rentang commit hygiene
+
+- Ditambahkan tes integrasi yang membangun repo sementara dan memastikan
+  pemindai memeriksa hanya rentang commit event serta menemukan emoji tanpa
+  menampilkan pesan commit. Ulangi suite: `qa/ownership` 9/9 dan
+  `qa/repo-hygiene` 22/22 lulus; Markdown tetap 0 temuan baru dengan 1.237
+  temuan baseline. CI GitHub masih menunggu push.
+
+### Addendum — temuan subjek historis pada branch aktif
+
+- Simulasi payload PR terhadap rentang aktual `origin/main..HEAD` menemukan
+  satu subjek pra-kebijakan lain dengan akronim huruf besar: commit
+  `ffe6ee213862174973aa5a56ff4d7f46141198ee`, `docs(platform): link audit PR evidence`.
+  Riwayat tugas P-003 tidak ditulis ulang; allow-list Issue #50 diperluas dengan
+  SHA dan subjek tetap itu saja. Tiga commit `style(platform)` pada PR #28
+  tetap terpisah dan tidak disentuh. Setelah koreksi lokal, 7 commit diperiksa
+  dan satu pengecualian lama cocok tepat; Actions masih menunggu push.
+
+### Addendum — audit semua subjek PR #28
+
+- Pemindaian read-only pada rentang merge-base `5e9409b` hingga head `8a2364d`
+  memeriksa 107 subjek commit non-merge. Selain tiga `style(platform)`, dua
+  subjek lama memakai kapitalisasi `Indonesian`; keduanya dicatat sebagai
+  pengecualian SHA/subjek tetap Issue #50. Pemeriksaan ulang melaporkan 107
+  commit dan lima pengecualian yang cocok pada rentang PR #28. Subjek keenam
+  adalah commit P-003 branch aktif, di luar rentang itu. Tidak ada perubahan
+  pada PR #28; seluruh subjek lain memenuhi kebijakan lokal.
+
+### Addendum — hasil CI awal PR #59
+
+- Run `ci-guard` PR #59 `50443256141` memberi bukti awal: ownership,
+  trusted-ownership, PR title/subject, hygiene, dan link lulus; Markdown,
+  EditorConfig, dan typos gagal. `workflow-lint` `50443256167` dan audit
+  `50443256150` lulus.
+- Anotasi gagal menunjukkan satu indentasi pada tes hygiene, checkpoint
+  PLATFORM yang terlalu dipaksa walau base sudah menjadi prefix JOURNAL, dan
+  kata Indonesia sah `operasional` yang belum ada di kamus typos. Koreksi
+  tercatat di worktree; belum dipush atau diverifikasi ulang oleh Actions.
+
+### Addendum — verifikasi CI pada head c4d8593
+
+- Setelah koreksi checkpoint, kamus typos, dan indentasi, seluruh pemeriksaan
+  PR #59 lulus pada head `c4d85931bcae4247d49bbb8fd887a64b26732a80`.
+  `ci-guard` run 50443621103 lulus untuk ownership, trusted-ownership,
+  PR title/subject, hygiene, EditorConfig, typos, Markdown, dan tautan lokal/
+  eksternal. `workflow-lint` 50443516597 serta audit 50443516644 juga lulus.
+- PR #59 kini siap ditinjau, belum digabung. P-006 tetap `IN_PROGRESS` sampai
+  artefak berada di `main`; Issue #48 tetap terbuka sampai event
+  `pull_request_target` nyata dibuktikan. Tidak ada penggabungan atau perubahan
+  pengaturan branch pada giliran ini.

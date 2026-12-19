@@ -8,6 +8,9 @@ build/
 
 # IDE and local configuration
 .idea/
+node_modules/
+__pycache__/
+*.py[cod]
 *.iml
 local.properties
 .cache/

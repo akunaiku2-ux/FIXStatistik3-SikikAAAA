@@ -3,16 +3,23 @@ name: ci-guard
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, edited]
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
   ownership:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -24,3 +31,239 @@ jobs:
         run: python3 -m unittest discover -s qa/ownership -v
       - name: Enforce ownership and trailers
         run: python3 scripts/check_ownership.py
+  trusted-ownership:
+    if: github.event_name == 'pull_request' || github.event_name == 'pull_request_target'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # pull_request_target loads this job from main; the head is data, never code.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+      - name: Fetch PR objects and enforce trusted base rules
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ && "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$PR_NUMBER" =~ ^[0-9]+$ ]]
+          [[ "$(git rev-parse HEAD)" == "$BASE_SHA" ]]
+          git fetch --no-tags origin "refs/pull/${PR_NUMBER}/head:refs/remotes/origin/pr-${PR_NUMBER}"
+          [[ "$(git rev-parse "refs/remotes/origin/pr-${PR_NUMBER}")" == "$HEAD_SHA" ]]
+          git cat-file -e "$HEAD_SHA^{commit}"
+          python3 scripts/check_ownership.py
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request_target" ]]; then
+            python3 scripts/check_commit_subjects.py
+          fi
+      - name: Validate PR title from trusted base
+        if: github.event_name == 'pull_request_target'
+        run: python3 scripts/check_pr_title.py
+  pr-title:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Test PR title policy
+        run: python3 -m unittest discover -s qa/repo-hygiene -p test_pr_title.py -v
+      - name: Test commit subject policy
+        run: python3 -m unittest discover -s qa/repo-hygiene -p test_commit_subjects.py -v
+      - name: Validate PR title and commit subjects
+        run: |
+          python3 scripts/check_pr_title.py
+          python3 scripts/check_commit_subjects.py
+  hygiene:
+    if: github.event_name != 'pull_request_target'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Test repository hygiene checker
+        run: python3 -m unittest discover -s qa/repo-hygiene -v
+      - name: Check tracked repository files
+        run: python3 scripts/check_repo_hygiene.py
+  editorconfig:
+    if: github.event_name != 'pull_request_target'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Install verified editorconfig-checker
+        shell: bash
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/ec.tar.gz" \
+            https://github.com/editorconfig-checker/editorconfig-checker/releases/download/v4.1.0/editorconfig-checker-linux-amd64.tar.gz
+          echo '2f83e123eaa339172d06548ed726a969d774965b4ddc76cad314959080c2337e  '"$RUNNER_TEMP/ec.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/editorconfig-unpacked"
+          tar -xzf "$RUNNER_TEMP/ec.tar.gz" -C "$RUNNER_TEMP/editorconfig-unpacked"
+          mapfile -t candidates < <(find "$RUNNER_TEMP/editorconfig-unpacked" -type f -name 'editorconfig-checker*' -perm /111)
+          if (( ${#candidates[@]} != 1 )); then
+            echo '::error::Expected exactly one editorconfig-checker executable in verified release archive'
+            exit 1
+          fi
+          echo "EDITORCONFIG_BIN=${candidates[0]}" >> "$GITHUB_ENV"
+      - name: Check changed files against EditorConfig
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]
+          if [[ -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ ]]; then
+            git ls-files -z > "$RUNNER_TEMP/editorconfig-files.bin"
+          else
+            [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+            git diff --no-renames --name-only --diff-filter=ACMRT -z \
+              "$BASE_SHA...$HEAD_SHA" > "$RUNNER_TEMP/editorconfig-files.bin"
+          fi
+          mapfile -d '' -t paths < "$RUNNER_TEMP/editorconfig-files.bin"
+          if (( ${#paths[@]} == 0 )); then
+            echo 'No changed files to check.'
+            exit 0
+          fi
+          args=()
+          for path in "${paths[@]}"; do args+=("./$path"); done
+          set +e
+          "$EDITORCONFIG_BIN" -no-color "${args[@]}" \
+            > "$RUNNER_TEMP/editorconfig.log" 2>&1
+          status=$?
+          set -e
+          if (( status != 0 )); then
+            python3 - "$RUNNER_TEMP/editorconfig.log" <<'PYTHON'
+          import pathlib
+          import sys
+
+          text = pathlib.Path(sys.argv[1]).read_text(errors="replace")[-3000:]
+          message = text.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+          print(f"::error::EditorConfig violations: {message}")
+          PYTHON
+          fi
+          exit "$status"
+  typos:
+    if: github.event_name != 'pull_request_target'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install verified typos
+        shell: bash
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/typos.tar.gz" \
+            https://github.com/crate-ci/typos/releases/download/v1.53.0/typos-v1.53.0-x86_64-unknown-linux-musl.tar.gz
+          echo 'e9f7ad767336661a22b4977e929bdb8fef3d3d1ddb630e0cace651058e762681  '"$RUNNER_TEMP/typos.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/typos-unpacked"
+          tar -xzf "$RUNNER_TEMP/typos.tar.gz" -C "$RUNNER_TEMP/typos-unpacked"
+          mapfile -t candidates < <(find "$RUNNER_TEMP/typos-unpacked" -type f -name typos -perm /111)
+          if (( ${#candidates[@]} != 1 )); then
+            echo '::error::Expected exactly one typos executable in verified release archive'
+            exit 1
+          fi
+          echo "TYPOS_BIN=${candidates[0]}" >> "$GITHUB_ENV"
+      - name: Check spelling
+        shell: bash
+        run: |
+          set +e
+          "$TYPOS_BIN" --config .github/typos.toml --format brief | tee "$RUNNER_TEMP/typos.log"
+          status=${PIPESTATUS[0]}
+          set -e
+          if (( status != 0 )); then
+            python3 - "$RUNNER_TEMP/typos.log" <<'PYTHON'
+          import pathlib
+          import sys
+
+          lines = pathlib.Path(sys.argv[1]).read_text().splitlines()
+          unique = {}
+          for line in lines:
+              token = line.split('`')[1] if '`' in line else line
+              unique.setdefault(token.lower(), line)
+          message = "\n".join(sorted(unique.values())[:100]).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+          print(f"::error::{message}")
+          PYTHON
+          fi
+          exit "$status"
+  markdown:
+    if: github.event_name != 'pull_request_target'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.0.0
+        with:
+          node-version: '22'
+      - name: Install locked Markdown linter
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix qa/markdown-lint
+      - name: Test structured data and protected document policies
+        run: node --test qa/markdown-lint/*.test.cjs
+      - name: Parse tracked YAML and JSON
+        run: node qa/markdown-lint/check-structured.cjs
+      - name: Lint tracked Markdown and protect journal history
+        run: node qa/markdown-lint/check-markdown.cjs
+  links-local:
+    if: github.event_name != 'pull_request_target'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install verified lychee
+        shell: bash
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/lychee.tar.gz" \
+            https://github.com/lycheeverse/lychee/releases/download/lychee-v0.24.2/lychee-x86_64-unknown-linux-musl.tar.gz
+          echo '73657a111819a30c47c08352896796f23d64e4eb2b3ed39b6d32149241566fc5  '"$RUNNER_TEMP/lychee.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/lychee-unpacked"
+          tar -xzf "$RUNNER_TEMP/lychee.tar.gz" -C "$RUNNER_TEMP/lychee-unpacked"
+          mapfile -t candidates < <(find "$RUNNER_TEMP/lychee-unpacked" -type f -name lychee -perm /111)
+          if (( ${#candidates[@]} != 1 )); then
+            echo '::error::Expected exactly one lychee executable in verified release archive'
+            exit 1
+          fi
+          echo "LYCHEE_BIN=${candidates[0]}" >> "$GITHUB_ENV"
+      - name: Check local Markdown links and fragments
+        shell: bash
+        run: |
+          git ls-files -- '*.md' > "$RUNNER_TEMP/markdown-files.txt"
+          set +e
+          "$LYCHEE_BIN" --offline --include-fragments --no-progress --files-from "$RUNNER_TEMP/markdown-files.txt" 2>&1 | tee "$RUNNER_TEMP/links.log"
+          status=${PIPESTATUS[0]}
+          set -e
+          if (( status != 0 )); then
+            python3 - "$RUNNER_TEMP/links.log" <<'PYTHON'
+          import pathlib
+          import sys
+
+          text = pathlib.Path(sys.argv[1]).read_text()[-3000:]
+          message = text.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+          print(f"::error::{message}")
+          PYTHON
+          fi
+          exit "$status"
+      - name: Check external Markdown links
+        shell: bash
+        run: |
+          set +e
+          "$LYCHEE_BIN" --config .github/lychee.toml --no-progress --timeout 10 --max-retries 2 --retry-wait-time 10 --files-from "$RUNNER_TEMP/markdown-files.txt" 2>&1 | tee "$RUNNER_TEMP/links-online.log"
+          status=${PIPESTATUS[0]}
+          set -e
+          if (( status != 0 )); then
+            python3 - "$RUNNER_TEMP/links-online.log" <<'PYTHON'
+          import pathlib
+          import sys
+
+          text = pathlib.Path(sys.argv[1]).read_text()[-3000:]
+          message = text.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+          print(f"::error::{message}")
+          PYTHON
+          fi
+          exit "$status"

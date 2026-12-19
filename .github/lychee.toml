@@ -1,0 +1,4 @@
+# Limit requests to Maven Central rather than accepting rate-limit responses.
+[hosts."repo1.maven.org"]
+concurrency = 1
+request_interval = "2s"

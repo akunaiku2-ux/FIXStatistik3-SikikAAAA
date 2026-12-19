@@ -1,0 +1,34 @@
+{
+  "exceptions": {
+    "74fa73a56807f94c7285b09fd9c6d6cfdc6293e4": {
+      "subject": "style(platform): align structured checks with editorconfig",
+      "issue": 50,
+      "reason": "Pre-policy Arena history; retain without rewriting."
+    },
+    "714525bc3663687f5f7baa00896327164af82502": {
+      "subject": "style(platform): align event fixture indentation",
+      "issue": 50,
+      "reason": "Pre-policy Arena history; retain without rewriting."
+    },
+    "3846e1768615aa0fc5b2f35f39350cd3644a1928": {
+      "subject": "style(platform): align trusted guard test formatting",
+      "issue": 50,
+      "reason": "Pre-policy Arena history; retain without rewriting."
+    },
+    "ffe6ee213862174973aa5a56ff4d7f46141198ee": {
+      "subject": "docs(platform): link audit PR evidence",
+      "issue": 50,
+      "reason": "Pre-policy PLATFORM history uses an uppercase acronym; retain without rewriting."
+    },
+    "58c03712d8c0197b0578ec558e79d269ada8cb91": {
+      "subject": "ci(platform): recognize statistical and Indonesian terms",
+      "issue": 50,
+      "reason": "Pre-policy history capitalizes a proper adjective; retain without rewriting."
+    },
+    "7c54d4819de285f3a98bbe5ca9cce76849c46a4d": {
+      "subject": "ci(platform): recognize Indonesian vocabulary in spelling checks",
+      "issue": 50,
+      "reason": "Pre-policy history capitalizes a proper adjective; retain without rewriting."
+    }
+  }
+}
