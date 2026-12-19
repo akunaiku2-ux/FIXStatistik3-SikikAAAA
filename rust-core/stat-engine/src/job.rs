@@ -18,11 +18,12 @@ struct Snapshot {
 }
 
 /// Handle returned by [`Job::spawn`]; the FFI layer wraps this.
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub struct Job {
     inner: Arc<Inner>,
 }
 
+#[derive(Debug)]
 struct Inner {
     snapshot: Mutex<Snapshot>,
     cancel: AtomicBool,

@@ -105,7 +105,7 @@ struct SessionState {
 }
 
 /// Job handle (A.7.1): `poll()` / `cancel()`.
-#[derive(uniffi::Object)]
+#[derive(Debug, uniffi::Object)]
 pub struct Job {
     inner: stat_engine::Job,
 }
