@@ -1227,3 +1227,45 @@ Log bukti bersifat append-only. Waktu menggunakan UTC.
   TRACEABILITY
   `46995d4fb7806eb2cb02e2bb24d60e6d8267d216391036e908b0cc49d66447bc`;
   blockers `5baeec915e4d0e6d569ebe025865df03f0c8ac4d92aecba597e7d12490ec0a5e`.
+
+## 2026-12-19T15:36:32Z — A-011: suite setelah penarikan hijau di host
+
+- Commit `45f59796b2bf96c2ca778322695373ed30e62e27` memuat tepat lima path:
+  penarikan 92 baris probe topmost dan empat pembaruan evidence. Commit tanpa
+  `--no-verify`, raw message 563 byte cocok exact dengan file pesan dan baris
+  terakhir `Agent: app`; push branch berhasil. Worktree hanya menyisakan
+  untracked `image-search/` yang tidak di-stage.
+- Exact HEAD tersebut menjalankan product/debug `50505376830`, job
+  `155837629205`, SUCCESS dalam 2m23s. Raw official chunk 0 membuktikan
+  `WORKSPACE=product`, `VARIANT=debug`, dan FILTER kosong; chunk 2 membuktikan
+  `:core-designsystem:compileDebugUnitTestKotlin` dan
+  `:core-designsystem:testDebugUnitTest`, lalu `BUILD SUCCESSFUL in 1m 50s`;
+  chunk 5 membuktikan `:app:packageDebug`/`:app:assembleDebug` dan
+  `BUILD SUCCESSFUL in 21s`. Hanya chunk 0/2/5 dari enam yang dibaca.
+- Run tidak mengekspor artifact dan raw log sukses tidak mencetak hitungan XML
+  atau diagnostic string per metode. Karena itu bukti ini adalah execution
+  task compile/test/assemble pada source exact HEAD, bukan klaim XML `96/96`,
+  lima diagnostik individually proven, urutan dispatch/focus restoration,
+  inspeksi APK, atau warning-free seluruh log. Inventaris tetap 96 `@Test`/
+  21 file tanpa `@Ignore`/`@Disabled` sebagai source count.
+- Guard `50505373222` pada exact HEAD mempunyai sembilan job: tujuh SUCCESS
+  dan dua FAIL. Typos `155837613344` dan EditorConfig `155837613459` SUCCESS
+  dengan nol annotation; Markdown `155837613416` FAIL karena checkout merge
+  tidak cocok dengan base/head PR. Pr-title `155837613449` FAIL pada sepuluh
+  SHA historis dan tidak menamai `45f5979`. Startup `50505368828` mempunyai
+  nol job/startup_failure; penyebabnya tidak disimpulkan.
+- Audit source produksi pada HEAD ini menemukan DropdownMenu Material pada
+  overflow navigasi/profil dan tidak menemukan komponen sheet/dialog StatForge
+  pada Kotlin non-test. Kontrak 9.4/V-07 tetap menuntut focus masuk/restorasi
+  sheet/dialog serta keyboard fisik dan Switch Access; hasil menu host tidak
+  menutup acceptance tersebut. Topmost, Direction-key boundary, restoration,
+  runtime/device, lint repo, dan full-guard-green tetap terbuka.
+- B-APP-004 tetap RESOLVED_HOST hanya untuk lingkup `ca28395`; A-011 tetap
+  IN_PROGRESS, A-009.1 BLOCKED_EXTERNAL hanya untuk closeout lint, A-012 s.d.
+  A-040 TODO, V-07 PENDING_ANDROID, dan PR #46 OPEN/non-draft tanpa merge/DONE.
+  Prefix pada pushed HEAD sebelum pembaruan: JOURNAL
+  `56fe63b92a1ffc8e9bbb7a3a6cbdd73fcff82bc52a379c0c98bd19d694f522fd`;
+  LEDGER `21a1c68708333d3b42f5b129441437334b8f4efc5eacaa40dd7588cdb7ef388c`;
+  TRACEABILITY
+  `3774f2de9fe3cb620ebb9296e19fff824af1ba3a5684e03703007c6f1ea5b928`;
+  blockers `b829a4135da6e832cba3d5dc2a3bc5b2b0089d3967629b437e6e85fa7f67b50b`.
